@@ -13,7 +13,7 @@ const titleCase = s => String(s||"unknown").replace(/[_-]+/g," ").replace(/\b\w/
 const I18N = {
 en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation Sensor",
  nav_report:"Report",nav_map:"Map",nav_heritage:"Heritage Memory",nav_satellite:"Satellite",nav_dashboard:"Dashboard",
- hero_kicker:"SPACE-TO-STREET CONSERVATION INTELLIGENCE · UDAIPUR",hero_h:"See it. Photograph it. Protect it.",
+ hero_kicker:"Space-to-Street Conservation Intelligence",hero_h:"See it. Photograph it. Protect it.",hero_l1:"See it.",hero_l2:"Photograph it.",hero_l3:"Protect it.",hero_cta:"Start a field report",hero_place:"Lake Pichola, Udaipur",hero_scroll:"Scroll to report",
  hero_p:"Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.",
  layer1_t:"Street",layer1:"citizen photo + voice + GPS",layer2_t:"History",layer2:"repeat photography vs. baseline",
  layer3_t:"Space",layer3:"Sentinel-2 lake observations",field_note:"FIELD NOTE — HOW TO REPORT WELL",
@@ -100,7 +100,7 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  selected:"Selected",evidence_quality:"Evidence quality",recurring:"Recurring location"},
 hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"हर स्मार्टफ़ोन बने संरक्षण का प्रहरी",
  nav_report:"रिपोर्ट",nav_map:"मानचित्र",nav_heritage:"विरासत स्मृति",nav_satellite:"उपग्रह",nav_dashboard:"डैशबोर्ड",
- hero_kicker:"अंतरिक्ष से सड़क तक संरक्षण बुद्धिमत्ता · उदयपुर",hero_h:"देखो। फ़ोटो लो। बचाओ।",
+ hero_kicker:"अंतरिक्ष से सड़क तक संरक्षण बुद्धिमत्ता",hero_h:"देखो। फ़ोटो लो। बचाओ।",hero_l1:"देखो।",hero_l2:"फ़ोटो लो।",hero_l3:"बचाओ।",hero_cta:"फ़ील्ड रिपोर्ट शुरू करें",hero_place:"झील पिछोला, उदयपुर",hero_scroll:"रिपोर्ट के लिए नीचे जाएँ",
  hero_p:"झील प्रदूषण और विरासत क्षति की रिपोर्ट लगभग एक मिनट में करें — फ़ोटो, आवाज़, स्थान। ऐप इंस्टॉल या खाता ज़रूरी नहीं।",
  layer1_t:"सड़क",layer1:"नागरिक फ़ोटो + आवाज़ + GPS",layer2_t:"इतिहास",layer2:"आधार फ़ोटो से तुलना",
  layer3_t:"अंतरिक्ष",layer3:"Sentinel-2 झील अवलोकन",field_note:"क्षेत्र नोट — अच्छी रिपोर्ट कैसे करें",
@@ -211,8 +211,8 @@ function showView(name){
   window.scrollTo({top:0});
   setTimeout(()=>{ Object.values(state.maps).forEach(m=>{ try{m.invalidateSize();}catch(e){} }); }, 120);
 }
-$$("[data-nav]").forEach(b => b.addEventListener("click", () => { history.replaceState(null,"","#"+b.dataset.nav); showView(b.dataset.nav); }));
-(function(){ const h = (location.hash||"").slice(1);
+$$("[data-nav]").forEach(b => b.addEventListener("click", () => { history.replaceState(null,"","#/"+b.dataset.nav); showView(b.dataset.nav); }));
+(function(){ const h = (location.hash||"").replace(/^#\/?/,"");
   if(["report","map","heritage","satellite","dashboard"].includes(h) && h!=="report")
     setTimeout(()=>showView(h), 60); })();
 function rerenderDynamic(){ renderIncidentList(); if(state.selectedIncident) renderDetail(state.selectedIncident);
@@ -936,3 +936,43 @@ loadSites();
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
+
+
+/* ---------- v2 motion: GSAP if present, page works without it ---------- */
+(function(){
+  var track = document.getElementById("ticker-track");
+  if(track){
+    var sites = [["LAKE PICHOLA","24.576 N 73.680 E"],["FATEH SAGAR","24.595 N 73.675 E"],
+      ["GANGAUR GHAT","24.579 N 73.684 E"],["AMBRAI GHAT","24.581 N 73.679 E"],
+      ["CITY PALACE / OLD CITY","24.576 N 73.684 E"],["EVERY SMARTPHONE","A CONSERVATION SENSOR"]];
+    var html = sites.map(function(x){return "<span><b>"+x[0]+"</b> &nbsp;"+x[1]+"</span>";}).join("");
+    track.innerHTML = html + html; /* duplicated for seamless -50% loop */
+  }
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced || !window.gsap) return;
+  if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  /* one orchestrated moment: hero line-mask reveal + slow image settle */
+  /* hero headline reveal is CSS (deterministic even if rAF is throttled);
+     GSAP handles image settle, parallax, scroll reveals, counters */
+  gsap.from(".hero-img",{scale:1.12,duration:2.2,ease:"power2.out"});
+  if(window.ScrollTrigger){
+    gsap.to(".hero-img",{yPercent:9,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+    gsap.utils.toArray(".plates .plate, .field-note, .step, .view-head").forEach(function(el){
+      gsap.from(el,{y:38,opacity:0,duration:.95,ease:"power3.out",
+        scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+    });
+  }
+  /* dashboard counters, re-armed whenever metrics re-render */
+  var metrics = document.getElementById("dash-metrics");
+  if(metrics && window.MutationObserver){
+    new MutationObserver(function(){
+      metrics.querySelectorAll(".metric b").forEach(function(b){
+        var end = parseFloat(b.textContent); if(isNaN(end) || b.dataset.counted) return;
+        b.dataset.counted = "1"; var obj = {v:0};
+        gsap.to(obj,{v:end,duration:1.1,ease:"power2.out",
+          onUpdate:function(){ b.textContent = Math.round(obj.v); }});
+      });
+    }).observe(metrics,{childList:true});
+  }
+})();

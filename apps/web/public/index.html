@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -46,18 +46,37 @@
 <!-- ============ 01 REPORT ============ -->
 <section id="view-report" class="view active" aria-labelledby="report-h">
   <div class="hero">
-    <div>
-      <p class="kicker" data-i18n="hero_kicker">SPACE-TO-STREET CONSERVATION INTELLIGENCE · UDAIPUR</p>
-      <h1 id="report-h" data-i18n="hero_h">See it. Photograph it. Protect it.</h1>
+    <img class="hero-img" src="img/pichola-hero.jpg" alt="Lake Pichola and the City Palace shoreline, Udaipur">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-frame" aria-hidden="true"><span class="hf tl"></span><span class="hf tr"></span><span class="hf bl"></span><span class="hf br"></span></div>
+    <div class="hero-top mono"><span>24.585&deg; N</span><span>73.680&deg; E</span><span data-i18n="hero_kicker">Space-to-Street Conservation Intelligence</span></div>
+    <div class="hero-copy">
+      <h1 id="report-h" class="hero-h">
+        <span class="line"><span data-i18n="hero_l1">See it.</span></span>
+        <span class="line"><span data-i18n="hero_l2">Photograph it.</span></span>
+        <span class="line accent"><span data-i18n="hero_l3">Protect it.</span></span>
+      </h1>
       <p class="lede" data-i18n="hero_p">Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.</p>
-      <ol class="layers">
-        <li><b data-i18n="layer1_t">Street</b><span data-i18n="layer1">citizen photo + voice + GPS</span></li>
-        <li><b data-i18n="layer2_t">History</b><span data-i18n="layer2">repeat photography vs. baseline</span></li>
-        <li><b data-i18n="layer3_t">Space</b><span data-i18n="layer3">Sentinel-2 lake observations</span></li>
-      </ol>
+      <a class="hero-cta" href="#report-form"><span data-i18n="hero_cta">Start a field report</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a>
     </div>
+    <div class="hero-bottom mono">
+      <span data-i18n="hero_place">Lake Pichola, Udaipur</span>
+      <span class="hero-credit">Photo: Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons</span>
+      <span data-i18n="hero_scroll">Scroll to report</span>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
+
+  <div class="plates">
+    <ol class="layers">
+      <li><span class="plate-no mono">I</span><b data-i18n="layer1_t">Street</b><span data-i18n="layer1">citizen photo + voice + GPS</span></li>
+      <li><span class="plate-no mono">II</span><b data-i18n="layer2_t">History</b><span data-i18n="layer2">repeat photography vs. baseline</span></li>
+      <li><span class="plate-no mono">III</span><b data-i18n="layer3_t">Space</b><span data-i18n="layer3">Sentinel-2 lake observations</span></li>
+    </ol>
+    <figure class="plate plate-a"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat and Bagore Ki Haveli, Udaipur" loading="lazy"><figcaption class="mono">Gangaur Ghat · 24.579&deg; N, 73.684&deg; E · Jakub Hałun, CC BY-SA 4.0</figcaption></figure>
+    <figure class="plate plate-b"><img src="img/fateh-sagar.jpg" alt="Fateh Sagar Lake, Udaipur" loading="lazy"><figcaption class="mono">Fateh Sagar · 24.595&deg; N, 73.675&deg; E · Mustang Joe, CC0</figcaption></figure>
     <figure class="field-note">
-      <figcaption data-i18n="field_note">FIELD NOTE — HOW TO REPORT WELL</figcaption>
+      <figcaption data-i18n="field_note">Field note — how to report well</figcaption>
       <ul>
         <li data-i18n="tip1">Fill the frame with the issue; include a ghat step or wall edge for scale.</li>
         <li data-i18n="tip2">Avoid faces and vehicle number plates where possible.</li>
@@ -181,6 +200,7 @@
 <section id="view-heritage" class="view" aria-labelledby="her-h">
   <div class="view-head"><h2 id="her-h"><span class="sec-no">03</span> <span data-i18n="her_h">Heritage Memory — then vs. now</span></h2>
   <p class="hint" data-i18n="her_p">ORB feature matching + RANSAC homography aligns the pair; SSIM measures structural similarity. Poor alignment returns “inconclusive” — pixel differences are never auto-labelled as damage.</p></div>
+  <figure class="plate her-plate"><img src="img/city-palace.jpg" alt="City Palace facade above Lake Pichola, Udaipur" loading="lazy"><figcaption class="mono">City Palace, Udaipur · Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure>
   <div class="panel">
     <div class="compare-inputs">
       <div>
@@ -268,9 +288,12 @@
 <footer>
   <p><b>DHAROHAR AI</b> · <span data-i18n="footer1">Space-to-Street Conservation Intelligence for Udaipur.</span></p>
   <p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p>
+<p class="hint mono">Imagery: Wikimedia Commons — Pichola, Gangaur Ghat, City Palace by Jakub Hałun (CC BY-SA 4.0); Fateh Sagar by Mustang Joe (CC0). Full credits in img/CREDITS.md.</p>
 </footer>
 
 <script src="vendor/leaflet.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

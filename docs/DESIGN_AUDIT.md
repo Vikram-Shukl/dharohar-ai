@@ -1,0 +1,76 @@
+# Design Audit — v2 redesign (2026-12-12)
+
+User verdict on v1: "UI AI generic hai". Redesign direction: conservation field
+journal x National Geographic editorial x GIS console. One bold moment (full-viewport
+real Pichola photograph), disciplined everything else.
+
+## Research actually done
+- Cloned shallow/sparse into /tmp: anthropics/skills (read skills/frontend-design/SKILL.md in full),
+  shadcn-ui/ui (MIT; inspected registry component/token approach — principles only, no code copied,
+  this app is vanilla CSS), motiondivision/motion (MIT; spring/layout principles noted, not integrated —
+  GSAP chosen for scroll work).
+  Key frontend-design warnings applied: cream+serif is itself an AI-tell cluster, so the mandated
+  ivory/sandstone palette is anchored by real photography, dark forest field sections, mono data type
+  and asymmetric editorial layout instead of card soup; numbered markers kept only where content is a
+  real sequence (report steps) or an index (nav); one orchestrated motion moment (hero), not
+  fade-up on everything; copy in plain verbs.
+- YouTube learning (honest limitation: videos were NOT watched; learned from search results,
+  a transcript page and a summary page): JavaScript Mastery "Build and Deploy an Awwwards Winning
+  Website | React.js, Tailwind CSS, GSAP" (transcript via youtubetotranscript.com) and
+  "Master Web Animations in 2 Hours" (summary via glimpse.wozart.com). Techniques extracted and
+  applied: SplitText-style line-mask headline reveal (implemented in CSS for determinism),
+  ScrollTrigger scrub parallax on hero image, staggered reveals, marquee ticker, button fill sweep,
+  number counters, hover states designed first. Lenis smooth-scroll deliberately NOT added
+  (citizen form usability + demo reliability).
+- Awwwards art-direction brief supplied by parent agent (type scale, four-corners frame,
+  index lists, one personality element) applied throughout.
+
+## Imagery (real, licensed)
+Downloaded from Wikimedia Commons via API, license verified from extmetadata, resized <=1600px,
+each <400KB, credits in apps/web/public/img/CREDITS.md and visible in hero/captions/footer:
+- pichola-hero.jpg — Jakub Hałun, CC BY-SA 4.0 (hero)
+- gangaur-ghat.jpg — Jakub Hałun, CC BY-SA 4.0 (editorial plate)
+- city-palace.jpg — Jakub Hałun, CC BY-SA 4.0 (Heritage view plate)
+- fateh-sagar.jpg — Mustang Joe, CC0 (editorial plate)
+
+## Motion library
+GSAP 3.12.5 + ScrollTrigger self-hosted in vendor/ (from cdnjs; GSAP standard license,
+free for this use). Page fully works if GSAP fails to load; prefers-reduced-motion disables
+animation including delays. Hero headline reveal is CSS keyframes (deterministic even when
+rAF is throttled — found via headless screenshot where GSAP-from states froze text invisible).
+
+## What changed per view
+- Nav: desktop left vertical rail (vertical wordmark, numbered index, language at rail foot);
+  mobile top bar + bottom tab bar. Active state: sand bar + filled field.
+- Report: 100svh photo hero, survey-frame corners, mono coordinate strip, Fraunces 900 stacked
+  headline (italic sandstone third line), site ticker marquee (pauses on hover), asymmetric
+  editorial plates (Street/History/Space index + Gangaur/Fateh Sagar photos + forest field-note),
+  journal-entry steps with rule lines, large survey-corner dropzone, fill-sweep buttons.
+- Map: viewport-height map, incident list as index rows (hover slides, priority edge bar),
+  mono filter labels, huge view headline.
+- Heritage: City Palace plate, before/after in film frame with sprocket holes, big stat numerals.
+- Satellite: dark charcoal field section for rhythm, lake cards on dark, mono km2 numerals.
+- Dashboard: console metrics with 3.6rem numerals + GSAP counters, flat category bars,
+  verification queue as index list, no card soup.
+- Type: Fraunces (500/700/900 + italic), Manrope, Noto Sans Devanagari, IBM Plex Mono for data.
+- Hindi toggle: new hero keys added in both dictionaries (hero_l1..l3, hero_cta, hero_place, hero_scroll).
+- Hash routing changed to #/map style (plain #map scrolled browser to the map div element).
+
+## Verification
+- node --check js/app.js: OK.
+- Backend booted; /health ok; /, /img/pichola-hero.jpg, /vendor/gsap.min.js, /css/app.css all 200.
+- Report POST smoke test after redesign: returned analysis + duplicate needs_review (API wiring intact).
+- Screenshots (headless Chrome, --force-prefers-reduced-motion so animation end-states are captured;
+  each viewed and iterated — hero headline size, rail language position, hash-scroll bug,
+  animation-delay under reduced motion all found and fixed from screenshots):
+  docs/screenshots/v2-report.png, v2-map.png, v2-heritage.png, v2-satellite.png,
+  v2-dashboard.png (1280x900), v2-mobile.png (390x844).
+
+## Honest limitations
+- OSM map tiles still blank in headless screenshots (markers/list render; tiles return 200 via curl).
+  Pre-existing open issue; verify in real Chrome before demo.
+- YouTube videos not watched directly (transcript/summary only).
+- shadcn/Motion principles only; no components copied (vanilla stack).
+- GSAP scroll reveals/counters not visually verified in motion (headless virtual-time freezes
+  animation); end states verified via reduced-motion captures, code is guarded/no-op without GSAP.
+- Hero photo sky is pale; headline contrast relies on forest shade gradient (checked in screenshots).
