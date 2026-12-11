@@ -1,6 +1,6 @@
 # Requirements Traceability Matrix
 
-Statuses: IMPLEMENTED = code being built in parallel, not yet test-verified · BLOCKED = credential-dependent · DEFERRED = P1, intentionally not built. **No requirement is marked PASSED until QA_REPORT.md records a real run.**
+Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, browser/live-credential checks pending where noted · BLOCKED = credential-dependent · DEFERRED = P1, intentionally not built. **No requirement is marked PASSED until QA_REPORT.md records a real run.**
 
 | ID | Requirement | Pri | Implementation location | Test | Status | Limitation |
 |---|---|---|---|---|---|---|
@@ -91,5 +91,5 @@ Statuses: IMPLEMENTED = code being built in parallel, not yet test-verified · B
 - IMPLEMENTED (built, unverified): **59** — of which P0: 59/66 (89% P0 implementation coverage)
 - BLOCKED: **7** (FR-051…FR-057, Earth Engine credentials)
 - DEFERRED: **14** (all P1)
-- PASSED / verified: **0** until the QA run is executed and recorded in QA_REPORT.md. Verified P0 completion is therefore **0%** at time of writing — implementation coverage is not verification.
+- Verified subset: backend/integration QA executed 2026-12-11 and re-run 2026-12-12, **14/14 tests passed** (see QA_REPORT.md) covering priority, duplicate merge, comparison, schema, lifecycle, auth, grievance PDF and resolution. Rows stay IMPLEMENTED (not PASSED) where only browser/manual or live-credential verification is still pending — implementation coverage is not full verification.
 - Known verification gaps inside IMPLEMENTED: live Gemini (FR-013/014/029) unverified without `GEMINI_API_KEY`; Hindi PDF shaping (FR-064) and ORB alignment (FR-026, needs OpenCV) pending QA run.

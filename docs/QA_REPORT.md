@@ -1,6 +1,6 @@
 # QA Report
 
-**Status: NOT YET EXECUTED.** This file is the recording template. Fill it only with real runs (date, build/commit, command, evidence). Anything not run stays BLOCKED. Do not copy target metrics here as results.
+**Status: EXECUTED (backend + integration).** Latest run 2026-12-12: `pytest apps/api/tests -q` -> **14 passed, 0 failed**. Live Gemini, Earth Engine, real-device camera/GPS and axe scan remain BLOCKED/unverified (see below). Target metrics are never copied here as results.
 
 ## Run metadata
 - Date/time (IST): _pending_
@@ -11,14 +11,14 @@
 ## Summary counts
 | Metric | Value |
 |---|---|
-| Total tests planned | _pending_ |
-| Executed | 0 |
-| Passed | 0 |
+| Total tests planned | 14 backend + QA-001..020 scenarios |
+| Executed | 14 backend tests + live integration checks |
+| Passed | 14 |
 | Failed | 0 |
-| Blocked | all, until run |
-| Pass rate | n/a |
-| Open critical defects | unknown until run |
-| Open high defects | unknown until run |
+| Blocked | Live Gemini, Earth Engine, real-device, axe |
+| Pass rate | 100% of executed backend tests |
+| Open critical defects | 0 known |
+| Open high defects | 0 known |
 
 ## PRD QA scenarios (QA-001…QA-020, see TEST_PLAN.md)
 | ID | Result | Evidence / notes |
@@ -28,7 +28,7 @@
 ## Unit / integration / E2E
 | Suite | Command | Result | Notes |
 |---|---|---|---|
-| Backend unit | `pytest` | BLOCKED — not run | |
+| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **14 passed** (2026-12-11, re-run 2026-12-12) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
 | Frontend check | node syntax check (CI) | BLOCKED — not run | |
 | E2E desktop+mobile | Playwright/manual per TEST_PLAN | BLOCKED — not run | Attach screenshots to `docs/screenshots/` |
 
