@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>DHAROHAR AI — C · Swiss Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Noto+Sans+Devanagari:wght@700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#EFE7D6;color:#141414;font-family:Archivo,sans-serif;height:100vh;overflow:hidden}
+.poster{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:26px 34px 0}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #141414;padding-bottom:14px}
+.top .wm{font-weight:900;letter-spacing:.06em;font-size:17px}
+.top .wm i{font-style:normal;background:#C63A2E;color:#EFE7D6;padding:2px 8px;margin-left:6px}
+nav{display:flex;gap:26px}
+nav a{color:#141414;text-decoration:none;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+nav a.on{box-shadow:inset 0 -9px 0 #E8A33D}
+.lang{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;border:2.5px solid #141414;padding:7px 12px}
+.lang span{font-family:"Noto Sans Devanagari",sans-serif}
+.mid{position:relative;padding-top:18px}
+h1{font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.028em;font-size:158px}
+h1 .hi{font-family:"Noto Sans Devanagari",sans-serif;letter-spacing:0;color:#C63A2E;font-size:138px}
+h1 .ai{color:transparent;-webkit-text-stroke:3.5px #141414}
+.photo{position:absolute;right:6px;top:34px;width:392px;border:4px solid #141414;background:#141414}
+.photo img{display:block;width:100%;height:262px;object-fit:cover;filter:contrast(1.08) saturate(.92)}
+.photo figcaption{color:#EFE7D6;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;padding:9px 12px;display:flex;justify-content:space-between}
+.photo figcaption b{color:#E8A33D}
+.redblock{position:absolute;right:6px;top:372px;width:392px;background:#C63A2E;color:#FFF6E8;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.redblock b{font-size:54px;font-weight:900;line-height:.9}
+.redblock span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;line-height:1.7;text-align:right}
+.claim{position:absolute;left:0;bottom:26px;max-width:600px;font-size:20px;font-weight:700;line-height:1.42}
+.claim u{text-decoration:none;box-shadow:inset 0 -11px 0 #E8A33D}
+.bottom{border-top:4px solid #141414;display:grid;grid-template-columns:1fr auto auto;align-items:stretch;margin:0 -34px}
+.index{display:flex}
+.index div{padding:16px 22px;border-right:2px solid #141414;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;line-height:1.8}
+.index b{font-size:15px}
+.coords{display:flex;align-items:center;padding:0 26px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.1em}
+.cta{background:#141414;color:#EFE7D6;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:14px;padding:0 38px}
+.cta i{font-style:normal;color:#E8A33D;font-size:26px}
+</style></head><body>
+<div class="poster">
+ <div class="top">
+  <div class="wm">DHAROHAR<i>AI</i></div>
+  <nav><a class="on" href="#">01 Report</a><a href="#">02 Map</a><a href="#">03 Heritage</a><a href="#">04 Satellite</a><a href="#">05 Dashboard</a></nav>
+  <div class="lang">EN / <span>हिंदी</span></div>
+ </div>
+ <div class="mid">
+  <h1>Dharo—<br><span class="hi">धरोहर</span><br>har <span class="ai">AI</span></h1>
+  <figure class="photo"><img src="../apps/web/public/img/city-palace.jpg" alt="City Palace, Udaipur">
+   <figcaption><span>CITY PALACE · BASELINE</span><b>24.5764°N 73.6835°E</b></figcaption></figure>
+  <div class="redblock"><b>86</b><span>Priority / 100<br>Pichola inflow<br>Act first</span></div>
+  <p class="claim">Udaipur's lakes and walls are deteriorating in plain sight. <u>Photograph it. Speak it.</u> We triage, compare with history, and draft the grievance.</p>
+ </div>
+ <div class="bottom">
+  <div class="index">
+   <div><b>01</b><br>STREET · PHOTO+VOICE</div>
+   <div><b>02</b><br>HISTORY · REPEAT PHOTO</div>
+   <div><b>03</b><br>SPACE · SENTINEL-2</div>
+  </div>
+  <div class="coords">24.585°N — 73.680°E</div>
+  <a class="cta" href="#">File a report <i>→</i></a>
+ </div>
+</div></body></html>

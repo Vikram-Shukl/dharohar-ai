@@ -204,7 +204,7 @@ const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, 
   baselineId:null, baselineUrl:null, currentUrl:null, maps:{}, loaded:{} };
 function showView(name){
   $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+name));
-  $$(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.nav===name));
+  $$(".nav-links [data-nav], .tabs [data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav===name));
   if(name==="map"){ loadIncidents(); initMap(); }
   if(name==="satellite"){ loadSatellite(); initSatMap(); }
   if(name==="dashboard"){ loadDashboard(); }
@@ -938,40 +938,168 @@ if("serviceWorker" in navigator){
 }
 
 
-/* ---------- v2 motion: GSAP if present, page works without it ---------- */
+
+/* ============================================================
+   v3 — Kole Jain "7 Modern UI Layouts" (youtu.be/VPeTgU7la34)
+   1 marquee · 2 centered hero · 3 clickable multi-section
+   4 tasteful animation · 5 bento · 6 straight-line grid · 7 images in nav
+   ============================================================ */
+Object.assign(I18N.en,{
+  hero_a:"Every phone is a",hero_b:"conservation sensor",hero_c:" for Udaipur.",
+  hero_map:"Open the live map",ov_top:"TOP PRIORITY · SEEDED DEMO",ov_live:"LIVE FEED",
+  mq_label:"Watching five sites, with open data",
+  multi_h:"Three layers. One incident record.",
+  m_street:"Citizen photo + voice + GPS. Gemini reads visible evidence and drafts the bilingual grievance.",
+  m_history:"Repeat photography aligned by ORB + RANSAC; SSIM flags visible change, never auto-labelled damage.",
+  m_space:"Sentinel-2 NDWI tracks lake surface extent between dated observations.",
+  ms1:"Photograph the issue",ms2:"Speak, Hindi or English",ms3:"Confirm location, submit",
+  bento_k:"THE ENGINE ROOM",bento_h:"Built like a product, honest like a field journal.",
+  b1_t:"Same problem, one incident.",
+  b1:"50 m radius, 24 h window, same category, perceptual-hash match. Uncertain pairs go to human review, never auto-merged.",
+  b2:"Severity 35 · environment 25 · heritage 20 · exposure 10 · recurrence 10. Every score explains itself.",
+  b3_t:"Then vs. now, aligned.",b3:"ORB + RANSAC homography, SSIM, change regions. Poor alignment returns inconclusive.",
+  b4_t:"Hindi + English, PDF-ready.",b4:"Draft prepared for Rajasthan Sampark. You submit it; we never claim auto-submission.",
+  b5_t:"Scan at the ghat.",b5:"Printed QR opens the report form with the site pre-selected. Repeat photography, zero friction.",
+  b6_t:"The lake, measured from orbit.",
+  b6:"NDWI surface-water extent across dated observations. Demo values are labelled synthetic until Earth Engine access lands.",
+  lg1:"Udaipur sites watched",lg2:"duplicate merge radius",lg3:"languages, Hindi + English",
+  lg4:"fake logos, fake stats, auto-claims",form_k:"THE TOOL",form_h:"File a field report",
+  np_report_t:"File a field report",np_report:"Photo, voice, GPS — about a minute, no account.",
+  np_map_t:"Conservation map",np_map:"Incidents, hotspots and repeat-photography stations across Udaipur.",
+  np_her_t:"Then vs. now",np_her:"ORB alignment + SSIM compare today against the baseline photograph.",
+  np_sat_t:"Lake extent from orbit",np_sat:"Sentinel-2 NDWI surface-water observations, dated and labelled.",
+  np_dash_t:"Review queue",np_dash:"Priority-ranked incidents. AI recommends; people decide closure."
+});
+Object.assign(I18N.hi,{
+  hero_a:"हर फ़ोन एक",hero_b:"संरक्षण सेंसर",hero_c:" है उदयपुर के लिए।",
+  hero_map:"लाइव मानचित्र खोलें",ov_top:"सर्वोच्च प्राथमिकता · सीडेड डेमो",ov_live:"लाइव फ़ीड",
+  mq_label:"पाँच स्थलों पर नज़र, खुले डेटा के साथ",
+  multi_h:"तीन परतें। एक घटना रिकॉर्ड।",
+  m_street:"नागरिक फ़ोटो + आवाज़ + GPS। Gemini दिखने वाले प्रमाण पढ़ता है और द्विभाषी शिकायत तैयार करता है।",
+  m_history:"ORB + RANSAC से संरेखित पुनः फ़ोटोग्राफ़ी; SSIM दिखने वाला बदलाव बताता है, क्षति का दावा नहीं करता।",
+  m_space:"Sentinel-2 NDWI दिनांकित अवलोकनों के बीच झील की सतह का विस्तार मापता है।",
+  ms1:"समस्या की फ़ोटो लें",ms2:"बोलें, हिंदी या अंग्रेज़ी",ms3:"स्थान पुष्टि करें, भेजें",
+  bento_k:"इंजन रूम",bento_h:"उत्पाद जैसा बना, क्षेत्र डायरी जैसा ईमानदार।",
+  b1_t:"एक ही समस्या, एक ही घटना।",
+  b1:"50 मीटर दायरा, 24 घंटे, एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं, अपने आप नहीं जुड़ते।",
+  b2:"गंभीरता 35 · पर्यावरण 25 · विरासत 20 · प्रभाव 10 · पुनरावृत्ति 10। हर स्कोर खुद को समझाता है।",
+  b3_t:"तब बनाम अब, संरेखित।",b3:"ORB + RANSAC होमोग्राफ़ी, SSIM, बदलाव क्षेत्र। खराब संरेखण पर निष्कर्ष नहीं।",
+  b4_t:"हिंदी + अंग्रेज़ी, PDF तैयार।",b4:"राजस्थान संपर्क के लिए ड्राफ़्ट तैयार। आप जमा करते हैं; हम स्वतः जमा का दावा नहीं करते।",
+  b5_t:"घाट पर स्कैन करें।",b5:"छपा QR स्थल पहले से चुना हुआ रिपोर्ट फ़ॉर्म खोलता है। पुनः फ़ोटोग्राफ़ी, बिना झंझट।",
+  b6_t:"झील, कक्षा से मापी गई।",
+  b6:"दिनांकित अवलोकनों में NDWI सतह-जल विस्तार। Earth Engine पहुँच तक डेमो मान सिंथेटिक लेबल के साथ हैं।",
+  lg1:"उदयपुर स्थल निगरानी में",lg2:"डुप्लिकेट विलय दायरा",lg3:"भाषाएँ, हिंदी + अंग्रेज़ी",
+  lg4:"नकली लोगो, नकली आँकड़े, झूठे दावे",form_k:"उपकरण",form_h:"फ़ील्ड रिपोर्ट दर्ज करें",
+  np_report_t:"फ़ील्ड रिपोर्ट दर्ज करें",np_report:"फ़ोटो, आवाज़, GPS — लगभग एक मिनट, खाता नहीं।",
+  np_map_t:"संरक्षण मानचित्र",np_map:"उदयपुर भर में घटनाएँ, हॉटस्पॉट और पुनः-फ़ोटोग्राफ़ी स्टेशन।",
+  np_her_t:"तब बनाम अब",np_her:"ORB संरेखण + SSIM आज की तुलना आधार फ़ोटो से करता है।",
+  np_sat_t:"कक्षा से झील विस्तार",np_sat:"Sentinel-2 NDWI सतह-जल अवलोकन, दिनांक और लेबल सहित।",
+  np_dash_t:"समीक्षा कतार",np_dash:"प्राथमिकता-क्रम घटनाएँ। AI सुझाता है; बंद करना लोग तय करते हैं।"
+});
+applyLang();
+
+/* Layout 1: marquee — real sites + data sources as wordmarks, no fake logos */
 (function(){
-  var track = document.getElementById("ticker-track");
-  if(track){
-    var sites = [["LAKE PICHOLA","24.576 N 73.680 E"],["FATEH SAGAR","24.595 N 73.675 E"],
-      ["GANGAUR GHAT","24.579 N 73.684 E"],["AMBRAI GHAT","24.581 N 73.679 E"],
-      ["CITY PALACE / OLD CITY","24.576 N 73.684 E"],["EVERY SMARTPHONE","A CONSERVATION SENSOR"]];
-    var html = sites.map(function(x){return "<span><b>"+x[0]+"</b> &nbsp;"+x[1]+"</span>";}).join("");
-    track.innerHTML = html + html; /* duplicated for seamless -50% loop */
-  }
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced || !window.gsap) return;
-  if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  /* one orchestrated moment: hero line-mask reveal + slow image settle */
-  /* hero headline reveal is CSS (deterministic even if rAF is throttled);
-     GSAP handles image settle, parallax, scroll reveals, counters */
-  gsap.from(".hero-img",{scale:1.12,duration:2.2,ease:"power2.out"});
-  if(window.ScrollTrigger){
-    gsap.to(".hero-img",{yPercent:9,ease:"none",
-      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-    gsap.utils.toArray(".plates .plate, .field-note, .step, .view-head").forEach(function(el){
-      gsap.from(el,{y:38,opacity:0,duration:.95,ease:"power3.out",
-        scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  var track=document.getElementById("marquee-track"); if(!track) return;
+  var pin='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  var items=[["Lake Pichola","mq-serif"],["FATEH SAGAR","mq-sans"],["Gangaur Ghat","mq-light"],
+    ["AMBRAI GHAT","mq-sans"],["City Palace","mq-serif"],["Sentinel-2 · ESA","mq-mono"],
+    ["Gemini","mq-light"],["OpenStreetMap","mq-mono"],["Rajasthan Sampark","mq-serif"]];
+  var html=items.map(function(x){return '<span class="mq-item '+x[1]+'">'+pin+x[0]+'</span>';}).join("");
+  track.innerHTML=html+html; /* duplicated for seamless -50% loop */
+})();
+
+/* Layout 3: clickable multi-section with auto-switch + progress */
+(function(){
+  var wrap=document.querySelector(".multi"); if(!wrap) return;
+  var tabs=Array.from(wrap.querySelectorAll("[data-multi]"));
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var idx=0, timer=null, DELAY=6000;
+  function select(i, focus){
+    idx=(i+tabs.length)%tabs.length;
+    tabs.forEach(function(tab,j){
+      var on=j===idx;
+      tab.setAttribute("aria-selected",String(on));
+      tab.tabIndex=on?0:-1;
+      var panel=document.getElementById("mpanel-"+tab.dataset.multi);
+      panel.classList.toggle("active",on);
+      if(on){panel.removeAttribute("hidden");}else{panel.setAttribute("hidden","");}
+      /* restart progress animation */
+      var bar=tab.querySelector(".mt-progress span");
+      if(bar){bar.style.animation="none"; void bar.offsetWidth; bar.style.animation="";}
     });
+    if(focus) tabs[idx].focus();
   }
-  /* dashboard counters, re-armed whenever metrics re-render */
-  var metrics = document.getElementById("dash-metrics");
-  if(metrics && window.MutationObserver){
+  function play(){ if(reduced) return; stop(); timer=setInterval(function(){select(idx+1);},DELAY); }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} }
+  tabs.forEach(function(tab,j){
+    tab.addEventListener("click",function(){select(j); play();});
+    tab.addEventListener("keydown",function(e){
+      if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault(); select(idx+1,true); play();}
+      if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault(); select(idx-1,true); play();}
+    });
+  });
+  wrap.addEventListener("mouseenter",function(){wrap.classList.add("paused"); stop();});
+  wrap.addEventListener("mouseleave",function(){wrap.classList.remove("paused"); play();});
+  wrap.addEventListener("focusin",function(){wrap.classList.add("paused"); stop();});
+  wrap.addEventListener("focusout",function(){wrap.classList.remove("paused"); play();});
+  select(0); play();
+})();
+
+/* Layout 2: hero overlay — live top-priority incident from API, demo-labelled */
+(function(){
+  fetch("/api/v1/incidents").then(function(r){return r.ok?r.json():null;}).then(function(data){
+    if(!data) return;
+    var list=Array.isArray(data)?data:(data.incidents||data.items||[]);
+    if(!list.length) return;
+    var top=list.slice().sort(function(a,b){
+      return (num(pick(b,["priority_score","score"],0))||0)-(num(pick(a,["priority_score","score"],0))||0);
+    })[0];
+    var score=Math.round(num(pick(top,["priority_score","score"],0))||0);
+    if(score) document.getElementById("ov-score").innerHTML=score+"<span>/100</span>";
+    var title=pick(top,["title","name"],null);
+    if(title) document.getElementById("ov-title").textContent=title;
+    var lat=pick(top,["lat","latitude"],null), lng=pick(top,["lng","longitude"],null);
+    var band=priorityBand(top).toUpperCase();
+    if(lat!=null&&lng!=null)
+      document.getElementById("ov-meta").textContent=(+lat).toFixed(4)+", "+(+lng).toFixed(4)+" · "+band;
+  }).catch(function(){ /* static seeded-demo values remain, already labelled */ });
+})();
+
+/* footer/nav CTA scrolls to the tool even from other views */
+$$("[data-goto-report]").forEach(function(a){
+  a.addEventListener("click",function(e){
+    e.preventDefault(); showView("report");
+    setTimeout(function(){
+      var f=document.getElementById("report-form");
+      if(f) f.scrollIntoView({behavior:"smooth",block:"start"});
+    },60);
+  });
+});
+
+/* Layout 4: tasteful animation — scroll reveal + counters, GSAP optional */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els=document.querySelectorAll(".section-head,.bento-card,.linegrid>div,.step,.multi-grid,.hero-shot");
+  if(reduced || !("IntersectionObserver" in window)){
+    els.forEach(function(el){el.classList.add("in");}); return;
+  }
+  els.forEach(function(el){el.classList.add("reveal");});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in"); io.unobserve(en.target);}
+    });
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el);});
+  /* dashboard counters */
+  var metrics=document.getElementById("dash-metrics");
+  if(metrics && window.gsap && window.MutationObserver){
     new MutationObserver(function(){
       metrics.querySelectorAll(".metric b").forEach(function(b){
-        var end = parseFloat(b.textContent); if(isNaN(end) || b.dataset.counted) return;
-        b.dataset.counted = "1"; var obj = {v:0};
+        var end=parseFloat(b.textContent); if(isNaN(end)||b.dataset.counted) return;
+        b.dataset.counted="1"; var obj={v:0};
         gsap.to(obj,{v:end,duration:1.1,ease:"power2.out",
-          onUpdate:function(){ b.textContent = Math.round(obj.v); }});
+          onUpdate:function(){b.textContent=Math.round(obj.v);}});
       });
     }).observe(metrics,{childList:true});
   }

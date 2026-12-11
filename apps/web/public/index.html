@@ -14,77 +14,156 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
-<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
-
+<body><a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+<!-- Layout 7 (Kole Jain): images in nav — dropdown panel with thumbnail + description per section -->
 <header class="topbar">
-  <svg class="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 120"><g fill="none" stroke="#D9C5A5" stroke-width="1"><path d="M-20 95 C180 40 320 115 540 70 S940 20 1220 80"/><path d="M-20 75 C200 20 340 95 560 52 S960 2 1220 58"/><path d="M-20 55 C220 2 360 75 580 34 S980-14 1220 38"/><path d="M-20 115 C160 62 300 132 520 90 S920 40 1220 100"/></g></svg>
   <div class="topbar-inner">
     <button class="wordmark" data-nav="report" aria-label="DHAROHAR AI home">
-      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="5" fill="none" stroke="#D9C5A5" stroke-width="2"/><path d="M10 32 L19 15 L26 26 L31 18 L39 32 Z" fill="#D9C5A5"/><path d="M8 37 Q16 33 24 37 T40 37" fill="none" stroke="#7FB3C2" stroke-width="2.5"/></svg>
+      <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="#173D32"/><path d="M10 32 L19 15 L26 26 L31 18 L39 32 Z" fill="#D9C5A5"/><path d="M8 37 Q16 33 24 37 T40 37" fill="none" stroke="#7FB3C2" stroke-width="2.5"/></svg>
       <span><strong>DHAROHAR <em>AI</em></strong><small data-i18n="tagline">Every Smartphone Becomes a Conservation Sensor</small></span>
     </button>
+    <nav class="nav-links" aria-label="Primary">
+      <div class="nav-item"><button data-nav="report" class="active"><span data-i18n="nav_report">Report</span></button>
+        <div class="nav-panel"><img src="img/gangaur-ghat.jpg" alt=""><div><b data-i18n="np_report_t">File a field report</b><p data-i18n="np_report">Photo, voice, GPS — about a minute, no account.</p><span class="mono">01 · STREET</span></div></div></div>
+      <div class="nav-item"><button data-nav="map"><span data-i18n="nav_map">Map</span></button>
+        <div class="nav-panel"><img src="img/pichola-hero.jpg" alt=""><div><b data-i18n="np_map_t">Conservation map</b><p data-i18n="np_map">Incidents, hotspots and repeat-photography stations across Udaipur.</p><span class="mono">02 · GIS</span></div></div></div>
+      <div class="nav-item"><button data-nav="heritage"><span data-i18n="nav_heritage">Heritage Memory</span></button>
+        <div class="nav-panel"><img src="img/city-palace.jpg" alt=""><div><b data-i18n="np_her_t">Then vs. now</b><p data-i18n="np_her">ORB alignment + SSIM compare today against the baseline photograph.</p><span class="mono">03 · HISTORY</span></div></div></div>
+      <div class="nav-item"><button data-nav="satellite"><span data-i18n="nav_satellite">Satellite</span></button>
+        <div class="nav-panel"><img src="img/fateh-sagar.jpg" alt=""><div><b data-i18n="np_sat_t">Lake extent from orbit</b><p data-i18n="np_sat">Sentinel-2 NDWI surface-water observations, dated and labelled.</p><span class="mono">04 · SPACE</span></div></div></div>
+      <div class="nav-item"><button data-nav="dashboard"><span data-i18n="nav_dashboard">Dashboard</span></button>
+        <div class="nav-panel"><img src="img/gangaur-ghat.jpg" alt=""><div><b data-i18n="np_dash_t">Review queue</b><p data-i18n="np_dash">Priority-ranked incidents. AI recommends; people decide closure.</p><span class="mono">05 · CONSOLE</span></div></div></div>
+    </nav>
     <div class="top-actions">
-      <span class="place-tag">UDAIPUR · 24.585° N, 73.680° E</span>
       <div class="lang" role="group" aria-label="Language / भाषा">
         <button id="lang-en" aria-pressed="true">EN</button><button id="lang-hi" aria-pressed="false">हिंदी</button>
       </div>
+      <a class="btn primary nav-cta" href="#report-form" data-goto-report><span data-i18n="hero_cta">Start a field report</span></a>
     </div>
   </div>
-  <nav class="tabs" aria-label="Primary">
-    <button data-nav="report" class="active"><span>01</span><span data-i18n="nav_report">Report</span></button>
-    <button data-nav="map"><span>02</span><span data-i18n="nav_map">Map</span></button>
-    <button data-nav="heritage"><span>03</span><span data-i18n="nav_heritage">Heritage Memory</span></button>
-    <button data-nav="satellite"><span>04</span><span data-i18n="nav_satellite">Satellite</span></button>
-    <button data-nav="dashboard"><span>05</span><span data-i18n="nav_dashboard">Dashboard</span></button>
-  </nav>
 </header>
-
+<nav class="tabs" aria-label="Primary mobile">
+  <button data-nav="report" class="active"><span>01</span><span data-i18n="nav_report">Report</span></button>
+  <button data-nav="map"><span>02</span><span data-i18n="nav_map">Map</span></button>
+  <button data-nav="heritage"><span>03</span><span data-i18n="nav_heritage">Heritage Memory</span></button>
+  <button data-nav="satellite"><span>04</span><span data-i18n="nav_satellite">Satellite</span></button>
+  <button data-nav="dashboard"><span>05</span><span data-i18n="nav_dashboard">Dashboard</span></button>
+</nav>
 <main id="main">
 <div id="global-error" class="alert error hidden" role="alert"></div>
-
 <!-- ============ 01 REPORT ============ -->
 <section id="view-report" class="view active" aria-labelledby="report-h">
+  <!-- Layout 2 (Kole Jain): centered hero, big text, big image below, inline image chip in headline -->
   <div class="hero">
-    <img class="hero-img" src="img/pichola-hero.jpg" alt="Lake Pichola and the City Palace shoreline, Udaipur">
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-frame" aria-hidden="true"><span class="hf tl"></span><span class="hf tr"></span><span class="hf bl"></span><span class="hf br"></span></div>
-    <div class="hero-top mono"><span>24.585&deg; N</span><span>73.680&deg; E</span><span data-i18n="hero_kicker">Space-to-Street Conservation Intelligence</span></div>
-    <div class="hero-copy">
-      <h1 id="report-h" class="hero-h">
-        <span class="line"><span data-i18n="hero_l1">See it.</span></span>
-        <span class="line"><span data-i18n="hero_l2">Photograph it.</span></span>
-        <span class="line accent"><span data-i18n="hero_l3">Protect it.</span></span>
-      </h1>
-      <p class="lede" data-i18n="hero_p">Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.</p>
-      <a class="hero-cta" href="#report-form"><span data-i18n="hero_cta">Start a field report</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></a>
+    <p class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_kicker">Space-to-Street Conservation Intelligence</span><span class="mono">24.585° N · 73.680° E</span></p>
+    <h1 id="report-h" class="hero-h">
+      <span data-i18n="hero_a">Every phone is a</span>
+      <span class="inline-chip"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur"></span>
+      <span class="accent" data-i18n="hero_b">conservation sensor</span><span data-i18n="hero_c"> for Udaipur.</span>
+    </h1>
+    <p class="lede" data-i18n="hero_p">Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.</p>
+    <div class="hero-ctas">
+      <a class="btn primary big" href="#report-form"><span data-i18n="hero_cta">Start a field report</span></a>
+      <button class="btn secondary big" data-nav="map"><span data-i18n="hero_map">Open the live map</span></button>
     </div>
-    <div class="hero-bottom mono">
-      <span data-i18n="hero_place">Lake Pichola, Udaipur</span>
-      <span class="hero-credit">Photo: Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons</span>
-      <span data-i18n="hero_scroll">Scroll to report</span>
-    </div>
-  </div>
-  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
-
-  <div class="plates">
-    <ol class="layers">
-      <li><span class="plate-no mono">I</span><b data-i18n="layer1_t">Street</b><span data-i18n="layer1">citizen photo + voice + GPS</span></li>
-      <li><span class="plate-no mono">II</span><b data-i18n="layer2_t">History</b><span data-i18n="layer2">repeat photography vs. baseline</span></li>
-      <li><span class="plate-no mono">III</span><b data-i18n="layer3_t">Space</b><span data-i18n="layer3">Sentinel-2 lake observations</span></li>
-    </ol>
-    <figure class="plate plate-a"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat and Bagore Ki Haveli, Udaipur" loading="lazy"><figcaption class="mono">Gangaur Ghat · 24.579&deg; N, 73.684&deg; E · Jakub Hałun, CC BY-SA 4.0</figcaption></figure>
-    <figure class="plate plate-b"><img src="img/fateh-sagar.jpg" alt="Fateh Sagar Lake, Udaipur" loading="lazy"><figcaption class="mono">Fateh Sagar · 24.595&deg; N, 73.675&deg; E · Mustang Joe, CC0</figcaption></figure>
-    <figure class="field-note">
-      <figcaption data-i18n="field_note">Field note — how to report well</figcaption>
-      <ul>
-        <li data-i18n="tip1">Fill the frame with the issue; include a ghat step or wall edge for scale.</li>
-        <li data-i18n="tip2">Avoid faces and vehicle number plates where possible.</li>
-        <li data-i18n="tip3">AI reads visible evidence only. It cannot certify water safety or structural safety.</li>
-      </ul>
+    <figure class="hero-shot">
+      <img src="img/pichola-hero.jpg" alt="Lake Pichola and the City Palace shoreline, Udaipur">
+      <figcaption class="hero-overlay" id="hero-overlay" aria-live="polite">
+        <div class="ov-head"><span class="mono" data-i18n="ov_top">TOP PRIORITY · SEEDED DEMO</span><span class="ov-live"><span class="dot"></span><span data-i18n="ov_live">LIVE FEED</span></span></div>
+        <div class="ov-body"><b id="ov-score">86<span>/100</span></b><div><strong id="ov-title">Suspected drain discharge, Pichola inflow</strong><small id="ov-meta" class="mono">24.5748, 73.6790 · HIGH</small></div></div>
+        <div class="ov-factors" aria-hidden="true"><span style="--w:88%"></span><span style="--w:74%"></span><span style="--w:92%"></span><span style="--w:60%"></span></div>
+      </figcaption>
+      <span class="hero-credit mono">Lake Pichola · Photo: Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons</span>
     </figure>
   </div>
 
+  <!-- Layout 1 (Kole Jain): logo marquee social proof, adapted honestly — real sites + data sources, no fake logos -->
+  <div class="marquee-wrap">
+    <p class="marquee-label" data-i18n="mq_label">Watching five sites, with open data</p>
+    <div class="marquee" aria-label="Sites and data sources"><div class="marquee-track" id="marquee-track"></div></div>
+  </div>
+
+  <!-- Layout 3 (Kole Jain): clickable multi-section, auto-switch + progress -->
+  <section class="multi" aria-labelledby="multi-h">
+    <div class="section-head"><p class="kicker mono">STREET · HISTORY · SPACE</p>
+      <h2 id="multi-h" data-i18n="multi_h">Three layers. One incident record.</h2></div>
+    <div class="multi-grid">
+      <div class="multi-tabs" role="tablist" aria-label="Intelligence layers">
+        <button role="tab" id="mtab-street" aria-selected="true" aria-controls="mpanel-street" data-multi="street">
+          <span class="mt-top"><b data-i18n="layer1_t">Street</b><span class="mono">01</span></span>
+          <span class="mt-desc" data-i18n="m_street">Citizen photo + voice + GPS. Gemini reads visible evidence and drafts the bilingual grievance.</span>
+          <span class="mt-progress"><span></span></span></button>
+        <button role="tab" id="mtab-history" aria-selected="false" aria-controls="mpanel-history" data-multi="history" tabindex="-1">
+          <span class="mt-top"><b data-i18n="layer2_t">History</b><span class="mono">02</span></span>
+          <span class="mt-desc" data-i18n="m_history">Repeat photography aligned by ORB + RANSAC; SSIM flags visible change, never auto-labelled damage.</span>
+          <span class="mt-progress"><span></span></span></button>
+        <button role="tab" id="mtab-space" aria-selected="false" aria-controls="mpanel-space" data-multi="space" tabindex="-1">
+          <span class="mt-top"><b data-i18n="layer3_t">Space</b><span class="mono">03</span></span>
+          <span class="mt-desc" data-i18n="m_space">Sentinel-2 NDWI tracks lake surface extent between dated observations.</span>
+          <span class="mt-progress"><span></span></span></button>
+      </div>
+      <div class="multi-panels">
+        <div role="tabpanel" id="mpanel-street" aria-labelledby="mtab-street" class="mpanel active">
+          <img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur">
+          <ol class="mini-steps"><li><b>1</b><span data-i18n="ms1">Photograph the issue</span></li><li><b>2</b><span data-i18n="ms2">Speak, Hindi or English</span></li><li><b>3</b><span data-i18n="ms3">Confirm location, submit</span></li></ol>
+        </div>
+        <div role="tabpanel" id="mpanel-history" aria-labelledby="mtab-history" class="mpanel" hidden>
+          <img src="img/city-palace.jpg" alt="City Palace facade, Udaipur">
+          <div class="mini-ba mono"><span>BASELINE 2024</span><span class="ba-line"></span><span>ORB ALIGN 0.95</span><span class="ba-line"></span><span>SSIM 0.92</span></div>
+        </div>
+        <div role="tabpanel" id="mpanel-space" aria-labelledby="mtab-space" class="mpanel" hidden>
+          <img src="img/fateh-sagar.jpg" alt="Fateh Sagar Lake, Udaipur">
+          <div class="mini-ndwi mono"><span class="ndwi-g">GREEN B03</span><span>−</span><span class="ndwi-n">NIR B08</span><span>=</span><span class="ndwi-r">NDWI &gt; 0 ≈ WATER</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout 5 (Kole Jain): simple bento grid, one tilted card -->
+  <section class="bento-sec" aria-labelledby="bento-h">
+    <div class="section-head"><p class="kicker mono" data-i18n="bento_k">THE ENGINE ROOM</p>
+      <h2 id="bento-h" data-i18n="bento_h">Built like a product, honest like a field journal.</h2></div>
+    <div class="bento">
+      <article class="bento-card wide">
+        <p class="mono bc-k">DUPLICATE CONSOLIDATION</p><h3 data-i18n="b1_t">Same problem, one incident.</h3>
+        <p data-i18n="b1">50 m radius, 24 h window, same category, perceptual-hash match. Uncertain pairs go to human review, never auto-merged.</p>
+        <div class="bc-visual mono"><span>REPORT A</span><span class="bc-arrow">→</span><span>REPORT B</span><span class="bc-arrow">→</span><b>1 INCIDENT · 2 EVIDENCE</b></div>
+      </article>
+      <article class="bento-card tilt">
+        <p class="mono bc-k">PRIORITY ENGINE</p><b class="bc-big">86<span>/100</span></b>
+        <p data-i18n="b2">Severity 35 · environment 25 · heritage 20 · exposure 10 · recurrence 10. Every score explains itself.</p>
+      </article>
+      <article class="bento-card">
+        <p class="mono bc-k">HERITAGE MEMORY</p><h3 data-i18n="b3_t">Then vs. now, aligned.</h3>
+        <p data-i18n="b3">ORB + RANSAC homography, SSIM, change regions. Poor alignment returns inconclusive.</p>
+      </article>
+      <article class="bento-card">
+        <p class="mono bc-k">GRIEVANCE</p><h3 data-i18n="b4_t">Hindi + English, PDF-ready.</h3>
+        <p data-i18n="b4">Draft prepared for Rajasthan Sampark. You submit it; we never claim auto-submission.</p>
+      </article>
+      <article class="bento-card">
+        <p class="mono bc-k">QR STATIONS</p><h3 data-i18n="b5_t">Scan at the ghat.</h3>
+        <p data-i18n="b5">Printed QR opens the report form with the site pre-selected. Repeat photography, zero friction.</p>
+      </article>
+      <article class="bento-card wide dark">
+        <p class="mono bc-k">SATELLITE · SENTINEL-2</p><h3 data-i18n="b6_t">The lake, measured from orbit.</h3>
+        <p data-i18n="b6">NDWI surface-water extent across dated observations. Demo values are labelled synthetic until Earth Engine access lands.</p>
+        <div class="bc-visual mono"><span>NDWI</span><span class="bc-bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i></span><span>km² · DATED</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Layout 6 (Kole Jain): straight-line grid, shared hairline borders -->
+  <section class="linegrid" aria-label="Platform facts">
+    <div><b>5</b><span data-i18n="lg1">Udaipur sites watched</span></div>
+    <div><b>50<span>m</span></b><span data-i18n="lg2">duplicate merge radius</span></div>
+    <div><b>2</b><span data-i18n="lg3">languages, Hindi + English</span></div>
+    <div><b>0</b><span data-i18n="lg4">fake logos, fake stats, auto-claims</span></div>
+  </section>
+
+  <div class="section-head form-head"><p class="kicker mono" data-i18n="form_k">THE TOOL</p>
+    <h2 data-i18n="form_h">File a field report</h2>
+    <p class="hint" data-i18n="tip3">AI reads visible evidence only. It cannot certify water safety or structural safety.</p></div>
   <form id="report-form" novalidate>
     <div class="steps">
       <fieldset class="step">
@@ -285,12 +364,17 @@
 </section>
 </main>
 
+</main>
+<!-- Layout 6: straight-line footer grid -->
 <footer>
-  <p><b>DHAROHAR AI</b> · <span data-i18n="footer1">Space-to-Street Conservation Intelligence for Udaipur.</span></p>
-  <p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p>
-<p class="hint mono">Imagery: Wikimedia Commons — Pichola, Gangaur Ghat, City Palace by Jakub Hałun (CC BY-SA 4.0); Fateh Sagar by Mustang Joe (CC0). Full credits in img/CREDITS.md.</p>
+  <div class="foot-grid">
+    <div><b>DHAROHAR AI</b><p data-i18n="footer1">Space-to-Street Conservation Intelligence for Udaipur.</p></div>
+    <div><p class="mono foot-k">SECTIONS</p><button data-nav="report">01 Report</button><button data-nav="map">02 Map</button><button data-nav="heritage">03 Heritage</button></div>
+    <div><p class="mono foot-k">INTELLIGENCE</p><button data-nav="satellite">04 Satellite</button><button data-nav="dashboard">05 Dashboard</button><a href="#report-form" data-goto-report>QR stations</a></div>
+    <div><p class="mono foot-k">HONESTY</p><p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p></div>
+  </div>
+  <p class="hint mono foot-credits">Imagery: Wikimedia Commons — Pichola, Gangaur Ghat, City Palace by Jakub Hałun (CC BY-SA 4.0); Fateh Sagar by Mustang Joe (CC0). Layout system after Kole Jain, “7 Modern UI Layouts”.</p>
 </footer>
-
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

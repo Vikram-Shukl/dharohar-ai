@@ -74,3 +74,20 @@ rAF is throttled — found via headless screenshot where GSAP-from states froze 
 - GSAP scroll reveals/counters not visually verified in motion (headless virtual-time freezes
   animation); end states verified via reduced-motion captures, code is guarded/no-op without GSAP.
 - Hero photo sky is pale; headline contrast relies on forest shade gradient (checked in screenshots).
+
+## v3 — Kole Jain "7 Modern UI Layouts from 50 Top Software Companies" (2026-12-12)
+User rejected v1 (cream template), v2 (editorial photo hero + left rail) and did not pick A/B/C mockups; he chose this video (https://youtu.be/VPeTgU7la34) and asked for its file/layouts to be used.
+Figma: oEmbed confirms both files exist — "Software Sections" (figma.com/design/P8WfgnVAH4Tw2r3VFgMlj7, the 7-layouts file) and "Sidebar Tutorial" (1chbtJ3iWE0lPhwjmnVCd0). A .fig cannot be imported without a Figma account/API token, so layouts were implemented from the video transcript + oEmbed evidence. No Figma import is claimed.
+
+| # | Video layout | Dharohar v3 application |
+|---|---|---|
+| 1 | Logo marquee social proof, gradient + progressive blur | Marquee of 5 real Udaipur sites + Sentinel-2/Gemini/OpenStreetMap/Sampark wordmarks in varied type, mask + blur edges, pause on hover. No fake company logos. |
+| 2 | Centered hero, big text, big image below, inline image chip in headline | Centered hero, Gangaur Ghat photo chip inline in headline, subtle forest/sandstone radial wash, large rounded Pichola frame with live top-priority overlay panel fetched from /api/v1/incidents (seeded-demo labelled). |
+| 3 | Clickable multi-section, auto-switch + progress | Street/History/Space tabs, 6s auto-switch, progress bar, pause on hover/focus, arrow-key navigation, each panel image + mini UI (steps / ORB-SSIM strip / NDWI strip). |
+| 4 | Simple tasteful animations | Hover lifts, underline travel in nav/footer, IntersectionObserver scroll reveal, dashboard counters (GSAP), view fade. Reduced-motion respected. |
+| 5 | Simple bento grid, one tilted card | 6-card bento (duplicate merge wide, priority engine tilted -1.6deg, heritage, grievance, QR, satellite dark wide). |
+| 6 | Straight-line grid (Vercel/Qatalog) | Landing stats row, dashboard metric row, footer — shared hairline borders, no floating cards. |
+| 7 | Images in nav | Desktop top nav dropdown panels with real site thumbnail + description per section; mobile bottom tab bar retained. |
+
+Screenshots: docs/screenshots/v3-report.png, v3-map.png, v3-heritage.png, v3-satellite.png, v3-dashboard.png, v3-mobile.png (1280x900 / 390x844, headless Chrome, viewed and iterated).
+Verification: node --check OK; backend boot + /health OK; report POST smoke merged as duplicate (floating_plastic_waste); pytest 14/14. Hindi i18n added for all new chrome. Known limitation unchanged: OSM tiles blank in headless capture (markers/list render; verify in real Chrome before demo).

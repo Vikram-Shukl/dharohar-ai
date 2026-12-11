@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>DHAROHAR AI — A · GIS Console</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B120E;color:#C9D4C5;font-family:"IBM Plex Mono",monospace;height:100vh;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background:
+ linear-gradient(rgba(140,180,150,.07) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(140,180,150,.07) 1px,transparent 1px);
+ background-size:64px 64px}
+.contours{position:absolute;inset:0;opacity:.5}
+.frame{position:relative;height:100%;display:flex;flex-direction:column;padding:0 28px}
+header{display:flex;align-items:center;gap:28px;border-bottom:1px solid #2A3A2E;padding:16px 0 14px}
+.mark{width:34px;height:34px;border:1px solid #E8A33D;display:grid;place-items:center;color:#E8A33D;font-weight:700;font-size:15px}
+.word{font-size:19px;font-weight:700;letter-spacing:.22em;color:#EDF2E9}
+.word small{display:block;font-size:9px;letter-spacing:.34em;color:#7E907F;font-weight:400;margin-top:3px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{color:#93A892;text-decoration:none;font-size:11px;letter-spacing:.18em;padding:9px 14px;border:1px solid transparent}
+nav a.on{color:#0B120E;background:#E8A33D;font-weight:700}
+nav a:hover{border-color:#3A4F3E;color:#EDF2E9}
+.lang{border:1px solid #3A4F3E;font-size:11px;display:flex}
+.lang b{background:#22301F;color:#EDF2E9;padding:8px 11px}
+.lang span{padding:8px 11px;font-family:"Noto Sans Devanagari",sans-serif}
+main{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding:34px 0 26px;min-height:0}
+.kicker{font-size:11px;letter-spacing:.32em;color:#E8A33D}
+.kicker::before{content:"▸ "}
+h1{font-size:64px;line-height:1.02;font-weight:600;letter-spacing:-.01em;color:#F2F5EE;margin:18px 0 20px;text-transform:uppercase}
+h1 em{font-style:normal;color:#E8A33D}
+.sub{font-size:13.5px;line-height:1.75;color:#9DB29C;max-width:520px}
+.cta{display:flex;gap:14px;margin-top:30px;align-items:stretch}
+.cta a.main{background:#E8A33D;color:#0B120E;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.14em;padding:17px 26px}
+.cta a.ghost{border:1px solid #3A4F3E;color:#C9D4C5;text-decoration:none;font-size:12px;letter-spacing:.14em;padding:17px 22px}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #2A3A2E;margin-top:38px}
+.readouts div{padding:16px 18px;border-right:1px solid #2A3A2E}
+.readouts div:last-child{border-right:0}
+.readouts b{font-size:38px;font-weight:600;color:#F2F5EE;display:block;line-height:1}
+.readouts b i{font-style:normal;color:#E8A33D;font-size:20px}
+.readouts span{font-size:9.5px;letter-spacing:.26em;color:#7E907F;display:block;margin-top:8px}
+.panel{border:1px solid #2A3A2E;display:flex;flex-direction:column;min-height:0}
+.panel .ph{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #2A3A2E;font-size:10px;letter-spacing:.24em;color:#93A892}
+.panel .ph b{color:#E8A33D}
+.photo{flex:1;position:relative;overflow:hidden;min-height:0}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.82)}
+.photo::after{content:"";position:absolute;inset:0;background:#173D32;mix-blend-mode:multiply;opacity:.45}
+.photo .tag{position:absolute;z-index:2;left:14px;bottom:12px;font-size:10px;letter-spacing:.2em;color:#EDF2E9;background:rgba(11,18,14,.78);padding:7px 10px;border-left:3px solid #E8A33D}
+.photo .cross{position:absolute;z-index:2;right:18%;top:34%;width:54px;height:54px;border:1px solid #E8A33D;border-radius:50%}
+.photo .cross::before,.photo .cross::after{content:"";position:absolute;background:#E8A33D}
+.photo .cross::before{left:50%;top:-12px;width:1px;height:78px}
+.photo .cross::after{top:50%;left:-12px;height:1px;width:78px}
+.rows{border-top:1px solid #2A3A2E}
+.rows div{display:flex;justify-content:space-between;padding:10px 14px;font-size:11px;letter-spacing:.12em;border-bottom:1px solid #1C291E;color:#9DB29C}
+.rows div:last-child{border-bottom:0}
+.rows b{color:#EDF2E9}.rows .hi{color:#E8A33D}
+footer{border-top:1px solid #2A3A2E;padding:12px 0 16px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.24em;color:#7E907F}
+footer b{color:#C9D4C5}
+</style></head><body>
+<div class="grid"></div>
+<svg class="contours" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1280 800">
+<g fill="none" stroke="#2E4A38" stroke-width="1">
+<path d="M-40 640 C 220 560, 340 700, 620 620 S 1080 520, 1340 600"/>
+<path d="M-40 690 C 240 610, 380 750, 640 670 S 1100 575, 1340 655"/>
+<path d="M-40 740 C 260 665, 420 800, 660 725 S 1120 630, 1340 710"/>
+<path d="M820 -30 C 900 120, 780 210, 900 330 S 1060 520, 1010 700"/>
+<path d="M900 -30 C 980 130, 865 225, 985 345 S 1140 530, 1090 700"/>
+</g></svg>
+<div class="frame">
+<header>
+ <div class="mark">ध</div>
+ <div class="word">DHAROHAR&nbsp;AI<small>CONSERVATION INTELLIGENCE · UDAIPUR</small></div>
+ <nav><a class="on" href="#">01 REPORT</a><a href="#">02 MAP</a><a href="#">03 HERITAGE</a><a href="#">04 SATELLITE</a><a href="#">05 DASHBOARD</a></nav>
+ <div class="lang"><b>EN</b><span>हिंदी</span></div>
+</header>
+<main>
+ <section>
+  <p class="kicker">SPACE-TO-STREET · SECTOR 24.585°N / 73.680°E</p>
+  <h1>Every phone<br>is a <em>sensor.</em><br>Every lake,<br>watched.</h1>
+  <p class="sub">Citizen photo + voice reports, fused with heritage repeat-photography and Sentinel-2 lake observations. Triaged by an explainable priority engine. Human decides closure.</p>
+  <div class="cta"><a class="main" href="#">▸ FILE A FIELD REPORT</a><a class="ghost" href="#">OPEN LIVE MAP</a></div>
+  <div class="readouts">
+   <div><b>86<i>/100</i></b><span>TOP PRIORITY · PICHOLA INFLOW</span></div>
+   <div><b>09</b><span>OPEN INCIDENTS · 5 SITES</span></div>
+   <div><b>50<i>m</i></b><span>DUPLICATE MERGE RADIUS</span></div>
+  </div>
+ </section>
+ <aside class="panel">
+  <div class="ph"><span>CAM 03 · GANGAUR GHAT</span><b>● REC</b><span>24.5793°N 73.6837°E</span></div>
+  <div class="photo"><img src="../apps/web/public/img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur"><div class="cross"></div><div class="tag">BASELINE 2024-01-15 · ORB ALIGN 0.95</div></div>
+  <div class="rows">
+   <div><span>INC-009 · FLOATING PLASTIC</span><b class="hi">PRIORITY 76 ▲ HIGH</b></div>
+   <div><span>DUPLICATE REPORTS MERGED</span><b>02 → 01 INCIDENT</b></div>
+   <div><span>GRIEVANCE DRAFT · HI + EN</span><b>PDF READY</b></div>
+  </div>
+ </aside>
+</main>
+<footer><span><b>DHAROHAR AI</b> · BUILD WITH GEMINI · GDG UDAIPUR</span><span>DEMO RECORDS LABELLED · NOT VERIFIED OBSERVATIONS</span><span>PHOTO: J. HAŁUN · CC BY-SA</span></footer>
+</div></body></html>
