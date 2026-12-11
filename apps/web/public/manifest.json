@@ -1,0 +1,15 @@
+{
+  "name": "DHAROHAR AI — Udaipur Conservation Intelligence",
+  "short_name": "DHAROHAR AI",
+  "description": "Every Smartphone Becomes a Conservation Sensor. Report lake pollution and heritage damage in Udaipur.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#F7F4ED",
+  "theme_color": "#173D32",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}

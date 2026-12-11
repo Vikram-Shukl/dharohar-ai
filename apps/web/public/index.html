@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173D32">
+<meta name="description" content="DHAROHAR AI — Udaipur heritage and lake conservation intelligence. Every Smartphone Becomes a Conservation Sensor.">
+<title>DHAROHAR AI — Udaipur Conservation Intelligence</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+
+<header class="topbar">
+  <svg class="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 120"><g fill="none" stroke="#D9C5A5" stroke-width="1"><path d="M-20 95 C180 40 320 115 540 70 S940 20 1220 80"/><path d="M-20 75 C200 20 340 95 560 52 S960 2 1220 58"/><path d="M-20 55 C220 2 360 75 580 34 S980-14 1220 38"/><path d="M-20 115 C160 62 300 132 520 90 S920 40 1220 100"/></g></svg>
+  <div class="topbar-inner">
+    <button class="wordmark" data-nav="report" aria-label="DHAROHAR AI home">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="5" fill="none" stroke="#D9C5A5" stroke-width="2"/><path d="M10 32 L19 15 L26 26 L31 18 L39 32 Z" fill="#D9C5A5"/><path d="M8 37 Q16 33 24 37 T40 37" fill="none" stroke="#7FB3C2" stroke-width="2.5"/></svg>
+      <span><strong>DHAROHAR <em>AI</em></strong><small data-i18n="tagline">Every Smartphone Becomes a Conservation Sensor</small></span>
+    </button>
+    <div class="top-actions">
+      <span class="place-tag">UDAIPUR · 24.585° N, 73.680° E</span>
+      <div class="lang" role="group" aria-label="Language / भाषा">
+        <button id="lang-en" aria-pressed="true">EN</button><button id="lang-hi" aria-pressed="false">हिंदी</button>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Primary">
+    <button data-nav="report" class="active"><span>01</span><span data-i18n="nav_report">Report</span></button>
+    <button data-nav="map"><span>02</span><span data-i18n="nav_map">Map</span></button>
+    <button data-nav="heritage"><span>03</span><span data-i18n="nav_heritage">Heritage Memory</span></button>
+    <button data-nav="satellite"><span>04</span><span data-i18n="nav_satellite">Satellite</span></button>
+    <button data-nav="dashboard"><span>05</span><span data-i18n="nav_dashboard">Dashboard</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div id="global-error" class="alert error hidden" role="alert"></div>
+
+<!-- ============ 01 REPORT ============ -->
+<section id="view-report" class="view active" aria-labelledby="report-h">
+  <div class="hero">
+    <div>
+      <p class="kicker" data-i18n="hero_kicker">SPACE-TO-STREET CONSERVATION INTELLIGENCE · UDAIPUR</p>
+      <h1 id="report-h" data-i18n="hero_h">See it. Photograph it. Protect it.</h1>
+      <p class="lede" data-i18n="hero_p">Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.</p>
+      <ol class="layers">
+        <li><b data-i18n="layer1_t">Street</b><span data-i18n="layer1">citizen photo + voice + GPS</span></li>
+        <li><b data-i18n="layer2_t">History</b><span data-i18n="layer2">repeat photography vs. baseline</span></li>
+        <li><b data-i18n="layer3_t">Space</b><span data-i18n="layer3">Sentinel-2 lake observations</span></li>
+      </ol>
+    </div>
+    <figure class="field-note">
+      <figcaption data-i18n="field_note">FIELD NOTE — HOW TO REPORT WELL</figcaption>
+      <ul>
+        <li data-i18n="tip1">Fill the frame with the issue; include a ghat step or wall edge for scale.</li>
+        <li data-i18n="tip2">Avoid faces and vehicle number plates where possible.</li>
+        <li data-i18n="tip3">AI reads visible evidence only. It cannot certify water safety or structural safety.</li>
+      </ul>
+    </figure>
+  </div>
+
+  <form id="report-form" novalidate>
+    <div class="steps">
+      <fieldset class="step">
+        <legend><span class="step-no">1</span> <span data-i18n="step_photo">Photograph</span></legend>
+        <label class="drop" id="photo-drop">
+          <input type="file" id="photo" accept="image/*" capture="environment">
+          <span id="photo-empty">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <b data-i18n="photo_cta">Take photo / upload</b>
+            <small data-i18n="photo_hint">Camera opens on phones. JPG or PNG, max ~10 MB.</small>
+          </span>
+          <img id="photo-preview" alt="" class="hidden">
+        </label>
+        <p class="field-msg" id="photo-msg"></p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-no">2</span> <span data-i18n="step_voice">Speak</span> <small data-i18n="optional">(optional)</small></legend>
+        <p class="hint" data-i18n="voice_hint">Say what you see, in Hindi or English. Typing is not required.</p>
+        <div class="row">
+          <button type="button" class="btn secondary" id="rec-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <span data-i18n="record">Record</span></button>
+          <span id="rec-status" class="hint" aria-live="polite"></span>
+        </div>
+        <audio id="audio-playback" controls class="hidden"></audio>
+        <button type="button" class="link-btn hidden" id="audio-clear" data-i18n="remove_voice">Remove voice note</button>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-no">3</span> <span data-i18n="step_loc">Location</span></legend>
+        <label for="site-select" data-i18n="site_label">Heritage / lake site (if known)</label>
+        <select id="site-select"><option value="" data-i18n="site_none">— Not a listed site —</option></select>
+        <div class="row">
+          <button type="button" class="btn secondary" id="gps-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span data-i18n="use_gps">Use my GPS</span></button>
+          <span id="gps-status" class="hint" aria-live="polite"></span>
+        </div>
+        <div class="coord-grid">
+          <div><label for="lat" data-i18n="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="24.5850"></div>
+          <div><label for="lng" data-i18n="lng">Longitude</label><input id="lng" inputmode="decimal" placeholder="73.6800"></div>
+        </div>
+        <details><summary data-i18n="pick_map">Pick on mini-map instead</summary>
+          <div id="mini-map" class="mini-map" aria-label="Mini map for picking location"></div>
+          <p class="hint" data-i18n="pick_map_hint">Tap the map to set coordinates. If the map cannot load, type coordinates or pick a site above.</p>
+        </details>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-no">4</span> <span data-i18n="step_desc">Describe</span> <small data-i18n="optional2">(optional)</small></legend>
+        <label for="desc" data-i18n="desc_label">What did you see? When did it start?</label>
+        <textarea id="desc" rows="3" maxlength="1000" data-i18n-ph="desc_ph" placeholder="e.g. Plastic and bottles floating near the ghat steps since morning…"></textarea>
+        <p class="hint"><span data-i18n="draft_note">Draft text and site are saved on this device only.</span> <span id="draft-saved"></span></p>
+      </fieldset>
+    </div>
+
+    <div class="submit-bar">
+      <div>
+        <b data-i18n="guest_note">Guest reporting — no login.</b>
+        <span data-i18n="guest_p">Your name is not published. Seeded demo records elsewhere in this app are labelled as demo data.</span>
+      </div>
+      <button type="submit" class="btn primary big" id="submit-btn" data-i18n="analyze">Analyze &amp; submit report</button>
+    </div>
+    <div id="submit-progress" class="progress hidden" aria-live="polite"><span class="bar"></span><span data-i18n="analyzing">Uploading evidence and running analysis…</span></div>
+  </form>
+
+  <div id="report-result" class="result hidden" aria-live="polite"></div>
+
+  <section class="panel qr-panel" aria-labelledby="qr-h">
+    <h2 id="qr-h"><span class="sec-no">QR</span> <span data-i18n="qr_h">Site QR codes — repeat-photography stations</span></h2>
+    <p class="hint" data-i18n="qr_p">Print and place at a ghat or monument. Scanning opens this report form with the site pre-selected.</p>
+    <div class="row wrap">
+      <label for="qr-site" data-i18n="qr_site">Site</label>
+      <select id="qr-site"></select>
+      <button class="btn secondary" id="qr-btn" data-i18n="qr_gen">Show QR code</button>
+    </div>
+    <div id="qr-out" aria-live="polite"></div>
+  </section>
+</section>
+
+<!-- ============ 02 MAP ============ -->
+<section id="view-map" class="view" aria-labelledby="map-h">
+  <div class="view-head"><h2 id="map-h"><span class="sec-no">02</span> <span data-i18n="map_h">Conservation map — Udaipur</span></h2>
+  <p class="hint" data-i18n="map_p">Marker shape + label show priority, not colour alone. Circles mark repeat-report hotspots. Demo records are labelled.</p></div>
+  <div class="filters" role="search">
+    <label><span data-i18n="f_search">Search</span><input id="map-search" type="search" data-i18n-ph="f_search_ph" placeholder="Title, site, category…"></label>
+    <label><span data-i18n="f_category">Category</span><select id="map-cat"><option value="" data-i18n="all">All</option></select></label>
+    <label><span data-i18n="f_status">Status</span><select id="map-status"><option value="" data-i18n="all2">All</option></select></label>
+    <label><span data-i18n="f_priority">Priority</span><select id="map-pri"><option value="" data-i18n="all3">All</option><option value="high" data-i18n="pri_high">High</option><option value="medium" data-i18n="pri_med">Medium</option><option value="low" data-i18n="pri_low">Low</option></select></label>
+    <label class="check"><input type="checkbox" id="map-hot" checked> <span data-i18n="f_hot">Hotspots</span></label>
+    <button class="btn secondary" id="map-refresh" data-i18n="refresh">Refresh</button>
+  </div>
+  <div class="map-layout">
+    <div>
+      <div id="map" aria-label="Incident map of Udaipur"></div>
+      <div id="map-fallback" class="alert warn hidden"></div>
+      <ul class="legend">
+        <li><span class="shape diamond high"></span><span data-i18n="pri_high2">High priority</span></li>
+        <li><span class="shape square medium"></span><span data-i18n="pri_med2">Medium</span></li>
+        <li><span class="shape circle low"></span><span data-i18n="pri_low2">Low</span></li>
+        <li><span class="shape site-mark"></span><span data-i18n="legend_site">Heritage / lake site</span></li>
+      </ul>
+    </div>
+    <aside>
+      <div id="incident-list" class="incident-list" aria-live="polite"></div>
+      <div id="incident-detail" class="detail hidden" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 03 HERITAGE ============ -->
+<section id="view-heritage" class="view" aria-labelledby="her-h">
+  <div class="view-head"><h2 id="her-h"><span class="sec-no">03</span> <span data-i18n="her_h">Heritage Memory — then vs. now</span></h2>
+  <p class="hint" data-i18n="her_p">ORB feature matching + RANSAC homography aligns the pair; SSIM measures structural similarity. Poor alignment returns “inconclusive” — pixel differences are never auto-labelled as damage.</p></div>
+  <div class="panel">
+    <div class="compare-inputs">
+      <div>
+        <label for="her-site" data-i18n="her_site">Baseline from site history</label>
+        <select id="her-site"><option value="" data-i18n="her_site_none">— Upload both images instead —</option></select>
+        <div id="her-history" class="history-strip"></div>
+        <label for="baseline-file" data-i18n="her_baseline">…or upload baseline (old) photo</label>
+        <input type="file" id="baseline-file" accept="image/*">
+      </div>
+      <div>
+        <label for="current-file" data-i18n="her_current">Current photo (same viewpoint)</label>
+        <input type="file" id="current-file" accept="image/*" capture="environment">
+        <p class="hint" data-i18n="her_tip">Stand where the baseline was taken. Same framing gives a trustworthy comparison.</p>
+        <div class="row wrap">
+          <button class="btn primary" id="compare-btn" data-i18n="her_run">Run comparison</button>
+          <button class="btn secondary" id="compare-demo" data-i18n="her_demo">Use seeded demo pair</button>
+        </div>
+      </div>
+    </div>
+    <div id="compare-progress" class="progress hidden"><span class="bar"></span><span data-i18n="her_running">Aligning photographs (ORB + RANSAC)…</span></div>
+    <div id="compare-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 04 SATELLITE ============ -->
+<section id="view-satellite" class="view" aria-labelledby="sat-h">
+  <div class="view-head"><h2 id="sat-h"><span class="sec-no">04</span> <span data-i18n="sat_h">Satellite intelligence — lake surface extent</span></h2>
+  <p class="hint" data-i18n="sat_p">Sentinel-2 NDWI (green vs. near-infrared) estimates visible surface-water area. It does not measure depth, volume, or chemical contamination, and cannot see individual plastic items.</p></div>
+  <div id="sat-banner"></div>
+  <div class="sat-layout">
+    <div>
+      <div id="sat-map" aria-label="Lake boundary map"></div>
+      <div id="sat-map-fallback" class="alert warn hidden"></div>
+      <label class="check"><input type="checkbox" id="sat-lakes" checked> <span data-i18n="sat_lakes">Show approximate lake boundaries (Pichola, Fateh Sagar)</span></label>
+    </div>
+    <div id="sat-out" aria-live="polite"></div>
+  </div>
+  <section class="panel">
+    <h3 data-i18n="ndwi_h">How NDWI works</h3>
+    <div class="ndwi">
+      <svg viewBox="0 0 520 130" role="img" aria-label="NDWI diagram: green band minus near-infrared band, divided by their sum">
+        <rect x="10" y="30" width="90" height="60" fill="#3E7C4F"/><text x="55" y="65" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">GREEN</text><text x="55" y="108" text-anchor="middle" font-size="11" fill="#68736D">B03 · 560 nm</text>
+        <text x="122" y="68" font-size="22" fill="#17201D">−</text>
+        <rect x="145" y="30" width="90" height="60" fill="#8C4A2F"/><text x="190" y="65" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">NIR</text><text x="190" y="108" text-anchor="middle" font-size="11" fill="#68736D">B08 · 842 nm</text>
+        <text x="257" y="68" font-size="22" fill="#17201D">÷</text>
+        <rect x="280" y="30" width="110" height="60" fill="#F7F4ED" stroke="#173D32"/><text x="335" y="58" text-anchor="middle" font-size="12" fill="#17201D">GREEN + NIR</text><text x="335" y="78" text-anchor="middle" font-size="11" fill="#68736D">normalised</text>
+        <text x="412" y="68" font-size="22" fill="#17201D">=</text>
+        <rect x="435" y="30" width="75" height="60" fill="#347D91"/><text x="472" y="65" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">NDWI</text><text x="472" y="108" text-anchor="middle" font-size="11" fill="#68736D">&gt; 0 ≈ water</text>
+      </svg>
+      <p class="hint" data-i18n="ndwi_p">Water reflects green light and absorbs near-infrared, so NDWI &gt; 0 flags likely water pixels (10 m Sentinel-2 pixels). Cloud masking and the exact threshold change the estimate — treat areas as approximate, with dates attached.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ============ 05 DASHBOARD ============ -->
+<section id="view-dashboard" class="view" aria-labelledby="dash-h">
+  <div class="view-head"><h2 id="dash-h"><span class="sec-no">05</span> <span data-i18n="dash_h">Conservation dashboard</span></h2>
+  <p class="hint" data-i18n="dash_p">Human review queue first. AI recommends; people decide closure.</p></div>
+  <div class="alert warn" data-i18n="demo_banner">Demonstration build: seeded records are labelled “demo” and are not verified conservation observations.</div>
+  <div id="dash-metrics" class="metrics" aria-live="polite"></div>
+  <div class="dash-grid">
+    <section class="panel"><h3 data-i18n="dash_cat">Incidents by category</h3><div id="dash-chart"></div></section>
+    <section class="panel"><h3 data-i18n="dash_queue">Verification queue — needs human review</h3><div id="dash-queue"></div></section>
+  </div>
+  <section class="panel">
+    <div class="row wrap between">
+      <h3 data-i18n="dash_table">All incidents</h3>
+      <label><span data-i18n="admin_token">Admin token</span> <input id="admin-token" type="password" autocomplete="off" placeholder="demo-admin"></label>
+    </div>
+    <p class="hint" data-i18n="token_note">Token is kept in sessionStorage only (this tab) and sent as X-Admin-Token for status updates.</p>
+    <div class="filters">
+      <label><span data-i18n="f_search2">Search</span><input id="dash-search" type="search"></label>
+      <label><span data-i18n="f_status2">Status</span><select id="dash-status"><option value="" data-i18n="all4">All</option></select></label>
+      <button class="btn secondary" id="dash-refresh" data-i18n="refresh2">Refresh</button>
+    </div>
+    <div class="table-wrap"><table id="dash-table-el">
+      <thead><tr><th data-i18n="th_incident">Incident</th><th data-i18n="th_cat">Category</th><th data-i18n="th_pri">Priority</th><th data-i18n="th_reports">Reports</th><th data-i18n="th_status">Status</th><th data-i18n="th_update">Update status</th></tr></thead>
+      <tbody id="dash-tbody"></tbody>
+    </table></div>
+    <div id="dash-msg" aria-live="polite"></div>
+  </section>
+</section>
+</main>
+
+<footer>
+  <p><b>DHAROHAR AI</b> · <span data-i18n="footer1">Space-to-Street Conservation Intelligence for Udaipur.</span></p>
+  <p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

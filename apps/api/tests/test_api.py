@@ -1,0 +1,88 @@
+from conftest import scene_bytes, noise_bytes
+
+def post_report(client, desc="plastic bottles floating garbage in lake", lat=24.5793, lng=73.6837, img=None):
+    return client.post("/api/v1/reports",
+                       files={"image": ("p.png", img or scene_bytes(), "image/png")},
+                       data={"description": desc, "lat": lat, "lng": lng, "language": "en"})
+
+def test_health_and_sites(client):
+    h = client.get("/health").json()
+    assert h["status"] == "ok" and h["gemini_configured"] is False and h["mode"] == "offline_heuristic"
+    sites = client.get("/api/v1/sites").json()
+    assert len(sites) == 5 and sites[0]["name"] == "Lake Pichola" and sites[0]["name_hi"]
+    qr = client.get("/api/v1/sites/1/qr").json()
+    assert qr["report_url"] == "/?site=1" and qr["qr_png_base64"]
+    hist = client.get("/api/v1/sites/1/history").json()
+    assert hist and "synthetic" in hist[0]["source"].lower()
+
+def test_seeded_incidents_labeled(client):
+    inc = client.get("/api/v1/incidents").json()
+    seeded = [i for i in inc if i["source_type"] == "seeded_demo"]
+    assert len(seeded) >= 8
+    sat = client.get("/api/v1/satellite/observations").json()
+    assert len(sat) == 4 and all(s["source_type"] == "seeded_demo" for s in sat)
+    assert all("NOT" in s["source"] for s in sat)
+    dash = client.get("/api/v1/dashboard/summary").json()
+    assert dash["total_incidents"] >= 8 and "seeded" in dash["demo_data_notice"].lower()
+
+def test_report_and_duplicate_merge(client):
+    r1 = post_report(client); assert r1.status_code == 200, r1.text
+    b1 = r1.json()
+    assert b1["duplicate_status"] == "new" and b1["duplicate_of"] is None
+    assert b1["analysis"]["category"] == "floating_plastic_waste"
+    assert b1["analysis"]["mode"] == "offline_heuristic"
+    assert b1["analysis"]["human_review_required"] is True
+    assert 0 <= b1["priority"]["score"] <= 100 and b1["priority"]["explanation"]
+    r2 = post_report(client)  # identical photo, same place/category
+    b2 = r2.json()
+    assert b2["duplicate_status"] == "merged" and b2["incident_id"] == b1["incident_id"]
+    detail = client.get(f"/api/v1/incidents/{b1['incident_id']}").json()
+    assert detail["report_count"] == 2 and len(detail["reports"]) == 2
+    assert detail["status_history"]
+
+def test_different_problem_same_location_not_merged(client):
+    r = post_report(client, desc="graffiti spray paint on wall")
+    assert r.json()["duplicate_status"] == "new"
+    assert r.json()["analysis"]["category"] == "graffiti"
+
+def test_invalid_upload_and_auth(client):
+    bad = client.post("/api/v1/reports",
+                      files={"image": ("x.txt", b"not an image", "text/plain")},
+                      data={"lat": 24.57, "lng": 73.68})
+    assert bad.status_code in (415, 422)
+    fake = client.post("/api/v1/reports",
+                       files={"image": ("x.png", b"not an image", "image/png")},
+                       data={"lat": 24.57, "lng": 73.68})
+    assert fake.status_code == 422
+    inc = client.get("/api/v1/incidents").json()[0]
+    noauth = client.patch(f"/api/v1/incidents/{inc['id']}/status", json={"status": "under_review"})
+    assert noauth.status_code == 401
+    bad_transition = client.patch(f"/api/v1/incidents/{inc['id']}/status",
+                                  json={"status": "closed"}, headers={"X-Admin-Token": "demo-admin"})
+    assert bad_transition.status_code == 409
+    ok = client.patch(f"/api/v1/incidents/{inc['id']}/status",
+                      json={"status": "under_review", "note": "triage"},
+                      headers={"X-Admin-Token": "demo-admin"})
+    assert ok.status_code == 200 and ok.json()["status"] == "under_review"
+
+def test_comparison_grievance_pdf_resolution(client):
+    cmp = client.post("/api/v1/comparisons",
+                      files={"baseline": ("b.png", scene_bytes(), "image/png"),
+                             "current": ("c.png", scene_bytes(change=True), "image/png")}).json()
+    assert cmp["verdict"] == "change_detected" and cmp["diff_image_url"]
+    inc_id = post_report(client, desc="garbage kachra dumping near ghat", lat=24.5805, lng=73.6785).json()["incident_id"]
+    g = client.post("/api/v1/grievances/generate", json={"incident_id": inc_id}).json()
+    assert g["sampark_url"] == "https://sampark.rajasthan.gov.in/"
+    assert "महोदय" in g["hindi_draft"] and "Subject" in g["english_draft"]
+    pdf = client.get(f"/api/v1/grievances/{g['id']}/pdf")
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    res = client.post(f"/api/v1/incidents/{inc_id}/resolution",
+                      files={"image": ("r.png", scene_bytes(change=True), "image/png")}).json()
+    assert res["human_approval_required"] is True
+    assert res["recommendation"] in ("likely_improved", "still_visible", "inconclusive")
+
+def test_nearby_and_media_traversal(client):
+    near = client.get("/api/v1/incidents/nearby", params={"lat": 24.5793, "lng": 73.6837, "radius_m": 300}).json()
+    assert near and all("distance_m" in n for n in near)
+    assert client.get("/media/..%2F..%2Fetc%2Fpasswd").status_code in (400, 404)
+    assert client.get("/media/demo_lake.png").status_code == 200

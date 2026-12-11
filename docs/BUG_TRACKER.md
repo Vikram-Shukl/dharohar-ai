@@ -1,0 +1,22 @@
+# Bug Tracker
+
+Severity: Critical = security/data-loss/workflow dead · High = P0 feature failure · Medium = partial/usability · Low = cosmetic. A bug is resolved only after fix + regression test + re-run.
+
+Template: `ID | Title | Severity | Repro | Expected | Actual | Root cause | Fix | Regression test | Status`
+
+## Known limitations entered as tracked items (not hidden)
+| ID | Title | Severity | Status | Notes |
+|---|---|---|---|---|
+| LIM-001 | Live Gemini unverified — no `GEMINI_API_KEY` in env (key exists in builder's n8n only) | High | BLOCKED | Heuristic fallback labelled; verify QA-001/003/013 once key provided via env/secure entry |
+| LIM-002 | Earth Engine NDWI not run — no EE credentials; dashboard satellite values are seeded synthetic, labelled | High | BLOCKED | `scripts/earth_engine_ndwi.py` ready; FR-051…057 BLOCKED |
+| LIM-003 | SQLite runtime: no PostGIS/RLS enforcement; haversine proximity; token admin auth | Medium | OPEN (accepted) | Postgres schema in `database/`; see TECHNICAL_DECISIONS #1 |
+| LIM-004 | ORB alignment only if OpenCV installed; otherwise viewpoint-shifted pairs return inconclusive | Medium | OPEN (accepted) | Safe failure by design |
+| LIM-005 | Heuristic analysis cannot transcribe voice or truly classify; template Hindi | Medium | OPEN (accepted) | Always labelled `offline_heuristic`; human review required |
+| LIM-006 | Historical baseline photos are controlled demo pairs, not verified archival imagery with rights | Medium | OPEN | Replace with licensed/curated photos + attribution before real deployment |
+| LIM-007 | Department directory is small and curated; routing must be verified with authorities before real use | Medium | OPEN | Grievance is a draft; citizen submits on Sampark |
+| LIM-008 | OSM tile usage fine for demo; needs provider/attribution plan at scale | Low | OPEN | |
+| LIM-009 | Hindi PDF shaping (ReportLab + Devanagari) pending QA-011 verification | High | OPEN | Fallback: English PDF + Hindi text |
+| LIM-010 | P1 features deferred (FR-010/011/012/021/022/031/032/041/042/050/058/059/066/080) | Low | DEFERRED | By plan; P0 first |
+
+## Defects found in QA
+_None recorded yet — QA run pending. Add rows here with repro steps as found; do not delete fixed rows._

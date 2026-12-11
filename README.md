@@ -1,0 +1,56 @@
+# DHAROHAR AI
+
+**Every Smartphone Becomes a Conservation Sensor.**
+Space-to-Street Conservation Intelligence for Udaipur's lakes and heritage — citizen photo/voice reports, Gemini analysis, heritage repeat-photography comparison, duplicate consolidation, explainable priority, map dashboard, satellite NDWI pipeline, bilingual grievance PDF, and human-approved resolution verification.
+
+Built solo for the Build with Gemini Mini Hackathon (GDG/CCD Udaipur): submission 17 Dec 2026, pitch 20 Dec 2026.
+
+## Quickstart
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # optional: set GEMINI_API_KEY + ADMIN_TOKEN
+uvicorn app.main:app --app-dir apps/api --host 0.0.0.0 --port 8000
+# Citizen PWA + admin dashboard: http://localhost:8000
+# Health: http://localhost:8000/health · API docs: http://localhost:8000/docs
+```
+Or Docker: `docker compose up --build` (see `docs/DEPLOYMENT.md` for Cloud Run).
+
+Without `GEMINI_API_KEY` the app still runs end-to-end using a clearly labelled offline heuristic (`analysis_source: offline_heuristic` in API and UI) — it never disguises heuristic output as Gemini.
+
+## How it works
+1. **Report** — QR/photo/voice (Hindi or English)/GPS-or-manual pin, review before submit. No install.
+2. **Analyse** — Gemini structured output validated by Pydantic (category, observations, severity, limitations, department, bilingual text), or labelled heuristic fallback.
+3. **Consolidate** — duplicates matched on 50 m + 24 h + category + perceptual image hash; evidence preserved; uncertain matches need human confirmation.
+4. **Prioritise** — deterministic 0–100 score with per-factor explanation; evidence quality separate.
+5. **Remember** — Heritage Memory: baseline vs current photo, alignment + SSIM + change highlight; poor alignment returns *inconclusive*, not "damage".
+6. **Watch** — Sentinel-2 NDWI Earth Engine script (`scripts/earth_engine_ndwi.py`) for lake surface-water area.
+7. **Act** — bilingual grievance draft + PDF evidence package; citizen submits on Rajasthan Sampark. Admin verifies, tracks lifecycle, and approves closure after resolution-photo comparison.
+
+Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite default (Postgres/PostGIS schema in `database/`), vanilla PWA + Leaflet/OpenStreetMap, Pillow/numpy CV (dHash/SSIM, ORB if OpenCV present), ReportLab PDF, Docker. Deviations from the original Next.js/Supabase/Google Maps plan are documented in `docs/TECHNICAL_DECISIONS.md`.
+
+## Honest status
+| Area | Status |
+|---|---|
+| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; QA run pending (`docs/QA_REPORT.md`) |
+| Gemini live analysis | Code built, **not yet verified** — no API key in env yet; labelled heuristic fallback active |
+| Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
+| Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |
+| P1 features (14 of 80 requirements) | Deferred by plan |
+
+Full matrix: `docs/REQUIREMENTS_TRACEABILITY.md` (59 implemented, 7 blocked, 14 deferred, 0 marked passed until QA executes). Seeded demo records are labelled `seeded_demo` everywhere; satellite surface area is never presented as volume, depth, or live monitoring.
+
+## Demo
+5-minute script + wifi/Gemini failure fallbacks: `docs/DEMO_PLAN.md`. Judge summary: `docs/PITCH.md`.
+
+## Screenshots
+_To be captured during the design audit (Phase 7) into `docs/screenshots/` — citizen report flow, map dashboard, heritage comparison, satellite panel, grievance PDF. No screenshots are claimed until they exist._
+
+## Docs
+`docs/PRD.md` · `IMPLEMENTATION_PLAN.md` · `ARCHITECTURE.md` · `REQUIREMENTS_TRACEABILITY.md` · `TECHNICAL_DECISIONS.md` · `TEST_PLAN.md` · `SECURITY_PLAN.md` · `DEMO_PLAN.md` · `DESIGN_SYSTEM.md` · `REPOSITORY_RESEARCH.md` · `SKILLS_USED.md` · `BUG_TRACKER.md` · `QA_REPORT.md` · `HACKATHON_JUDGE_REVIEW.md` · `PITCH.md` · `DEPLOYMENT.md` · `datasets/README.md`
+
+## Tests
+```bash
+pytest -q
+```
+CI (`.github/workflows/ci.yml`) runs backend tests, a JS syntax check, and a basic secret scan. Results belong in `docs/QA_REPORT.md` — unexecuted tests are recorded as BLOCKED, never passed.
