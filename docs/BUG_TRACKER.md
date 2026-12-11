@@ -20,3 +20,9 @@ Template: `ID | Title | Severity | Repro | Expected | Actual | Root cause | Fix 
 
 ## Defects found in QA
 _None recorded yet — QA run pending. Add rows here with repro steps as found; do not delete fixed rows._
+
+## Integration bugs found & fixed 2026-12-11
+- BUG-INT-001 (High): Heritage comparison missed color-only changes (graffiti/algae) because diff was grayscale-only. Fix: color-aware max-channel diff on homography-warped RGB. Verified: change_detected, 12 regions, tests still 14/14.
+- BUG-INT-002 (High): CSP blocked Leaflet CDN + fonts, map blank. Fix: self-host Leaflet 1.9.4 in vendor/, CSP allowlist OSM tiles + Google Fonts.
+- BUG-INT-003 (Medium): Dockerfile/README entrypoint `apps.api.main:app` wrong. Fix: `uvicorn app.main:app --app-dir apps/api`.
+- OPEN: OSM tiles blank in headless screenshot despite 200 via curl; verify in real Chrome before demo; fallback is marker/list view which works.

@@ -40,3 +40,10 @@ Axe scan: BLOCKED. Security tests (QA-012/016/017 + TEST_PLAN list): BLOCKED. Pe
 
 ## Defects
 Log in BUG_TRACKER.md; summarise counts here after the run.
+
+## Executed run — 2026-12-11 (integration verification by lead agent)
+- Backend unit/integration: **14 passed, 0 failed** (`pytest apps/api/tests -q`).
+- Live boot verified: `/health`, `/`, `/api/v1/sites`, `/api/v1/dashboard/summary` (8 seeded demo incidents), report POST -> floating_plastic_waste severity 7 priority 76 high, identical second report -> duplicate_status=merged into same incident, grievance generate (Hindi+English), PDF download 200 `%PDF-1.4` 19,986 bytes, admin PATCH 401 without token / 200 with token, QR endpoint returns PNG base64, site history returns labeled synthetic baseline.
+- Heritage comparison: ORB+RANSAC alignment_quality 0.951; graffiti-style color change initially MISSED (grayscale-only diff, luminance-similar colors) -> fixed with color-aware max-channel diff on homography-warped RGB -> verdict change_detected with 12 change regions. Regression covered by existing comparison tests (14 passed after fix).
+- Browser screenshots captured headless Chrome: report desktop/mobile, map, dashboard, satellite (docs/screenshots/). Found+fixed: CSP blocked Leaflet CDN and OSM tiles -> Leaflet self-hosted in apps/web/public/vendor/, CSP allows tile.openstreetmap.org + Google Fonts. Map markers/filters/list verified in screenshot; tile rendering in headless capture still blank (tiles return 200 via curl; verify in real browser).
+- NOT verified: live Gemini (no GEMINI_API_KEY in env), Earth Engine (no access), voice transcription (stored only in heuristic mode), real-device camera/GPS, Hindi PDF shaping quality beyond Devanagari font embedding.
