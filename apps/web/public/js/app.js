@@ -1093,6 +1093,8 @@ $$("[data-goto-report]").forEach(function(a){
     });
   },{threshold:.12});
   els.forEach(function(el){io.observe(el);});
+  /* safety: never leave content blurred/invisible if IO misfires */
+  setTimeout(function(){els.forEach(function(el){el.classList.add("in");});},2600);
 })();
 
 /* ============================================================
