@@ -4,3 +4,4 @@ __pycache__/
 apps/api/data/*.db
 apps/api/data/uploads/
 .env
+tools/figma-mcp/node_modules/

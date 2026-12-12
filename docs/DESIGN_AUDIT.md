@@ -91,3 +91,19 @@ Figma: oEmbed confirms both files exist — "Software Sections" (figma.com/desig
 
 Screenshots: docs/screenshots/v3-report.png, v3-map.png, v3-heritage.png, v3-satellite.png, v3-dashboard.png, v3-mobile.png (1280x900 / 390x844, headless Chrome, viewed and iterated).
 Verification: node --check OK; backend boot + /health OK; report POST smoke merged as duplicate (floating_plastic_waste); pytest 14/14. Hindi i18n added for all new chrome. Known limitation unchanged: OSM tiles blank in headless capture (markers/list render; verify in real Chrome before demo).
+
+## v4 — Magic UI components (2026-12-12)
+Real source read from magicuidesign/magicui (MIT, commit 56da040,
+apps/www/registry/magicui/*.tsx); mechanisms ported to vanilla, restyled to
+forest/sandstone/ivory/lake/amber (no purple-blue/neon):
+- Border Beam: masked border-box, 120px gradient square on offset-path rect, 6s linear, around hero frame.
+- Animated Beam: Street->History->Space node strip above multi-section, quadratic SVG paths
+  recomputed on resize, gradient pulse 5s easeOutExpo, amber->lake stops (32.5% stop as source).
+- Magic Card: bento cursor spotlight, radial 240px at pointer, hover opacity .8/.3s, reset on leave.
+- Number Ticker: spring damping 60/stiffness 100 integrated in rAF, once-in-view; line-grid,
+  bento priority, dashboard metrics (replaces GSAP counter feel).
+- Blur Fade: reveal = blur(6px)+y14, .45s easeOut, delay .04+stagger.
+- Animated List: verification queue items scale .85->1 spring-overshoot bezier, 90ms stagger.
+- Marquee: aligned to source defaults repeat=4, 40s, pause-on-hover, edge fade retained.
+- Bento Grid: existing simple bento retained (source auto-rows/grid pattern already matched Kole layout 5).
+Attribution: apps/web/public/vendor/ATTRIBUTION.md. Reduced-motion disables beam/list/marquee/blur.

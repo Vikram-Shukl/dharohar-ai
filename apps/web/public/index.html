@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Motion components adapted from Magic UI (MIT, Copyright Magic UI) — see vendor/ATTRIBUTION.md -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173D32">
@@ -67,6 +68,7 @@
       <button class="btn secondary big" data-nav="map"><span data-i18n="hero_map">Open the live map</span></button>
     </div>
     <figure class="hero-shot">
+      <span class="border-beam" aria-hidden="true"><i></i></span>
       <img src="img/pichola-hero.jpg" alt="Lake Pichola and the City Palace shoreline, Udaipur">
       <figcaption class="hero-overlay" id="hero-overlay" aria-live="polite">
         <div class="ov-head"><span class="mono" data-i18n="ov_top">TOP PRIORITY · SEEDED DEMO</span><span class="ov-live"><span class="dot"></span><span data-i18n="ov_live">LIVE FEED</span></span></div>
@@ -87,6 +89,12 @@
   <section class="multi" aria-labelledby="multi-h">
     <div class="section-head"><p class="kicker mono">STREET · HISTORY · SPACE</p>
       <h2 id="multi-h" data-i18n="multi_h">Three layers. One incident record.</h2></div>
+    <div class="beam-flow" id="beam-flow" aria-hidden="true">
+      <svg class="beam-svg" id="beam-svg" fill="none" aria-hidden="true"></svg>
+      <div class="beam-node" data-beam="street"><img src="img/gangaur-ghat.jpg" alt=""><span class="mono">01 STREET</span></div>
+      <div class="beam-node" data-beam="history"><img src="img/city-palace.jpg" alt=""><span class="mono">02 HISTORY</span></div>
+      <div class="beam-node" data-beam="space"><img src="img/fateh-sagar.jpg" alt=""><span class="mono">03 SPACE</span></div>
+    </div>
     <div class="multi-grid">
       <div class="multi-tabs" role="tablist" aria-label="Intelligence layers">
         <button role="tab" id="mtab-street" aria-selected="true" aria-controls="mpanel-street" data-multi="street">

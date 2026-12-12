@@ -881,8 +881,8 @@ function renderDashboard(s){
      <b>${esc(v)}</b></div>`).join(""):`<p class="hint">—</p>`;
   const queue=state.incidents.filter(i=>i.human_review_required||i.needs_human_review||
     ["needs_review","under_review","reported"].includes(i.status));
-  $("#dash-queue").innerHTML=queue.length?queue.slice(0,12).map(i=>
-    `<div class="queue-item"><b>${esc(incTitle(i))}</b> ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}
+  $("#dash-queue").innerHTML=queue.length?queue.slice(0,12).map((i,qi)=>
+    `<div class="queue-item anim-list-item" style="animation-delay:${Math.min(qi*0.09,0.9)}s"><b>${esc(incTitle(i))}</b> ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}
      <br><small>${esc(titleCase(i.category))} · ${esc(titleCase(i.status||"reported"))} · ${esc(t("priority"))} ${priorityOf(i)===null?"—":Math.round(priorityOf(i))}/100</small></div>`).join("")
     :`<p class="hint">${esc(t("queue_empty"))}</p>`;
   renderDashTable();
@@ -1006,7 +1006,7 @@ applyLang();
     ["AMBRAI GHAT","mq-sans"],["City Palace","mq-serif"],["Sentinel-2 · ESA","mq-mono"],
     ["Gemini","mq-light"],["OpenStreetMap","mq-mono"],["Rajasthan Sampark","mq-serif"]];
   var html=items.map(function(x){return '<span class="mq-item '+x[1]+'">'+pin+x[0]+'</span>';}).join("");
-  track.innerHTML=html+html; /* duplicated for seamless -50% loop */
+  var copy='<span class="mq-copy">'+html+"</span>"; track.innerHTML=copy+copy+copy+copy; /* Magic UI marquee: repeat=4 */
 })();
 
 /* Layout 3: clickable multi-section with auto-switch + progress */
@@ -1091,16 +1091,118 @@ $$("[data-goto-report]").forEach(function(a){
     });
   },{threshold:.12});
   els.forEach(function(el){io.observe(el);});
-  /* dashboard counters */
-  var metrics=document.getElementById("dash-metrics");
-  if(metrics && window.gsap && window.MutationObserver){
-    new MutationObserver(function(){
-      metrics.querySelectorAll(".metric b").forEach(function(b){
-        var end=parseFloat(b.textContent); if(isNaN(end)||b.dataset.counted) return;
-        b.dataset.counted="1"; var obj={v:0};
-        gsap.to(obj,{v:end,duration:1.1,ease:"power2.out",
-          onUpdate:function(){b.textContent=Math.round(obj.v);}});
+})();
+
+/* ============================================================
+   v4 — Magic UI mechanisms in vanilla (MIT, Copyright Magic UI)
+   ============================================================ */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* MagicCard spotlight: pointer -> --mx/--my (gradientSize 200, reset off-card) */
+  document.querySelectorAll(".bento-card").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty("--mx",(e.clientX-r.left)+"px");
+      card.style.setProperty("--my",(e.clientY-r.top)+"px");
+    });
+    card.addEventListener("pointerleave",function(){
+      card.style.setProperty("--mx","-200px"); card.style.setProperty("--my","-200px");
+    });
+  });
+
+  /* BlurFade stagger: delay 0.04 + i*0.06 within each parent group */
+  document.querySelectorAll(".bento,.linegrid,.steps").forEach(function(group){
+    Array.from(group.children).forEach(function(el,i){
+      el.style.setProperty("--bf-delay",(0.04+i*0.06)+"s");
+    });
+  });
+
+  /* AnimatedBeam: quadratic paths node->node, gradient x1/x2 pulse,
+     duration 5s, easeOutExpo cubic-bezier(0.16,1,0.3,1), repeat infinite */
+  var flow=document.getElementById("beam-flow"), svg=document.getElementById("beam-svg");
+  if(flow&&svg){
+    var nodes=Array.from(flow.querySelectorAll(".beam-node"));
+    var grads=[];
+    function build(){
+      var fr=flow.getBoundingClientRect();
+      svg.setAttribute("width",fr.width); svg.setAttribute("height",fr.height);
+      svg.setAttribute("viewBox","0 0 "+fr.width+" "+fr.height);
+      var defs="",paths="";
+      for(var i=0;i<nodes.length-1;i++){
+        var a=nodes[i].querySelector("img").getBoundingClientRect();
+        var b=nodes[i+1].querySelector("img").getBoundingClientRect();
+        var sx=a.left-fr.left+a.width/2, sy=a.top-fr.top+a.height/2;
+        var ex=b.left-fr.left+b.width/2, ey=b.top-fr.top+b.height/2;
+        var d="M "+sx+","+sy+" Q "+((sx+ex)/2)+","+(sy-46)+" "+ex+","+ey;
+        defs+='<linearGradient id="beam-g'+i+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="0">'
+          +'<stop stop-color="#B78129" stop-opacity="0"/><stop stop-color="#B78129"/>'
+          +'<stop offset="32.5%" stop-color="#347D91"/>'
+          +'<stop offset="100%" stop-color="#347D91" stop-opacity="0"/></linearGradient>';
+        paths+='<path d="'+d+'" stroke="#68736D" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>'
+          +'<path d="'+d+'" stroke="url(#beam-g'+i+')" stroke-width="2.5" stroke-linecap="round"/>';
+      }
+      svg.innerHTML="<defs>"+defs+"</defs>"+paths;
+      grads=Array.from(svg.querySelectorAll("linearGradient")).map(function(g,i){
+        var a=nodes[i].querySelector("img").getBoundingClientRect();
+        var b=nodes[i+1].querySelector("img").getBoundingClientRect();
+        return {g:g,x0:a.left-fr.left,x1:b.left-fr.left};
       });
-    }).observe(metrics,{childList:true});
+    }
+    build();
+    if("ResizeObserver" in window) new ResizeObserver(build).observe(flow);
+    window.addEventListener("resize",build);
+    if(!reduced){
+      var t0=performance.now();
+      (function tick(now){
+        var p=((now-t0)%5000)/5000;
+        var e=1-Math.pow(1-p,4); /* easeOutExpo approximation of cubic-bezier(.16,1,.3,1) */
+        grads.forEach(function(o){
+          var w=o.x1-o.x0;
+          o.g.setAttribute("x1",o.x0+w*(-0.1+1.2*e));
+          o.g.setAttribute("x2",o.x0+w*(0+1.0*e));
+        });
+        requestAnimationFrame(tick);
+      })(t0);
+    }else{
+      grads.forEach(function(o){o.g.setAttribute("x1",o.x0);o.g.setAttribute("x2",o.x1);});
+    }
+  }
+
+  /* NumberTicker: spring damping 60 stiffness 100, once in view.
+     Targets landing line-grid, bento priority, dashboard metrics. */
+  function springTo(el,end,suffix){
+    if(reduced){el.firstChild.textContent=end;return;}
+    var x=0,v=0,last=performance.now(),done=false;
+    setTimeout(function(){if(!done){done=true;el.firstChild.textContent=String(end);}},1800); /* rAF-throttle safety */
+    (function step(now){
+      var dt=Math.max(0,Math.min((now-last)/1000,0.05)); last=now; /* clamp: virtual-time rAF can jump */
+      var n=Math.max(1,Math.ceil(dt/0.008)), h=dt/n;
+      for(var i=0;i<n;i++){ var F=-100*(x-end)-60*v; v+=F*h; x+=v*h; }
+      x=Math.max(0,Math.min(x,end*1.5+1)); el.firstChild.textContent=String(Math.round(x));
+      if(done) return;
+      if(Math.abs(x-end)>0.5||Math.abs(v)>0.5) requestAnimationFrame(step);
+      else{done=true;el.firstChild.textContent=String(end);}
+    })(last);
+  }
+  function tickerize(el){
+    if(!el||el.dataset.ticker) return;
+    var m=el.textContent.trim().match(/^(\d+)/); if(!m) return;
+    var end=parseInt(m[1],10); if(end===0) return;
+    el.dataset.ticker="1";
+    /* keep suffix markup (e.g. <span>m</span>, <span>/100</span>) intact */
+    if(el.firstChild&&el.firstChild.nodeType===3) el.firstChild.textContent="0";
+    else el.insertBefore(document.createTextNode("0"),el.firstChild);
+    if(!("IntersectionObserver" in window)){springTo(el,end);return;}
+    new IntersectionObserver(function(en,io){
+      if(en[0].isIntersecting){io.disconnect(); springTo(el,end);}
+    },{threshold:.4}).observe(el);
+  }
+  document.querySelectorAll(".linegrid b,.bc-big").forEach(tickerize);
+  var metrics=document.getElementById("dash-metrics");
+  if(metrics&&"MutationObserver" in window){
+    new MutationObserver(function(){
+      metrics.querySelectorAll(".metric b").forEach(tickerize);
+    }).observe(metrics,{childList:true,subtree:true});
   }
 })();

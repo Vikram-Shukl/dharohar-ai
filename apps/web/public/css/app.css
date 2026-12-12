@@ -386,3 +386,57 @@ footer{margin-top:96px;border-top:1px solid var(--ink);background:var(--paper)}
   .reveal{opacity:1;transform:none}
   .multi-tabs button[aria-selected="true"] .mt-progress span{animation:none;width:100%}
 }
+
+/* ============================================================
+   v4 — Magic UI components adapted to vanilla (MIT, Copyright Magic UI)
+   Source: github.com/magicuidesign/magicui registry/magicui/*.tsx
+   Mechanisms ported faithfully, restyled to Dharohar tokens.
+   ============================================================ */
+/* BorderBeam: mask border-box, gradient square travelling offset-path rect, 6s linear infinite */
+.hero-shot{position:relative}
+.border-beam{position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;
+  pointer-events:none;z-index:3;
+  -webkit-mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);
+  -webkit-mask-clip:padding-box,border-box;-webkit-mask-composite:source-in;
+  mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);
+  mask-clip:padding-box,border-box;mask-composite:intersect}
+.border-beam i{position:absolute;width:120px;aspect-ratio:1;display:block;
+  background:linear-gradient(to left,var(--amber),var(--lake),transparent);
+  offset-path:rect(0 auto auto 0 round 120px);offset-distance:0%;
+  animation:border-beam 6s linear infinite}
+@keyframes border-beam{to{offset-distance:100%}}
+/* AnimatedBeam flow strip: nodes + SVG gradient pulse (JS, easeOutExpo 5s) */
+.beam-flow{position:relative;max-width:1240px;margin:6px auto 26px;padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center}
+.beam-svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.beam-node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.beam-node img{width:64px;height:64px;object-fit:cover;border-radius:50%;
+  border:3px solid var(--paper);box-shadow:var(--shadow);background:var(--sand-2)}
+.beam-node .mono{color:var(--forest);font-weight:700;background:var(--ivory);padding:2px 8px;border-radius:999px}
+/* MagicCard: cursor radial spotlight (gradientSize 200) + border gradient, hover opacity .3s */
+.bento-card{position:relative;overflow:hidden;--mx:-200px;--my:-200px}
+.bento-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx) var(--my),rgba(217,197,165,.55),transparent 100%);
+  opacity:0;transition:opacity .3s;z-index:0}
+.bento-card.dark::before{background:radial-gradient(240px circle at var(--mx) var(--my),rgba(52,125,145,.5),transparent 100%)}
+.bento-card:hover::before{opacity:.8}
+.bento-card>*{position:relative;z-index:1}
+/* BlurFade: blur 6px + y offset, .4s easeOut, delay .04+stagger (JS sets --bf-delay) */
+.reveal{opacity:0;transform:translateY(14px);filter:blur(6px);
+  transition:opacity .45s ease-out,transform .45s ease-out,filter .45s ease-out;
+  transition-delay:var(--bf-delay,0.04s)}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
+/* AnimatedList: spring scale/opacity in (stiffness 350 damping 40 -> overshoot bezier) */
+.anim-list-item{animation:list-in .55s cubic-bezier(.34,1.4,.64,1) both;transform-origin:top center}
+@keyframes list-in{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+/* Marquee (Magic UI): repeat 4, --duration 40s, pause on hover, edge fade kept */
+.marquee-track{gap:0;padding:6px 0;animation-duration:40s}
+.mq-copy{display:flex;gap:64px;padding-right:64px;flex-shrink:0;align-items:center}
+@keyframes marquee{to{transform:translateX(-25%)}}
+/* NumberTicker tabular */
+.linegrid b,.metric b,.bc-big{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  .border-beam i{animation:none;opacity:0}
+  .anim-list-item{animation:none}
+  .reveal{filter:none}
+}

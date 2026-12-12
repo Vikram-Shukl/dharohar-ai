@@ -19,6 +19,8 @@ Honesty note: these repositories were **assessed from documentation/knowledge** 
 | pgvector/pgvector | Vector search | PostgreSQL License | Not integrated | Semantic embeddings are P1+; hash+category+geo covers MVP duplicates. |
 | TanStack/query, dexie/Dexie.js, colinhacks/zod | Data fetching/offline/validation (React stack) | MIT | Not integrated | Vanilla PWA decision (TECHNICAL_DECISIONS #2); offline drafts are P1/DEFERRED. |
 | shadcn-ui/ui, motiondivision/motion | UI primitives/animation | MIT | Not integrated | Same vanilla decision; design tokens implemented in plain CSS. |
+| magicuidesign/magicui | Animated UI components | MIT | **Integrated (adapted)** | Commit 56da040; Border Beam, Animated Beam, Magic Card, Number Ticker, Blur Fade, Animated List, Marquee, Bento mechanisms ported to vanilla JS/CSS, restyled to Dharohar tokens. Attribution in vendor/ATTRIBUTION.md. |
+| GLips/Figma-Context-MCP (Framelink) | Figma file -> AI context via MCP | MIT | Assessed, not run | Needs Figma API token (unavailable); Kole Jain layouts implemented from transcript + oEmbed instead. No Figma import claimed. |
 | microsoft/playwright | E2E testing | Apache-2.0 | Planned in TEST_PLAN | To be recorded in QA_REPORT when actually run. |
 | dequelabs/axe-core | Accessibility testing | MPL-2.0 | Planned | Same as above. |
 | pytest-dev/pytest | Backend tests | MIT | **Integrated** (CI) | Unit/integration suite. |
