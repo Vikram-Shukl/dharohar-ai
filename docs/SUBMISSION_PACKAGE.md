@@ -8,7 +8,7 @@ Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
 speaker notes, builder script build_deck.py). GitHub push DONE 12 Dec 2026:
 https://github.com/Vikram-Shukl/dharohar-ai (public, main branch); repo URL + QR
 added to slide 8 and speaker note updated, deck rebuilt and verified.
-Demo video DONE 12 Dec 2026: docs/dharohar-ai-demo.mp4 (62 s, 1080p landscape,
+Demo video made 12 Dec 2026 (62 s, 1080p landscape, kept local, to be added later;
 real app screenshots, English AI voiceover, burned captions; demo labels visible).
 Pending user decision: keep AI voice or re-record with his own voice.
 
@@ -44,7 +44,7 @@ one idea per slide, real Udaipur photos (credits on slide 8). No stock/AI imager
 
 Speaker notes per slide: reuse DEMO_PLAN.md timings (5-min pitch, 20 Dec).
 
-## 2. Demo video — DONE 12 Dec 2026 (docs/dharohar-ai-demo.mp4)
+## 2. Demo video — made 12 Dec 2026, kept local, add later
 
 Built: 62 s, 1080p landscape, real app screenshots, English AI voiceover, burned
 captions, demo labels visible. Pending user decision: keep AI voice or re-record
@@ -67,7 +67,7 @@ visible and say the degradation line from DEMO_PLAN.md. Never hide the label.
 - 12 Dec: Gemini key via secure entry → live analysis + voice verified, docs updated [vikram: key only]
 - 13 Dec: GitHub repo created + pushed — DONE 12 Dec: https://github.com/Vikram-Shukl/dharohar-ai (public, main)
 - 14 Dec: Deck built from section 1, screenshots from live app [agent] — DONE early 12 Dec, repo QR added slide 8
-- 15 Dec: Demo video — DONE 12 Dec (docs/dharohar-ai-demo.mp4, AI voice) [vikram: keep AI voice or record own]
+- Demo video: made 12 Dec, kept local for now [vikram: add later, keep AI voice or record own]
 - 16 Dec: Full rehearsal x3 timed, OSM tiles checked in real Chrome, fresh-seed run [both]
 - 17 Dec: Submit before evening, not 11:59 PM. Verify links open logged-out [both]
 - 20 Dec: Top-10 pitch — DEMO_PLAN.md script, hotspot + backup recording ready [vikram]
