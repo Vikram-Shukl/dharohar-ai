@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DHAROHAR AI pitch deck — 8 slides, matches UI v6 (warm gray, white cards, coral).
-Content source: docs/SUBMISSION_PACKAGE.md, updated 12 Dec 2026 (live Gemini verified, tests 16/16).
+Content source: docs/SUBMISSION_PACKAGE.md, updated 12 Dec 2026 (live Gemini verified, tests 23/23).
 Run: ../../.venv/bin/python build_deck.py
 """
 from pathlib import Path
@@ -228,7 +228,7 @@ notes(s, "Grievance PDF verified end-to-end (Hindi + English). Admin PATCH retur
 s = slide(); footer(s, 8)
 kicker(s, 0.7, 0.6, "Status · honesty · ask")
 text(s, 0.7, 1.0, 11.9, 1.0, "Built, tested, labelled.", size=38, font=HEAD, bold=True)
-stats = [("16/16", "backend tests passing"), ("Live", "Gemini analysis verified 12 Dec"),
+stats = [("23/23", "backend tests passing"), ("Live", "Gemini analysis verified 12 Dec"),
          ("5", "Udaipur sites seeded, labelled demo"), ("0", "fabricated measurements")]
 for i, (n, d) in enumerate(stats):
     x = 0.7 + i * 3.05

@@ -32,13 +32,13 @@ Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite
 ## Honest status
 | Area | Status |
 |---|---|
-| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **16/16 tests passed** (`docs/QA_REPORT.md`) |
+| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **23/23 tests passed** (`docs/QA_REPORT.md`) |
 | Gemini live analysis | **Verified live 2026-12-12** via Secure Vault connector (text + vision + audio report, structured JSON); `GEMINI_API_KEY` route for own machine; labelled heuristic fallback |
 | Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
 | Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |
 | P1 features (14 of 80 requirements) | Deferred by plan |
 
-Full matrix: `docs/REQUIREMENTS_TRACEABILITY.md` (59 implemented, 7 blocked, 14 deferred; backend/integration subset verified 16/16 on 2026-12-12, browser/manual rows stay IMPLEMENTED until separately verified). Seeded demo records are labelled `seeded_demo` everywhere; satellite surface area is never presented as volume, depth, or live monitoring.
+Full matrix: `docs/REQUIREMENTS_TRACEABILITY.md` (59 implemented, 7 blocked, 14 deferred; backend/integration subset verified 23/23 on 2026-12-12, browser/manual rows stay IMPLEMENTED until separately verified). Seeded demo records are labelled `seeded_demo` everywhere; satellite surface area is never presented as volume, depth, or live monitoring.
 
 ## Demo
 5-minute script + wifi/Gemini failure fallbacks: `docs/DEMO_PLAN.md`. Judge summary: `docs/PITCH.md`.

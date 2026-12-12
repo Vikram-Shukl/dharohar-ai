@@ -2,7 +2,7 @@
 
 Prepared 12 Dec 2026. Three deliverables: GitHub repo, short demo video, pitch deck.
 Status updated 12 Dec 2026: UI v6 (Kole Jain Figma file via official Figma MCP +
-resources collections, Geist/DM Sans); backend tests 16/16; live Gemini VERIFIED
+resources collections, Geist/DM Sans); backend tests 23/23; live Gemini VERIFIED
 (photo + Hindi text, confidence in UI); satellite data labelled synthetic/demo.
 Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
 speaker notes, builder script build_deck.py). Repo link/QR slot on slide 8 notes
