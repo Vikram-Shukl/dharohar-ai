@@ -288,10 +288,14 @@ def _comparison_response(result: dict):
             "limitations": result["limitations"], "diff_image_url": diff_url}
 
 @app.post("/api/v1/comparisons")
-async def comparisons(current: UploadFile = File(...),
+async def comparisons(current: UploadFile | None = File(None),
                       baseline: UploadFile | None = File(None),
-                      site_id: int | None = Form(None)):
-    cur_data, _ = await read_image(current)
+                      site_id: int | None = Form(None),
+                      demo: str | None = Form(None),
+                      use_demo_pair: str | None = Form(None)):
+    cur_data = None
+    if current is not None and current.filename:
+        cur_data, _ = await read_image(current)
     if baseline is not None and baseline.filename:
         base_data, _ = await read_image(baseline)
     elif site_id:
@@ -305,6 +309,19 @@ async def comparisons(current: UploadFile = File(...),
         base_data = path.read_bytes()
     else:
         raise HTTPException(422, "Provide either a baseline file or site_id.")
+    if cur_data is None:
+        if not (demo or use_demo_pair):
+            raise HTTPException(422, "Provide a current photo, or use the seeded demo pair.")
+        # Seeded demo pair: derive a "current" frame from the synthetic baseline
+        # with a visible colour change, clearly a demonstration, not a real photo.
+        import io as _io
+        from PIL import Image as _Image, ImageDraw as _Draw
+        img = _Image.open(_io.BytesIO(base_data)).convert("RGB")
+        d = _Draw.Draw(img)
+        w, h = img.size
+        d.rectangle([w * 0.55, h * 0.45, w * 0.85, h * 0.75], fill=(200, 40, 90))
+        d.rectangle([w * 0.08, h * 0.70, w * 0.35, h * 0.88], fill=(30, 160, 60))
+        buf = _io.BytesIO(); img.save(buf, format="PNG"); cur_data = buf.getvalue()
     return _comparison_response(orchestrator.conservation.compare(base_data, cur_data))
 
 @app.get("/api/v1/satellite/observations")
