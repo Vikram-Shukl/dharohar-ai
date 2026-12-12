@@ -354,13 +354,29 @@ function factorsOf(o){
 function factorBars(o){
   const fs = factorsOf(o);
   if(!fs.length) return "";
-  return `<h3>${esc(t("priority_why"))}</h3>` + fs.map(f=>{
+  const total = priorityOf(o);
+  return `<h3>${esc(t("priority_why"))}</h3><div class="breakdown">` + fs.map(f=>{
     const pct = f.value===null ? 0 : Math.max(0,Math.min(100, f.max>0 ? f.value/f.max*100 : f.value));
     return `<div class="factor"><div class="factor-head"><span>${esc(titleCase(f.name))}</span>
-      <span>${f.value===null?"—":f.value}${f.max&&f.max!==100?" / "+f.max:""}</span></div>
+      <span class="mono factor-val">${f.value===null?"—":f.value}${f.max&&f.max!==100?" / "+f.max:""}</span></div>
       <div class="track"><div class="fill" style="width:${pct}%"></div></div>
       ${f.note?`<small class="hint">${esc(f.note)}</small>`:""}</div>`;
-  }).join("");
+  }).join("") + (total!==null ? `<div class="breakdown-total">
+      <span><span class="status-dot ${priorityBand(o)}" aria-hidden="true"></span>${esc(t("priority"))}</span>
+      <b class="mono">${Math.round(total)} / 100</b></div>
+      <div class="track total-track"><div class="fill" style="width:${Math.max(0,Math.min(100,total))}%"></div></div>` : "")
+    + `</div>`;
+}
+/* v6 confidence meter: renders only a real value from the payload (0-1 or 0-100) */
+function confidenceHtml(o){
+  const a = o.analysis||{};
+  let c = num(pick(a,["confidence","ai_confidence","confidence_score"]) ?? pick(o,["confidence","ai_confidence","confidence_score"]));
+  if(c===null) return "";
+  if(c<=1) c = c*100;
+  c = Math.max(0,Math.min(100,Math.round(c)));
+  return `<div class="conf-demo conf-real">
+    <div class="conf-head"><span class="mono">${esc(t("conf_h"))}</span><b class="mono">${c}%</b></div>
+    <div class="conf-meter" role="img" aria-label="${esc(t("conf_h"))} ${c}%"><span class="conf-knob" style="--p:${c}%"></span></div></div>`;
 }
 function listHtml(v){
   const arr = Array.isArray(v) ? v : (v ? [v] : []);
@@ -434,6 +450,7 @@ function renderReportResult(o){
      </dl>
      <h3>${esc(t("severity"))}: ${esc(sevLabel)}</h3>
      <div class="meter" role="img" aria-label="${esc(t("severity"))} ${esc(sevLabel)}"><i class="${sevClass}" style="width:${sevPct}%"></i></div>
+     ${confidenceHtml(o)}
      <h3>${esc(t("observations"))}</h3>${listHtml(pick(a,["observations","visible_observations"])||pick(o,["observations"]))}
      <h3>${esc(t("limitations"))}</h3>${listHtml(pick(a,["limitations","evidence_limitations","uncertainty"])||pick(o,["limitations"]))}
      <h3>${esc(t("action"))}</h3><p>${esc(pick(a,["recommended_action","suggested_action","action"])||pick(o,["recommended_action"],"—"))}</p>
@@ -551,12 +568,13 @@ function renderIncidentList(){
   const items=filteredIncidents();
   list.innerHTML = items.length ? items.map(i=>{
     const band=priorityBand(i), score=priorityOf(i);
-    return `<button class="incident-card pri-${band} ${state.selectedIncident&&String(state.selectedIncident.id)===String(i.id)?"selected":""}" data-inc="${esc(i.id)}">
-      <b>${esc(incTitle(i))} ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}</b>
-      <small>${esc(titleCase(i.category))} · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}
-      ${score!==null?"("+Math.round(score)+"/100)":""} · ${esc(titleCase(i.status||"reported"))}
+    return `<button class="incident-card task-row pri-${band} ${state.selectedIncident&&String(state.selectedIncident.id)===String(i.id)?"selected":""}" data-inc="${esc(i.id)}">
+      <span class="task-check ${["closed","resolved"].includes(i.status)?"done":""}" aria-hidden="true"></span>
+      <span class="task-main"><b>${esc(incTitle(i))} ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}</b>
+      <small><span class="tag-chip tag-${band}">${esc(titleCase(i.category))}</span> ${esc(titleCase(i.status||"reported"))}
       · ${esc(pick(i,["report_count","reports"],1))} ${esc(t("reports_word"))}
-      ${incLat(i)!==null?`· ${incLat(i).toFixed(4)}, ${incLng(i).toFixed(4)}`:""}</small></button>`;
+      ${incLat(i)!==null?`· <span class="value-chip mono">${incLat(i).toFixed(4)}, ${incLng(i).toFixed(4)}</span>`:""}</small></span>
+      <span class="task-due mono">${score!==null?Math.round(score)+"/100":"—"}<small>${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</small></span></button>`;
   }).join("") : `<p class="hint">${esc(t("no_incidents"))}</p>`;
   $$("[data-inc]",list).forEach(b=>b.addEventListener("click",()=>{
     const inc=state.incidents.find(x=>String(x.id)===b.dataset.inc);
@@ -878,13 +896,17 @@ function renderDashboard(s){
   $("#dash-chart").innerHTML=entries.length?entries.map(([k,v])=>
     `<div class="chart-row"><span>${esc(titleCase(k))}</span>
      <div class="chart-track"><div class="chart-fill" style="width:${(num(v)||0)/max*100}%"></div></div>
-     <b>${esc(v)}</b></div>`).join(""):`<p class="hint">—</p>`;
+     <b class="mono chart-val">${esc(v)}</b></div>`).join(""):`<p class="hint">—</p>`;
   const queue=state.incidents.filter(i=>i.human_review_required||i.needs_human_review||
     ["needs_review","under_review","reported"].includes(i.status));
   $("#dash-queue").innerHTML=queue.length?queue.slice(0,12).map((i,qi)=>
-    `<div class="queue-item anim-list-item" style="animation-delay:${Math.min(qi*0.09,0.9)}s"><b>${esc(incTitle(i))}</b> ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}
-     <br><small>${esc(titleCase(i.category))} · ${esc(titleCase(i.status||"reported"))} · ${esc(t("priority"))} ${priorityOf(i)===null?"—":Math.round(priorityOf(i))}/100</small></div>`).join("")
+    `<div class="queue-item task-row anim-list-item" style="animation-delay:${Math.min(qi*0.09,0.9)}s">
+     <span class="task-check" aria-hidden="true"></span>
+     <span class="task-main"><b>${esc(incTitle(i))}</b> ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}
+     <small><span class="tag-chip tag-${priorityBand(i)}">${esc(titleCase(i.category))}</span> ${esc(titleCase(i.status||"reported"))}</small></span>
+     <span class="task-due mono">${priorityOf(i)===null?"—":Math.round(priorityOf(i))+"/100"}<small>${esc(t("priority"))}</small></span></div>`).join("")
     :`<p class="hint">${esc(t("queue_empty"))}</p>`;
+  renderDashStrip();
   renderDashTable();
 }
 function renderDashTable(){
@@ -899,7 +921,7 @@ function renderDashTable(){
      <td>${esc(titleCase(i.category))}</td>
      <td><span class="shape ${band==="high"?"diamond":band==="medium"?"square":"circle"}"></span>${priorityOf(i)===null?"—":Math.round(priorityOf(i))} · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</td>
      <td>${esc(pick(i,["report_count","reports"],1))}</td>
-     <td>${esc(titleCase(i.status||"reported"))}</td>
+     <td><span class="status-chip"><span class="status-dot ${band}" aria-hidden="true"></span>${esc(titleCase(i.status||"reported"))}</span></td>
      <td><label class="hidden" for="st-${esc(i.id)}">${esc(t("th_update"))}</label>
        <select id="st-${esc(i.id)}">${STATUSES.map(s=>
          `<option value="${s}" ${s===i.status?"selected":""}>${esc(titleCase(s))}</option>`).join("")}</select>
@@ -1197,7 +1219,7 @@ $$("[data-goto-report]").forEach(function(a){
     /* keep suffix markup (e.g. <span>m</span>, <span>/100</span>) intact */
     if(el.firstChild&&el.firstChild.nodeType===3) el.firstChild.textContent="0";
     else el.insertBefore(document.createTextNode("0"),el.firstChild);
-    if(!("IntersectionObserver" in window)){springTo(el,end);return;}
+    if(reduced||!("IntersectionObserver" in window)){springTo(el,end);return;}
     new IntersectionObserver(function(en,io){
       if(en[0].isIntersecting){io.disconnect(); springTo(el,end);}
     },{threshold:.4}).observe(el);
@@ -1210,3 +1232,144 @@ $$("[data-goto-report]").forEach(function(a){
     }).observe(metrics,{childList:true,subtree:true});
   }
 })();
+
+/* ============================================================
+   v6 — Kole collections patterns (layout ideas only)
+   AI Startups step-timeline · confidence meter · breakdown rows
+   task rows · segmented controls · doodle accents · dashboard strip
+   ============================================================ */
+Object.assign(I18N.en,{
+  multi_h_a:"Three layers. One",multi_h_chip:"incident",multi_h_b:"record.",
+  hb_sev:"Severity",hb_env:"Environment",hb_her:"Heritage",hb_exp:"Exposure",
+  conf_demo:"AI CONFIDENCE · DEMO",conf_h:"AI CONFIDENCE",
+  pipe_k:"REPORT PIPELINE · ILLUSTRATIVE",pipe_h:"How a report is processed",
+  pipe_note:"What runs on the server after you submit. This card is illustrative, not a live feed of your report.",
+  pipe_done:"DONE",pipe_wait:"QUEUED",pipe_active:"RUNNING",
+  pipe1_t:"Photo received",pipe1:"Evidence is stored with coordinates and timestamp. Guest reporting, no account.",
+  pipe2_t:"Gemini analysis",pipe2_c1:"category",pipe2_c2:"severity",
+  pipe2:"Visible evidence only: category, severity, observations, limitations. Offline heuristic mode is labelled when Gemini is not configured.",
+  pipe3_t:"Duplicate check",pipe3:"Same category within 50 m and 24 h, perceptual-hash match. Uncertain pairs go to human review.",
+  pipe4_t:"Priority scoring",pipe4_c:"5 factors",
+  pipe4:"Severity, environment, heritage, exposure, recurrence. Every score shows its breakdown.",
+  pipe5_t:"Grievance draft",pipe5:"Bilingual draft prepared for Rajasthan Sampark. You submit it yourself.",
+  settings_h:"Console settings",settings_lang:"Language",
+  settings_lang_p:"Interface language for this device.",
+  strip_total:"TOTAL INCIDENTS",strip_open:"open",strip_review:"in review",strip_closed:"closed"
+});
+Object.assign(I18N.hi,{
+  multi_h_a:"तीन परतें। एक",multi_h_chip:"घटना",multi_h_b:"रिकॉर्ड।",
+  hb_sev:"गंभीरता",hb_env:"पर्यावरण",hb_her:"विरासत",hb_exp:"प्रभाव",
+  conf_demo:"AI आत्मविश्वास · डेमो",conf_h:"AI आत्मविश्वास",
+  pipe_k:"रिपोर्ट पाइपलाइन · उदाहरण",pipe_h:"रिपोर्ट कैसे संसाधित होती है",
+  pipe_note:"जमा करने के बाद सर्वर पर क्या चलता है। यह कार्ड उदाहरण है, आपकी रिपोर्ट का लाइव फ़ीड नहीं।",
+  pipe_done:"हो गया",pipe_wait:"कतार में",pipe_active:"चल रहा है",
+  pipe1_t:"फ़ोटो मिला",pipe1:"प्रमाण निर्देशांक और समय के साथ संग्रहीत होता है। अतिथि रिपोर्टिंग, खाता नहीं।",
+  pipe2_t:"Gemini विश्लेषण",pipe2_c1:"श्रेणी",pipe2_c2:"गंभीरता",
+  pipe2:"केवल दिखने वाला प्रमाण: श्रेणी, गंभीरता, अवलोकन, सीमाएँ। Gemini कॉन्फ़िगर न हो तो ऑफ़लाइन मोड लेबल होता है।",
+  pipe3_t:"डुप्लिकेट जाँच",pipe3:"50 मीटर और 24 घंटे के भीतर एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं।",
+  pipe4_t:"प्राथमिकता स्कोर",pipe4_c:"5 कारक",
+  pipe4:"गंभीरता, पर्यावरण, विरासत, प्रभाव, पुनरावृत्ति। हर स्कोर अपना विवरण दिखाता है।",
+  pipe5_t:"शिकायत ड्राफ़्ट",pipe5:"राजस्थान संपर्क हेतु द्विभाषी ड्राफ़्ट तैयार। आप स्वयं जमा करते हैं।",
+  settings_h:"कंसोल सेटिंग्स",settings_lang:"भाषा",
+  settings_lang_p:"इस डिवाइस हेतु इंटरफ़ेस भाषा।",
+  strip_total:"कुल घटनाएँ",strip_open:"खुली",strip_review:"समीक्षा में",strip_closed:"बंद"
+});
+applyLang();
+
+/* Pipeline: collapsible rows + active step cycles (illustrative), reduced-motion = static */
+(function(){
+  var pipe=document.getElementById("pipeline"); if(!pipe) return;
+  var steps=Array.from(pipe.querySelectorAll(".pipe-step"));
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var active=1, timer=null;
+  function paint(){
+    steps.forEach(function(li,i){
+      var state=i<active?"done":i===active?"active":"wait";
+      li.dataset.state=state;
+      var st=li.querySelector(".pipe-state");
+      if(st) st.textContent=t(state==="done"?"pipe_done":state==="active"?"pipe_active":"pipe_wait");
+    });
+  }
+  steps.forEach(function(li){
+    var btn=li.querySelector(".pipe-row"), detail=li.querySelector(".pipe-detail");
+    btn.addEventListener("click",function(){
+      var open=btn.getAttribute("aria-expanded")==="true";
+      btn.setAttribute("aria-expanded",String(!open));
+      if(detail) detail.hidden=open;
+    });
+  });
+  function play(){
+    if(reduced||timer) return;
+    timer=setInterval(function(){ active=(active+1)%(steps.length+1); if(active===steps.length) active=0; paint(); },2400);
+  }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} }
+  pipe.addEventListener("mouseenter",stop); pipe.addEventListener("mouseleave",play);
+  pipe.addEventListener("focusin",stop); pipe.addEventListener("focusout",play);
+  ["lang-en","lang-hi"].forEach(function(id){var el=document.getElementById(id); if(el) el.addEventListener("click",function(){setTimeout(paint,0);});});
+  paint(); play();
+})();
+
+/* Segmented quick-switch mirrors the multi-section tabs (single source of truth: tab click) */
+(function(){
+  var segs=Array.from(document.querySelectorAll("[data-seg]")); if(!segs.length) return;
+  function sync(){
+    segs.forEach(function(b){
+      var tab=document.getElementById("mtab-"+b.dataset.seg);
+      b.setAttribute("aria-pressed",String(!!tab&&tab.getAttribute("aria-selected")==="true"));
+    });
+  }
+  segs.forEach(function(b){
+    b.addEventListener("click",function(){
+      var tab=document.getElementById("mtab-"+b.dataset.seg);
+      if(tab) tab.click();
+      sync();
+    });
+  });
+  var tabs=document.querySelectorAll("[data-multi]");
+  if("MutationObserver" in window){
+    var mo=new MutationObserver(sync);
+    tabs.forEach(function(tab){ mo.observe(tab,{attributes:true,attributeFilter:["aria-selected"]}); });
+  }
+  sync();
+})();
+
+/* Settings language segmented control drives the real nav language toggle */
+(function(){
+  var btns=Array.from(document.querySelectorAll("[data-set-lang]")); if(!btns.length) return;
+  function sync(){
+    btns.forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.setLang===lang)); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click",function(){
+      var target=document.getElementById(b.dataset.setLang==="hi"?"lang-hi":"lang-en");
+      if(target) target.click();
+      sync();
+    });
+  });
+  ["lang-en","lang-hi"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener("click",function(){ setTimeout(sync,0); });
+  });
+  sync();
+})();
+
+/* Dashboard header strip: big mono total + thin status bar (real incident counts) */
+function renderDashStrip(){
+  var el=document.getElementById("dash-strip"); if(!el) return;
+  var total=state.incidents.length;
+  var closed=state.incidents.filter(function(i){return ["closed","resolved"].includes(i.status);}).length;
+  var review=state.incidents.filter(function(i){
+    return i.human_review_required||i.needs_human_review||["needs_review","under_review"].includes(i.status);
+  }).length;
+  var open=Math.max(0,total-closed-review);
+  function pct(n){ return total?Math.round(n/total*100):0; }
+  el.innerHTML='<div class="strip-num"><b class="mono">'+total+'</b><span class="mono">'+esc(t("strip_total"))+'</span></div>'
+    +'<div class="strip-bar" role="img" aria-label="'+esc(t("strip_open"))+" "+open+", "+esc(t("strip_review"))+" "+review+", "+esc(t("strip_closed"))+" "+closed+'">'
+    +'<i class="strip-open" style="width:'+pct(open)+'%"></i>'
+    +'<i class="strip-review" style="width:'+pct(review)+'%"></i>'
+    +'<i class="strip-closed" style="width:'+pct(closed)+'%"></i></div>'
+    +'<div class="strip-legend mono">'
+    +'<span><span class="status-dot high" aria-hidden="true"></span>'+open+" "+esc(t("strip_open"))+'</span>'
+    +'<span><span class="status-dot medium" aria-hidden="true"></span>'+review+" "+esc(t("strip_review"))+'</span>'
+    +'<span><span class="status-dot low" aria-hidden="true"></span>'+closed+" "+esc(t("strip_closed"))+'</span></div>';
+}

@@ -115,3 +115,70 @@ Attribution: apps/web/public/vendor/ATTRIBUTION.md. Reduced-motion disables beam
 - Hero preview is real Dharohar mini-dashboard (incident task cards, priority 86/78/68, Urgent chips, coral bars), top-priority card live-fed from API (ov-* ids preserved), seeded demo labelled. No Kole brand/text/logos copied; layout system only. No fake logos/stats.
 - v3/v4 systems retained restyled: marquee, multi-section, straight-line grid, nav images, Magic UI border/animated beam (recolored coral/amber), spotlight, ticker, blur-fade.
 - Screenshots: docs/screenshots/v5-home.png, v5-home-full.png, v5-bento.png, v5-dashboard.png, v5-mobile.png. Compared against hero.png/frame614.png composition. Known capture artifacts: number ticker + blur-fade mid-animation under headless virtual time (dashboard metrics show 0 in capture; settle ~1s in real browser).
+
+## v6 — Kole collections patterns + Kole site type system (2026-12-12)
+Research (parent agent): 35 reference images downloaded OK from kolejain.com/resources
+collections (Dashboard UI, AI Startups, Kill boring designs, Weirdly Perfect UI,
+Captivating Sections, Dashboard Flaws, Software colors) and viewed as contact sheets.
+Kole's own site fonts found in homepage HTML preloads: DM Sans + Geist.
+Layout ideas only; no Kole brand, text, or images copied.
+
+Fonts chosen (Google Fonts, CSP already allowed fonts.googleapis.com/gstatic):
+- Display/headlines: Geist 500/600/700, -0.03em; hero clamp(3.2rem,7vw,5.2rem),
+  section titles clamp(2.4rem,4.5vw,3.4rem), card titles 1.5-1.85rem.
+- Serif italic accent word inside sans headlines: Instrument Serif italic
+  (hero "conservation sensor", coral, 1.08em optical bump).
+- Body/UI: DM Sans 400/500/700, 16px/1.6. Mono labels: Geist Mono, eyebrow
+  11px / .18em / uppercase. Hindi: Noto Sans Devanagari in every stack;
+  html[lang=hi] headings use Noto Sans Devanagari 700 (Geist has no Devanagari).
+- Fraunces/Manrope/IBM Plex Mono removed from HTML + CSS (grep = 0).
+
+Patterns applied per section:
+1. AI Startups step-timeline: "How a report is processed" pipeline card below the
+   hero preview — Photo received -> Gemini analysis -> Duplicate check -> Priority
+   scoring -> Grievance draft; green done dot / coral pulsing active dot, query-style
+   chips (50 m, 24 h, 0-100...), collapsible rows (aria-expanded), active step cycles
+   every 2.4s, pauses on hover/focus, static under prefers-reduced-motion.
+   Honestly labelled "REPORT PIPELINE · ILLUSTRATIVE — not a live feed".
+2. AI confidence meter (red->amber->green gradient, knob, %): labelled demo instance
+   (82%) in hero preview chart column; report result panel renders the same meter
+   only when the API payload carries a real confidence value (none today — the API
+   has no confidence field, so nothing is fabricated).
+3. Usage-breakdown rows: priority factor breakdown restyled as label/mono-value rows
+   with dividers, total row (status dot + score/100), thin progress tracks.
+4. Weirdly Perfect task rows (check circle, title, coloured tag chip, right-aligned
+   mono label): hero preview incident cards, map incident list, dashboard queue.
+   Expense-style horizontal bars with mono end values: hero preview factor bars
+   (replacing vertical bars) + dashboard category chart values.
+5. Segmented controls (pill container, active white segment + shadow): Street/
+   History/Space quick-switch synced to the multi-section tabs, language toggle,
+   dashboard settings language control. Blue-pill value chips for coordinates.
+   Toggle switches on the real hotspot/lake-boundary checkboxes. Filter selects
+   restyled as pills with mono eyebrow labels.
+6. Kill-boring doodles: hand-drawn SVG sparkle + dashed curved arrow at the hero
+   (aria-hidden), highlighted word chip ("incident", soft green, -1deg) in the
+   multi-section headline.
+7. Dashboard Flaws incident tracking: big Geist Mono total + thin status bar strip
+   (open/review/closed, real counts) above metrics; clean table rows with status
+   dot + chip. Software-colors rule: one accent (coral) + neutrals + semantic
+   status colours; stray lake-blue accents audited out (kickers, badges, site mark).
+8. Settings-page rows: dashboard "Console settings" panel with right-aligned real
+   controls only — language segmented control and the existing admin-token input
+   (moved, same id). No fake demo-data toggle added.
+
+Fixes found via screenshots: reduced-motion marquee no longer stacks 4 duplicate
+rows; number ticker settles immediately under reduced motion; pipeline initial
+data-state in HTML so dots paint before JS; service-worker cache bumped to v6.
+All element IDs preserved (none removed; dash-strip/pipeline/settings-h added),
+Hindi i18n added EN+HI for every new string (193 data-i18n keys, 0 missing),
+2600ms reveal safety timeout untouched.
+
+Verification: node --check OK; backend booted (uvicorn :8000, / = 200);
+pytest apps/api/tests -q = 14/14. Screenshots (headless Chromium, fresh profile,
+--force-prefers-reduced-motion, virtual-time-budget 9000, each viewed and iterated):
+docs/screenshots/v6-home.png, v6-home-full.png, v6-dashboard.png, v6-report.png
+(form crop from the full-page capture; direct #report-form anchor capture renders
+blank in headless virtual time), v6-mobile.png. Fonts visibly loaded in captures
+(Geist headlines, Instrument Serif italic accent, Geist Mono eyebrows).
+Honest gaps: confidence meter is demo-only until the API returns a confidence
+field; Hindi rendering verified by i18n key audit + CSS, not a Hindi screenshot.

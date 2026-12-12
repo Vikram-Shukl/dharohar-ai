@@ -4,14 +4,14 @@
 <!-- Motion components adapted from Magic UI (MIT, Copyright Magic UI) — see vendor/ATTRIBUTION.md -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#173D32">
+<meta name="theme-color" content="#EFEDEA">
 <meta name="description" content="DHAROHAR AI — Udaipur heritage and lake conservation intelligence. Every Smartphone Becomes a Conservation Sensor.">
 <title>DHAROHAR AI — Udaipur Conservation Intelligence</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -56,6 +56,8 @@
 <section id="view-report" class="view active" aria-labelledby="report-h">
   <!-- Layout 2 (Kole Jain): centered hero, big text, big image below, inline image chip in headline -->
   <div class="hero">
+    <svg class="doodle doodle-sparkle" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4 L28 20 L44 24 L28 28 L24 44 L20 28 L4 24 L20 20 Z" fill="none" stroke="#E4573D" stroke-width="2.4" stroke-linejoin="round"/><circle cx="40" cy="8" r="2.6" fill="#E8A33D"/></svg>
+    <svg class="doodle doodle-arrow" viewBox="0 0 120 70" aria-hidden="true" focusable="false"><path d="M8 8 C 44 44, 78 52, 106 40" fill="none" stroke="#1C1A17" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M94 30 L108 39 L95 50" fill="none" stroke="#E4573D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1 id="report-h" class="hero-h">
       <span class="hero-line"><span data-i18n="hero_a">Every phone is a</span></span>
       <span class="hero-line"><span class="inline-chip"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur"></span><span class="accent" data-i18n="hero_b">conservation sensor</span><span data-i18n="hero_c"> for Udaipur.</span></span>
@@ -82,20 +84,20 @@
         <div class="pv-tasks">
           <article class="pv-task">
             <div class="ov-head"><span class="mono" data-i18n="ov_top">TOP PRIORITY · SEEDED DEMO</span><span class="ov-live"><span class="dot"></span><span data-i18n="ov_live">LIVE FEED</span></span></div>
-            <strong id="ov-title">Suspected drain discharge, Pichola inflow</strong>
+            <span class="task-check done" aria-hidden="true"></span><strong id="ov-title">Suspected drain discharge, Pichola inflow</strong>
             <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score" id="ov-score">86<span>/100</span></b></span>
             <span><small data-i18n="pv_status">Status</small><span class="pv-status urgent" data-i18n="pv_urgent">Urgent</span></span>
-            <span><small data-i18n="pv_loc">Location</small><span class="mono" id="ov-meta">24.5748, 73.6790 · HIGH</span></span></div>
+            <span><small data-i18n="pv_loc">Location</small><span class="mono value-chip" id="ov-meta">24.5748, 73.6790 · HIGH</span></span></div>
             <div class="ov-factors" aria-hidden="true"><span style="--w:88%"></span><span style="--w:74%"></span><span style="--w:92%"></span><span style="--w:60%"></span></div>
           </article>
           <article class="pv-task">
-            <strong data-i18n="pv_t2">Plastic waste near Gangaur Ghat steps</strong>
+            <span class="task-check" aria-hidden="true"></span><strong data-i18n="pv_t2">Plastic waste near Gangaur Ghat steps</strong>
             <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score">78<span>/100</span></b></span>
             <span><small data-i18n="pv_status">Status</small><span class="pv-status urgent" data-i18n="pv_urgent">Urgent</span></span>
             <span><small data-i18n="pv_reports">Reports</small><span class="mono">2 → 1 incident</span></span></div>
           </article>
           <article class="pv-task">
-            <strong data-i18n="pv_t3">Visible crack on heritage facade</strong>
+            <span class="task-check" aria-hidden="true"></span><strong data-i18n="pv_t3">Visible crack on heritage facade</strong>
             <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score">68<span>/100</span></b></span>
             <span><small data-i18n="pv_status">Status</small><span class="pv-status" data-i18n="pv_review">In review</span></span>
             <span><small data-i18n="pv_reports">Reports</small><span class="mono">1</span></span></div>
@@ -110,14 +112,59 @@
         <div class="pv-head"><h3 data-i18n="pv_chart">Priority &amp; reports</h3><span class="pv-chip" data-i18n="pv_weekly">Weekly</span></div>
         <div class="pv-totals"><span><small data-i18n="pv_open">Open incidents</small><b>9</b></span>
         <span><small data-i18n="pv_high">High priority</small><b>3</b></span></div>
-        <div class="pv-bars" aria-hidden="true">
-          <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:86%"></i><i style="--h:64%"></i><i style="--h:48%"></i>
+        <div class="hbars" aria-hidden="true">
+          <div class="hbar"><span data-i18n="hb_sev">Severity</span><span class="hbar-track"><i style="--w:88%"></i></span><b class="mono">88</b></div>
+          <div class="hbar"><span data-i18n="hb_env">Environment</span><span class="hbar-track"><i style="--w:74%"></i></span><b class="mono">74</b></div>
+          <div class="hbar"><span data-i18n="hb_her">Heritage</span><span class="hbar-track"><i style="--w:92%"></i></span><b class="mono">92</b></div>
+          <div class="hbar"><span data-i18n="hb_exp">Exposure</span><span class="hbar-track"><i style="--w:60%"></i></span><b class="mono">60</b></div>
+        </div>
+        <div class="conf-demo">
+          <div class="conf-head"><span class="mono" data-i18n="conf_demo">AI CONFIDENCE · DEMO</span><b class="mono">82%</b></div>
+          <div class="conf-meter" role="img" aria-label="AI confidence demo 82 percent"><span class="conf-knob" style="--p:82%"></span></div>
         </div>
         <p class="pv-note mono" data-i18n="pv_note">SEEDED DEMO DATA · NOT VERIFIED OBSERVATIONS</p>
         <p class="pv-note mono">Lake Pichola · Photo: Jakub Hałun, CC BY-SA 4.0</p>
       </div>
     </div>
   </div>
+
+  <!-- v6: AI-startups step timeline — honest illustrative pipeline, not a live feed -->
+  <section class="pipeline-wrap" aria-labelledby="pipe-h">
+    <div class="pipeline" id="pipeline">
+      <div class="pipe-head">
+        <div><p class="kicker mono" data-i18n="pipe_k">REPORT PIPELINE · ILLUSTRATIVE</p>
+        <h2 id="pipe-h" data-i18n="pipe_h">How a report is processed</h2></div>
+        <p class="hint" data-i18n="pipe_note">What runs on the server after you submit. This card is illustrative, not a live feed of your report.</p>
+      </div>
+      <ol class="pipe-steps">
+        <li class="pipe-step" data-step="0" data-state="done"><button type="button" class="pipe-row" aria-expanded="true">
+          <span class="pipe-dot" aria-hidden="true"></span><span class="pipe-title" data-i18n="pipe1_t">Photo received</span>
+          <span class="pipe-chips"><span class="tag-chip">JPG / PNG</span><span class="tag-chip">GPS</span></span>
+          <span class="pipe-state mono" data-i18n="pipe_done">DONE</span></button>
+          <p class="pipe-detail" data-i18n="pipe1">Evidence is stored with coordinates and timestamp. Guest reporting, no account.</p></li>
+        <li class="pipe-step" data-step="1" data-state="active"><button type="button" class="pipe-row" aria-expanded="false">
+          <span class="pipe-dot" aria-hidden="true"></span><span class="pipe-title" data-i18n="pipe2_t">Gemini analysis</span>
+          <span class="pipe-chips"><span class="tag-chip" data-i18n="pipe2_c1">category</span><span class="tag-chip" data-i18n="pipe2_c2">severity</span></span>
+          <span class="pipe-state mono" data-i18n="pipe_active">RUNNING</span></button>
+          <p class="pipe-detail" data-i18n="pipe2" hidden>Visible evidence only: category, severity, observations, limitations. Offline heuristic mode is labelled when Gemini is not configured.</p></li>
+        <li class="pipe-step" data-step="2" data-state="wait"><button type="button" class="pipe-row" aria-expanded="false">
+          <span class="pipe-dot" aria-hidden="true"></span><span class="pipe-title" data-i18n="pipe3_t">Duplicate check</span>
+          <span class="pipe-chips"><span class="tag-chip">50 m</span><span class="tag-chip">24 h</span></span>
+          <span class="pipe-state mono" data-i18n="pipe_wait">QUEUED</span></button>
+          <p class="pipe-detail" data-i18n="pipe3" hidden>Same category within 50 m and 24 h, perceptual-hash match. Uncertain pairs go to human review.</p></li>
+        <li class="pipe-step" data-step="3" data-state="wait"><button type="button" class="pipe-row" aria-expanded="false">
+          <span class="pipe-dot" aria-hidden="true"></span><span class="pipe-title" data-i18n="pipe4_t">Priority scoring</span>
+          <span class="pipe-chips"><span class="tag-chip">0–100</span><span class="tag-chip" data-i18n="pipe4_c">5 factors</span></span>
+          <span class="pipe-state mono" data-i18n="pipe_wait">QUEUED</span></button>
+          <p class="pipe-detail" data-i18n="pipe4" hidden>Severity, environment, heritage, exposure, recurrence. Every score shows its breakdown.</p></li>
+        <li class="pipe-step" data-step="4" data-state="wait"><button type="button" class="pipe-row" aria-expanded="false">
+          <span class="pipe-dot" aria-hidden="true"></span><span class="pipe-title" data-i18n="pipe5_t">Grievance draft</span>
+          <span class="pipe-chips"><span class="tag-chip">हिंदी</span><span class="tag-chip">English</span><span class="tag-chip">PDF</span></span>
+          <span class="pipe-state mono" data-i18n="pipe_wait">QUEUED</span></button>
+          <p class="pipe-detail" data-i18n="pipe5" hidden>Bilingual draft prepared for Rajasthan Sampark. You submit it yourself.</p></li>
+      </ol>
+    </div>
+  </section>
 
   <!-- Layout 1 (Kole Jain): logo marquee social proof, adapted honestly — real sites + data sources, no fake logos -->
   <div class="marquee-wrap">
@@ -128,12 +175,17 @@
   <!-- Layout 3 (Kole Jain): clickable multi-section, auto-switch + progress -->
   <section class="multi" aria-labelledby="multi-h">
     <div class="section-head"><p class="kicker mono">STREET · HISTORY · SPACE</p>
-      <h2 id="multi-h" data-i18n="multi_h">Three layers. One incident record.</h2></div>
+      <h2 id="multi-h"><span data-i18n="multi_h_a">Three layers. One</span> <span class="hl-chip" data-i18n="multi_h_chip">incident</span> <span data-i18n="multi_h_b">record.</span></h2></div>
     <div class="beam-flow" id="beam-flow" aria-hidden="true">
       <svg class="beam-svg" id="beam-svg" fill="none" aria-hidden="true"></svg>
       <div class="beam-node" data-beam="street"><img src="img/gangaur-ghat.jpg" alt=""><span class="mono">01 STREET</span></div>
       <div class="beam-node" data-beam="history"><img src="img/city-palace.jpg" alt=""><span class="mono">02 HISTORY</span></div>
       <div class="beam-node" data-beam="space"><img src="img/fateh-sagar.jpg" alt=""><span class="mono">03 SPACE</span></div>
+    </div>
+    <div class="segmented" role="group" aria-label="Intelligence layers quick switch">
+      <button type="button" data-seg="street" aria-pressed="true"><span data-i18n="layer1_t">Street</span></button>
+      <button type="button" data-seg="history" aria-pressed="false"><span data-i18n="layer2_t">History</span></button>
+      <button type="button" data-seg="space" aria-pressed="false"><span data-i18n="layer3_t">Space</span></button>
     </div>
     <div class="multi-grid">
       <div class="multi-tabs" role="tablist" aria-label="Intelligence layers">
@@ -387,17 +439,29 @@
   <div class="view-head"><h2 id="dash-h"><span class="sec-no">05</span> <span data-i18n="dash_h">Conservation dashboard</span></h2>
   <p class="hint" data-i18n="dash_p">Human review queue first. AI recommends; people decide closure.</p></div>
   <div class="alert warn" data-i18n="demo_banner">Demonstration build: seeded records are labelled “demo” and are not verified conservation observations.</div>
+  <div id="dash-strip" class="dash-strip" aria-live="polite"></div>
   <div id="dash-metrics" class="metrics" aria-live="polite"></div>
   <div class="dash-grid">
     <section class="panel"><h3 data-i18n="dash_cat">Incidents by category</h3><div id="dash-chart"></div></section>
     <section class="panel"><h3 data-i18n="dash_queue">Verification queue — needs human review</h3><div id="dash-queue"></div></section>
   </div>
-  <section class="panel">
-    <div class="row wrap between">
-      <h3 data-i18n="dash_table">All incidents</h3>
-      <label><span data-i18n="admin_token">Admin token</span> <input id="admin-token" type="password" autocomplete="off" placeholder="demo-admin"></label>
+  <section class="panel settings-panel" aria-labelledby="settings-h">
+    <h3 id="settings-h" data-i18n="settings_h">Console settings</h3>
+    <div class="settings-row">
+      <div><b data-i18n="settings_lang">Language</b><p class="hint" data-i18n="settings_lang_p">Interface language for this device.</p></div>
+      <div class="segmented small" role="group" aria-label="Language / भाषा">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
     </div>
-    <p class="hint" data-i18n="token_note">Token is kept in sessionStorage only (this tab) and sent as X-Admin-Token for status updates.</p>
+    <div class="settings-row">
+      <div><b data-i18n="admin_token">Admin token</b><p class="hint" data-i18n="token_note">Token is kept in sessionStorage only (this tab) and sent as X-Admin-Token for status updates.</p></div>
+      <label class="settings-control"><span class="hidden" data-i18n="admin_token">Admin token</span>
+        <input id="admin-token" type="password" autocomplete="off" placeholder="demo-admin"></label>
+    </div>
+  </section>
+  <section class="panel">
+    <h3 data-i18n="dash_table">All incidents</h3>
     <div class="filters">
       <label><span data-i18n="f_search2">Search</span><input id="dash-search" type="search"></label>
       <label><span data-i18n="f_status2">Status</span><select id="dash-status"><option value="" data-i18n="all4">All</option></select></label>
