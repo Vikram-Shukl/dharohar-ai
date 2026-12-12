@@ -5,6 +5,8 @@ Space-to-Street Conservation Intelligence for Udaipur's lakes and heritage — c
 
 Built solo for the Build with Gemini Mini Hackathon (GDG/CCD Udaipur): submission 17 Dec 2026, pitch 20 Dec 2026.
 
+**Live app:** https://dharohar-ai.onrender.com
+
 **Repository:** https://github.com/Vikram-Shukl/dharohar-ai (public, `main` branch)
 **Pitch deck:** `docs/pitch-deck/DHAROHAR-AI-pitch-deck.pdf` / `.pptx` (8 slides, repo QR on slide 8)
 
