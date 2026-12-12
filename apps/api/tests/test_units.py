@@ -50,3 +50,35 @@ def test_status_transitions():
     assert "under_review" in TRANSITIONS["reported"]
     assert "closed" not in TRANSITIONS["reported"]
     assert TRANSITIONS["resolution_reviewed"] == {"closed", "reopened"}
+
+def test_gemini_connector_parsing(monkeypatch):
+    """Connector mode: mocked helper subprocess, real parsing + mode label."""
+    import json as _json
+    from app.services import analysis as an
+    fake = {"candidates": [{"content": {"parts": [{"text": _json.dumps({
+        "category": "floating_plastic_waste", "observations": ["bottles visible"],
+        "severity": 7, "evidence_limitations": ["distance"],
+        "suggested_action": "clean", "recommended_department": "",
+        "human_review_required": True, "description_en": "x",
+        "description_hi": "y", "confidence": 0.82})}]}}]}
+    class Proc:
+        returncode = 0
+        stdout = _json.dumps(fake)
+        stderr = ""
+    monkeypatch.setattr(an.subprocess, "run", lambda *a, **k: Proc())
+    a = an.gemini_connector_analysis(scene_bytes(), "image/png", "plastic", "Gangaur Ghat")
+    assert a.mode.startswith("gemini_live_connector:")
+    assert a.category == "floating_plastic_waste" and a.confidence == 0.82
+    assert a.recommended_department  # filled from category map
+
+def test_gemini_connector_failure_falls_back(monkeypatch):
+    from app.services import analysis as an
+    from app.core import config as cfg
+    monkeypatch.setattr(cfg, "GEMINI_API_KEY", "")
+    monkeypatch.setattr(cfg, "GEMINI_CONNECTOR", True)
+    def boom(*a, **k):
+        raise RuntimeError("helper down")
+    monkeypatch.setattr(an, "gemini_connector_analysis", boom)
+    a = an.analyze(scene_bytes(), "image/png", "plastic waste")
+    assert a.mode == "offline_heuristic_gemini_failed"
+    assert a.human_review_required is True and a.confidence is None

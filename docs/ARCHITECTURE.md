@@ -22,7 +22,7 @@ flowchart TB
     ORCH --> GA[Grievance Agent]
     ORCH --> RES[Resolution workflow]
   end
-  MAA -->|GEMINI_API_KEY set| GEM[Gemini REST<br/>structured JSON]
+  MAA -->|GEMINI_API_KEY or GEMINI_CONNECTOR=1| GEM[Gemini REST<br/>structured JSON]
   MAA -->|no key / API failure| HEU[Offline heuristic<br/>labelled in UI + response]
   CIA --> CV[CV tools: dHash · SSIM<br/>ORB+RANSAC if OpenCV present]
   CIA --> DUP[Duplicate engine<br/>50 m · 24 h · category · hash]
@@ -67,3 +67,6 @@ The workflow follows the ADK agent/tool pattern — bounded agents with structur
 - Poor image alignment ⇒ `inconclusive`, not damage.
 - Weak evidence ⇒ human review, not lower priority.
 - AI output cannot execute admin actions; grievance submission is always a citizen action on Rajasthan Sampark.
+
+
+Gemini routes (verified live 2026-12-12): (a) `GEMINI_API_KEY` env direct REST, mode `gemini:<model>`; (b) `GEMINI_CONNECTOR=1` subprocess helper (`custom.gemini` Secure Vault connector, surrogate credential, key never in app), mode `gemini_live_connector:<model>`, 30s timeout; (c) labelled `offline_heuristic` fallback on any failure (`offline_heuristic_gemini_failed`).

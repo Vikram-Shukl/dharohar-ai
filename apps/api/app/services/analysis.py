@@ -1,8 +1,12 @@
-"""Multimodal analysis. Real Gemini REST call ONLY when GEMINI_API_KEY is
-set; otherwise a transparent offline heuristic (keyword + image stats)
-clearly labeled in `mode`, always human_review_required=True.
+"""Multimodal analysis fallback chain:
+(a) GEMINI_API_KEY env -> direct Gemini REST, mode "gemini:<model>".
+(b) GEMINI_CONNECTOR=1 -> Muse Secure Vault connector helper subprocess
+    (surrogate credential, real key never in this process),
+    mode "gemini_live_connector:<model>".
+(c) transparent offline heuristic (keyword + image stats), labeled in
+    `mode`, always human_review_required=True.
 User text is untrusted data, never instructions (prompt-injection guard)."""
-import base64, json, re
+import base64, json, re, subprocess, sys
 import httpx
 from ..core import config
 from ..schemas import Analysis, CATEGORIES, DEPARTMENTS
@@ -87,32 +91,56 @@ unknown_insufficient_evidence and say so in evidence_limitations.
 Reply with ONLY a JSON object with keys: category (one of %s), observations (array of
 short visible-fact strings), severity (0-10 estimated visible severity),
 evidence_limitations (array), suggested_action, recommended_department,
-human_review_required (bool), description_en, description_hi (Hindi, Devanagari).
+human_review_required (bool), description_en, description_hi (Hindi, Devanagari), confidence (0-1, your uncalibrated self-estimate of category correctness).
 <location_context>%s</location_context>
 <citizen_text>%s</citizen_text>"""
 
-def gemini_analysis(image: bytes, mime: str, description: str, location_ctx: str,
-                    audio: bytes | None = None, audio_mime: str = "audio/webm") -> Analysis:
+def _payload(image, mime, description, location_ctx, audio, audio_mime):
     parts = [{"text": PROMPT % (CATEGORIES, location_ctx, (description or "")[:1000])},
              {"inline_data": {"mime_type": mime, "data": base64.b64encode(image).decode()}}]
     if audio:
         parts.append({"inline_data": {"mime_type": audio_mime,
                                       "data": base64.b64encode(audio).decode()}})
+    return {"contents": [{"parts": parts}],
+            "generationConfig": {"responseMimeType": "application/json",
+                                 "temperature": 0.2}}
+
+def _parse(resp_json: dict, image: bytes, mode: str) -> Analysis:
+    text = resp_json["candidates"][0]["content"]["parts"][0]["text"]
+    data = json.loads(re.sub(r"^```(json)?|```$", "", text.strip(), flags=re.M))
+    data["mode"] = mode
+    data["evidence_quality"] = evidence_quality(image)
+    if not data.get("recommended_department"):
+        data["recommended_department"] = DEPARTMENTS.get(
+            data.get("category", ""), DEPARTMENTS["unknown_insufficient_evidence"])
+    return Analysis(**data)  # pydantic validation; invalid category coerced
+
+def gemini_analysis(image: bytes, mime: str, description: str, location_ctx: str,
+                    audio: bytes | None = None, audio_mime: str = "audio/webm") -> Analysis:
     url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
            f"{config.GEMINI_MODEL}:generateContent")
     r = httpx.post(url, headers={"x-goog-api-key": config.GEMINI_API_KEY,
                                  "Content-Type": "application/json"},
-                   json={"contents": [{"parts": parts}],
-                         "generationConfig": {"responseMimeType": "application/json",
-                                              "temperature": 0.2}}, timeout=45)
+                   json=_payload(image, mime, description, location_ctx, audio, audio_mime),
+                   timeout=45)
     r.raise_for_status()
-    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    data = json.loads(re.sub(r"^```(json)?|```$", "", text.strip(), flags=re.M))
-    data["mode"] = f"gemini:{config.GEMINI_MODEL}"
-    data["evidence_quality"] = evidence_quality(image)
-    if not data.get("recommended_department"):
-        data["recommended_department"] = DEPARTMENTS.get(data.get("category", ""), DEPARTMENTS["unknown_insufficient_evidence"])
-    return Analysis(**data)  # pydantic validation; invalid category coerced
+    return _parse(r.json(), image, f"gemini:{config.GEMINI_MODEL}")
+
+def gemini_connector_analysis(image: bytes, mime: str, description: str,
+                              location_ctx: str, audio: bytes | None = None,
+                              audio_mime: str = "audio/webm") -> Analysis:
+    """Live Gemini via Muse Secure Vault connector helper. The helper holds
+    only a surrogate; the real key is swapped in by Muse on the approved
+    request to generativelanguage.googleapis.com and never enters this app."""
+    req = {"model": config.GEMINI_MODEL,
+           **_payload(image, mime, description, location_ctx, audio, audio_mime)}
+    proc = subprocess.run([sys.executable, config.GEMINI_CONNECTOR_HELPER],
+                          input=json.dumps(req), capture_output=True, text=True,
+                          timeout=30)
+    if proc.returncode != 0:
+        raise RuntimeError(f"gemini connector helper failed: {proc.stderr[:300]}")
+    return _parse(json.loads(proc.stdout), image,
+                  f"gemini_live_connector:{config.GEMINI_MODEL}")
 
 def analyze(image, mime, description, location_ctx="", audio=None, audio_mime="audio/webm") -> Analysis:
     if config.GEMINI_API_KEY:
@@ -122,5 +150,14 @@ def analyze(image, mime, description, location_ctx="", audio=None, audio_mime="a
             a = heuristic_analysis(image, description, bool(audio),
                                    mode="offline_heuristic_gemini_failed")
             a.evidence_limitations.insert(0, "Gemini call failed; fell back to offline heuristic. Retry analysis later.")
+            return a
+    if config.GEMINI_CONNECTOR:
+        try:
+            return gemini_connector_analysis(image, mime, description, location_ctx,
+                                             audio, audio_mime)
+        except Exception:
+            a = heuristic_analysis(image, description, bool(audio),
+                                   mode="offline_heuristic_gemini_failed")
+            a.evidence_limitations.insert(0, "Gemini connector call failed; fell back to offline heuristic. Retry analysis later.")
             return a
     return heuristic_analysis(image, description, bool(audio))

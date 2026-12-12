@@ -26,3 +26,5 @@ _None recorded yet — QA run pending. Add rows here with repro steps as found; 
 - BUG-INT-002 (High): CSP blocked Leaflet CDN + fonts, map blank. Fix: self-host Leaflet 1.9.4 in vendor/, CSP allowlist OSM tiles + Google Fonts.
 - BUG-INT-003 (Medium): Dockerfile/README entrypoint `apps.api.main:app` wrong. Fix: `uvicorn app.main:app --app-dir apps/api`.
 - OPEN: OSM tiles blank in headless screenshot despite 200 via curl; verify in real Chrome before demo; fallback is marker/list view which works.
+
+- BUG-INT-004 (High): UI report submit sent `latitude/longitude` but API requires `lat/lng`; every UI submission 422'd. Found during Gemini live E2E 2026-12-12. Fix: append both `lat/lng` and `latitude/longitude`. Verified: UI submit returned live Gemini result, screenshot v6-gemini-live.png.

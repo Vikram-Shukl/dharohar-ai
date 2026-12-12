@@ -103,8 +103,12 @@ def nearest_site(conn, lat, lng):
 # ---------- endpoints ----------
 @app.get("/health")
 def health():
-    return {"status": "ok", "gemini_configured": bool(config.GEMINI_API_KEY),
-            "mode": f"gemini:{config.GEMINI_MODEL}" if config.GEMINI_API_KEY else "offline_heuristic"}
+    mode = (f"gemini:{config.GEMINI_MODEL}" if config.GEMINI_API_KEY
+            else f"gemini_live_connector:{config.GEMINI_MODEL}" if config.GEMINI_CONNECTOR
+            else "offline_heuristic")
+    return {"status": "ok",
+            "gemini_configured": bool(config.GEMINI_API_KEY or config.GEMINI_CONNECTOR),
+            "mode": mode}
 
 @app.get("/api/v1/sites")
 def sites():

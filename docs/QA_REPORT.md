@@ -1,6 +1,6 @@
 # QA Report
 
-**Status: EXECUTED (backend + integration).** Latest run 2026-12-12: `pytest apps/api/tests -q` -> **14 passed, 0 failed**. Live Gemini, Earth Engine, real-device camera/GPS and axe scan remain BLOCKED/unverified (see below). Target metrics are never copied here as results.
+**Status: EXECUTED (backend + integration).** Latest run 2026-12-12: `pytest apps/api/tests -q` -> **16 passed, 0 failed** (2 new connector-mode tests). Live Gemini VERIFIED 2026-12-12 via Secure Vault connector (see Gemini live run below). Earth Engine, real-device camera/GPS and axe scan remain BLOCKED/unverified. Target metrics are never copied here as results.
 
 ## Run metadata
 - Date/time (IST): _pending_
@@ -46,4 +46,12 @@ Log in BUG_TRACKER.md; summarise counts here after the run.
 - Live boot verified: `/health`, `/`, `/api/v1/sites`, `/api/v1/dashboard/summary` (8 seeded demo incidents), report POST -> floating_plastic_waste severity 7 priority 76 high, identical second report -> duplicate_status=merged into same incident, grievance generate (Hindi+English), PDF download 200 `%PDF-1.4` 19,986 bytes, admin PATCH 401 without token / 200 with token, QR endpoint returns PNG base64, site history returns labeled synthetic baseline.
 - Heritage comparison: ORB+RANSAC alignment_quality 0.951; graffiti-style color change initially MISSED (grayscale-only diff, luminance-similar colors) -> fixed with color-aware max-channel diff on homography-warped RGB -> verdict change_detected with 12 change regions. Regression covered by existing comparison tests (14 passed after fix).
 - Browser screenshots captured headless Chrome: report desktop/mobile, map, dashboard, satellite (docs/screenshots/). Found+fixed: CSP blocked Leaflet CDN and OSM tiles -> Leaflet self-hosted in apps/web/public/vendor/, CSP allows tile.openstreetmap.org + Google Fonts. Map markers/filters/list verified in screenshot; tile rendering in headless capture still blank (tiles return 200 via curl; verify in real browser).
-- NOT verified: live Gemini (no GEMINI_API_KEY in env), Earth Engine (no access), voice transcription (stored only in heuristic mode), real-device camera/GPS, Hindi PDF shaping quality beyond Devanagari font embedding.
+- NOT verified: Earth Engine (no access), voice transcription quality (audio accepted in live call, content not explicitly referenced by model), real-device camera/GPS, Hindi PDF shaping quality beyond Devanagari font embedding.
+
+## Gemini live run 2026-12-12 (Secure Vault connector)
+- Route: `GEMINI_CONNECTOR=1`, helper `~/workspace/custom-connectors/custom.gemini/bin/gemini_call.py`, surrogate credential, real key never in app/helper/logs. Requested model `gemini-2.5-flash` (API reported modelVersion `gemini-3.5-flash-lite` on text test).
+- Text test: prompt `Reply with exactly: DHAROHAR GEMINI LIVE` -> exact reply received.
+- Vision test: `gangaur-ghat.jpg` + Hindi citizen text -> structured JSON parsed: category `unknown_insufficient_evidence` (honest: wide shot, waste not visible), severity 0, confidence 0.85, Hindi description generated, mode `gemini_live_connector:gemini-2.5-flash`.
+- E2E report POST (photo + Hindi text + synthetic flite WAV audio): mode `gemini_live_connector:gemini-2.5-flash`, category `unknown_insufficient_evidence`, severity 1.0, confidence 0.4, priority 44.5 medium. UI submit re-run: confidence 85%, priority 49, duplicate merged. Screenshot `docs/screenshots/v6-gemini-live.png`.
+- Confidence is the model uncalibrated self-estimate, labelled as AI confidence in UI; None in offline mode.
+- Bug found+fixed during E2E: frontend sent `latitude/longitude`, backend expects `lat/lng` (BUG-INT-004); UI report submit was failing 422.

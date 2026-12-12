@@ -16,8 +16,8 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 | FR-010 | Report history | P1 | - | - | DEFERRED | P1; guest model has no account history |
 | FR-011 | Offline drafts | P1 | - | - | DEFERRED | P1; no IndexedDB draft store |
 | FR-012 | Video upload | P1 | - | - | DEFERRED | P1 |
-| FR-013 | Gemini photo analysis | P0 | Gemini REST service | QA-001/013 | IMPLEMENTED | Code built; LIVE UNVERIFIED - no GEMINI_API_KEY in env; labelled heuristic fallback |
-| FR-014 | Voice transcription/interpretation | P0 | Gemini audio input | QA-003 | IMPLEMENTED | Live unverified as FR-013; heuristic cannot transcribe |
+| FR-013 | Gemini photo analysis | P0 | Gemini REST service | QA-001/013 | IMPLEMENTED | LIVE VERIFIED 2026-12-12 via Secure Vault connector (mode gemini_live_connector:gemini-2.5-flash, structured JSON parsed); GEMINI_API_KEY route also supported |
+| FR-014 | Voice transcription/interpretation | P0 | Gemini audio input | QA-003 | IMPLEMENTED | Audio part accepted in live report call 2026-12-12 (synthetic flite WAV); model did not explicitly reference audio content - treat transcription quality as unverified |
 | FR-015 | Category classification | P0 | Analysis schema enum | QA-001/002 | IMPLEMENTED | Accuracy unmeasured - see QA_REPORT |
 | FR-016 | Structured observations | P0 | Pydantic analysis schema | Unit: schema | IMPLEMENTED |  |
 | FR-017 | Insufficient-evidence flag | P0 | evidence_quality + limitations | QA-002/009 | IMPLEMENTED |  |
@@ -32,7 +32,7 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 | FR-026 | Photo alignment ORB+RANSAC | P0 | CV service (OpenCV if present) | QA-007/008 | IMPLEMENTED | Without OpenCV: no homography, may return inconclusive |
 | FR-027 | SSIM similarity | P0 | numpy/Pillow SSIM | Unit: CV | IMPLEMENTED |  |
 | FR-028 | Difference highlight | P0 | Diff mask overlay | QA-007 | IMPLEMENTED | Pixel diff != damage; labelled as such |
-| FR-029 | Change summary text | P0 | Gemini/heuristic summary | QA-007 | IMPLEMENTED | Live Gemini unverified |
+| FR-029 | Change summary text | P0 | Gemini/heuristic summary | QA-007 | IMPLEMENTED | Gemini live verified for report analysis; comparison summary path not separately live-tested |
 | FR-030 | Before/after UI | P0 | Comparison slider | E2E-05 | IMPLEMENTED |  |
 | FR-031 | Chronological photo history | P1 | - | - | DEFERRED | P1 |
 | FR-032 | Guided repeat-photo overlay | P1 | - | - | DEFERRED | P1 |
@@ -92,4 +92,4 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 - BLOCKED: **7** (FR-051…FR-057, Earth Engine credentials)
 - DEFERRED: **14** (all P1)
 - Verified subset: backend/integration QA executed 2026-12-11 and re-run 2026-12-12, **14/14 tests passed** (see QA_REPORT.md) covering priority, duplicate merge, comparison, schema, lifecycle, auth, grievance PDF and resolution. Rows stay IMPLEMENTED (not PASSED) where only browser/manual or live-credential verification is still pending — implementation coverage is not full verification.
-- Known verification gaps inside IMPLEMENTED: live Gemini (FR-013/014/029) unverified without `GEMINI_API_KEY`; Hindi PDF shaping (FR-064) and ORB alignment (FR-026, needs OpenCV) pending QA run.
+- Known verification gaps inside IMPLEMENTED: Gemini report analysis live-verified 2026-12-12 via connector; audio transcription quality + comparison summary not separately verified; Hindi PDF shaping (FR-064) pending QA run.

@@ -9,14 +9,14 @@ Built solo for the Build with Gemini Mini Hackathon (GDG/CCD Udaipur): submissio
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # optional: set GEMINI_API_KEY + ADMIN_TOKEN
+cp .env.example .env        # optional: set GEMINI_API_KEY (own machine) + ADMIN_TOKEN
 uvicorn app.main:app --app-dir apps/api --host 0.0.0.0 --port 8000
 # Citizen PWA + admin dashboard: http://localhost:8000
 # Health: http://localhost:8000/health · API docs: http://localhost:8000/docs
 ```
 Or Docker: `docker compose up --build` (see `docs/DEPLOYMENT.md` for Cloud Run).
 
-Without `GEMINI_API_KEY` the app still runs end-to-end using a clearly labelled offline heuristic (`analysis_source: offline_heuristic` in API and UI) — it never disguises heuristic output as Gemini.
+Live Gemini has two routes: `GEMINI_API_KEY` env on your own machine (mode `gemini:<model>`), or `GEMINI_CONNECTOR=1` on the Muse VM where the key stays in Secure Vault and a helper calls with a surrogate credential (mode `gemini_live_connector:<model>`, verified live 2026-12-12). With neither, the app runs end-to-end on a clearly labelled offline heuristic (`offline_heuristic`) — it never disguises heuristic output as Gemini.
 
 ## How it works
 1. **Report** — QR/photo/voice (Hindi or English)/GPS-or-manual pin, review before submit. No install.
@@ -33,7 +33,7 @@ Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite
 | Area | Status |
 |---|---|
 | Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; QA run pending (`docs/QA_REPORT.md`) |
-| Gemini live analysis | Code built, **not yet verified** — no API key in env yet; labelled heuristic fallback active |
+| Gemini live analysis | **Verified live 2026-12-12** via Secure Vault connector (text + vision + audio report, structured JSON); `GEMINI_API_KEY` route for own machine; labelled heuristic fallback |
 | Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
 | Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |
 | P1 features (14 of 80 requirements) | Deferred by plan |

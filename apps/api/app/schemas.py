@@ -33,6 +33,8 @@ class Analysis(BaseModel):
     description_hi: str = ""
     mode: str = "offline_heuristic"
     evidence_quality: float = Field(default=0.5, ge=0, le=1)
+    # Model self-estimate only (uncalibrated); None in offline mode.
+    confidence: float | None = Field(default=None, ge=0, le=1)
 
     @field_validator("category")
     @classmethod

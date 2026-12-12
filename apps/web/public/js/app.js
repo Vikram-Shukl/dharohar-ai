@@ -399,8 +399,8 @@ $("#report-form").addEventListener("submit", async e => {
   const fd = new FormData();
   fd.append("photo", photo); fd.append("image", photo); fd.append("file", photo);
   if(state.audioBlob){ fd.append("audio", state.audioBlob, "voice.webm"); fd.append("voice", state.audioBlob, "voice.webm"); }
-  if(lat!==null) fd.append("latitude", lat);
-  if(lng!==null) fd.append("longitude", lng);
+  if(lat!==null){ fd.append("lat", lat); fd.append("latitude", lat); }
+  if(lng!==null){ fd.append("lng", lng); fd.append("longitude", lng); }
   if(siteId) fd.append("site_id", siteId);
   fd.append("description", $("#desc").value||"");
   fd.append("language", lang);

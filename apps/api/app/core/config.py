@@ -9,6 +9,12 @@ DEMO_DIR = DATA_DIR / "demo"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+# VM demo route: key lives in Muse Secure Vault (custom.gemini connector);
+# the app calls a helper that uses a surrogate, never the real key.
+GEMINI_CONNECTOR = os.getenv("GEMINI_CONNECTOR", "").strip() in ("1", "true", "yes")
+GEMINI_CONNECTOR_HELPER = os.getenv(
+    "GEMINI_CONNECTOR_HELPER",
+    str(Path.home() / "workspace/custom-connectors/custom.gemini/bin/gemini_call.py")).strip()
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "demo-admin")
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "60"))
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
