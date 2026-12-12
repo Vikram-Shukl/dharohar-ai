@@ -968,7 +968,8 @@ Object.assign(I18N.en,{
   np_map_t:"Conservation map",np_map:"Incidents, hotspots and repeat-photography stations across Udaipur.",
   np_her_t:"Then vs. now",np_her:"ORB alignment + SSIM compare today against the baseline photograph.",
   np_sat_t:"Lake extent from orbit",np_sat:"Sentinel-2 NDWI surface-water observations, dated and labelled.",
-  np_dash_t:"Review queue",np_dash:"Priority-ranked incidents. AI recommends; people decide closure."
+  np_dash_t:"Review queue",np_dash:"Priority-ranked incidents. AI recommends; people decide closure.",
+  hero_site:"Gangaur Ghat, Udaipur",hero_explore:"explore the interface",pv_collapse:"Collapse",pv_search:"Start searching here…",pv_reviewer:"Field reviewer",pv_role:"Conservation desk",pv_incidents:"My incidents",pv_sort:"Sort by: Priority",pv_all:"All incidents",pv_score:"Priority",pv_status:"Status",pv_loc:"Location",pv_reports:"Reports",pv_urgent:"Urgent",pv_review:"In review",pv_t2:"Plastic waste near Gangaur Ghat steps",pv_t3:"Visible crack on heritage facade",pv_activity:"Activity manager",pv_team:"Team",pv_insights:"Insights",pv_today:"Today",pv_chart:"Priority & reports",pv_weekly:"Weekly",pv_open:"Open incidents",pv_high:"High priority",pv_note:"SEEDED DEMO DATA · NOT VERIFIED OBSERVATIONS"
 });
 Object.assign(I18N.hi,{
   hero_a:"हर फ़ोन एक",hero_b:"संरक्षण सेंसर",hero_c:" है उदयपुर के लिए।",
@@ -994,7 +995,8 @@ Object.assign(I18N.hi,{
   np_map_t:"संरक्षण मानचित्र",np_map:"उदयपुर भर में घटनाएँ, हॉटस्पॉट और पुनः-फ़ोटोग्राफ़ी स्टेशन।",
   np_her_t:"तब बनाम अब",np_her:"ORB संरेखण + SSIM आज की तुलना आधार फ़ोटो से करता है।",
   np_sat_t:"कक्षा से झील विस्तार",np_sat:"Sentinel-2 NDWI सतह-जल अवलोकन, दिनांक और लेबल सहित।",
-  np_dash_t:"समीक्षा कतार",np_dash:"प्राथमिकता-क्रम घटनाएँ। AI सुझाता है; बंद करना लोग तय करते हैं।"
+  np_dash_t:"समीक्षा कतार",np_dash:"प्राथमिकता-क्रम घटनाएँ। AI सुझाता है; बंद करना लोग तय करते हैं।",
+  hero_site:"गंगौर घाट, उदयपुर",hero_explore:"इंटरफ़ेस देखें",pv_collapse:"समेटें",pv_search:"यहाँ खोजें…",pv_reviewer:"फ़ील्ड समीक्षक",pv_role:"संरक्षण डेस्क",pv_incidents:"मेरी घटनाएँ",pv_sort:"क्रम: प्राथमिकता",pv_all:"सभी घटनाएँ",pv_score:"प्राथमिकता",pv_status:"स्थिति",pv_loc:"स्थान",pv_reports:"रिपोर्ट",pv_urgent:"तत्काल",pv_review:"समीक्षा में",pv_t2:"गंगौर घाट की सीढ़ियों के पास प्लास्टिक कचरा",pv_t3:"विरासत दीवार पर दिखने वाली दरार",pv_activity:"गतिविधि प्रबंधक",pv_team:"टीम",pv_insights:"जानकारी",pv_today:"आज",pv_chart:"प्राथमिकता और रिपोर्ट",pv_weekly:"साप्ताहिक",pv_open:"खुली घटनाएँ",pv_high:"उच्च प्राथमिकता",pv_note:"सीडेड डेमो डेटा · सत्यापित अवलोकन नहीं"
 });
 applyLang();
 
@@ -1136,9 +1138,9 @@ $$("[data-goto-report]").forEach(function(a){
         var ex=b.left-fr.left+b.width/2, ey=b.top-fr.top+b.height/2;
         var d="M "+sx+","+sy+" Q "+((sx+ex)/2)+","+(sy-46)+" "+ex+","+ey;
         defs+='<linearGradient id="beam-g'+i+'" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="0">'
-          +'<stop stop-color="#B78129" stop-opacity="0"/><stop stop-color="#B78129"/>'
-          +'<stop offset="32.5%" stop-color="#347D91"/>'
-          +'<stop offset="100%" stop-color="#347D91" stop-opacity="0"/></linearGradient>';
+          +'<stop stop-color="#E4573D" stop-opacity="0"/><stop stop-color="#E4573D"/>'
+          +'<stop offset="32.5%" stop-color="#E8A33D"/>'
+          +'<stop offset="100%" stop-color="#E8A33D" stop-opacity="0"/></linearGradient>';
         paths+='<path d="'+d+'" stroke="#68736D" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>'
           +'<path d="'+d+'" stroke="url(#beam-g'+i+')" stroke-width="2.5" stroke-linecap="round"/>';
       }

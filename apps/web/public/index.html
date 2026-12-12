@@ -56,27 +56,67 @@
 <section id="view-report" class="view active" aria-labelledby="report-h">
   <!-- Layout 2 (Kole Jain): centered hero, big text, big image below, inline image chip in headline -->
   <div class="hero">
-    <p class="hero-badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_kicker">Space-to-Street Conservation Intelligence</span><span class="mono">24.585° N · 73.680° E</span></p>
     <h1 id="report-h" class="hero-h">
-      <span data-i18n="hero_a">Every phone is a</span>
-      <span class="inline-chip"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur"></span>
-      <span class="accent" data-i18n="hero_b">conservation sensor</span><span data-i18n="hero_c"> for Udaipur.</span>
+      <span class="hero-line"><span data-i18n="hero_a">Every phone is a</span></span>
+      <span class="hero-line"><span class="inline-chip"><img src="img/gangaur-ghat.jpg" alt="Gangaur Ghat, Udaipur"></span><span class="accent" data-i18n="hero_b">conservation sensor</span><span data-i18n="hero_c"> for Udaipur.</span></span>
     </h1>
     <p class="lede" data-i18n="hero_p">Report lake pollution and heritage damage in about a minute — photo, voice, location. No app install, no account needed.</p>
     <div class="hero-ctas">
+      <a class="site-pill" href="#report-form"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="hero_site">Gangaur Ghat, Udaipur</span></a>
       <a class="btn primary big" href="#report-form"><span data-i18n="hero_cta">Start a field report</span></a>
       <button class="btn secondary big" data-nav="map"><span data-i18n="hero_map">Open the live map</span></button>
     </div>
-    <figure class="hero-shot">
+    <button class="explore-link" data-nav="dashboard"><span data-i18n="hero_explore">explore the interface</span> <span aria-hidden="true">&raquo;</span></button>
+    <!-- Figma frame 1:1018: large white dashboard preview panel, rounded top, sidebar rail + tasks + chart -->
+    <div class="preview" id="hero-overlay" aria-live="polite">
       <span class="border-beam" aria-hidden="true"><i></i></span>
-      <img src="img/pichola-hero.jpg" alt="Lake Pichola and the City Palace shoreline, Udaipur">
-      <figcaption class="hero-overlay" id="hero-overlay" aria-live="polite">
-        <div class="ov-head"><span class="mono" data-i18n="ov_top">TOP PRIORITY · SEEDED DEMO</span><span class="ov-live"><span class="dot"></span><span data-i18n="ov_live">LIVE FEED</span></span></div>
-        <div class="ov-body"><b id="ov-score">86<span>/100</span></b><div><strong id="ov-title">Suspected drain discharge, Pichola inflow</strong><small id="ov-meta" class="mono">24.5748, 73.6790 · HIGH</small></div></div>
-        <div class="ov-factors" aria-hidden="true"><span style="--w:88%"></span><span style="--w:74%"></span><span style="--w:92%"></span><span style="--w:60%"></span></div>
-      </figcaption>
-      <span class="hero-credit mono">Lake Pichola · Photo: Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons</span>
-    </figure>
+      <aside class="pv-rail" aria-hidden="true">
+        <span class="pv-logo"><svg width="20" height="20" viewBox="0 0 48 48"><path d="M8 34 L19 14 L27 27 L32 18 L41 34 Z" fill="#fff"/><path d="M6 40 Q15 36 24 40 T42 40" fill="none" stroke="#F2A65A" stroke-width="3"/></svg></span>
+        <span class="pv-collapse">&laquo; <span data-i18n="pv_collapse">Collapse</span></span>
+        <span class="pv-search">&#8981; <span data-i18n="pv_search">Start searching here…</span></span>
+        <span class="pv-user"><img src="img/gangaur-ghat.jpg" alt=""><span><b data-i18n="pv_reviewer">Field reviewer</b><small data-i18n="pv_role">Conservation desk</small></span></span>
+      </aside>
+      <div class="pv-main">
+        <div class="pv-head"><h3 data-i18n="pv_incidents">My incidents</h3>
+          <span class="pv-chips"><span class="pv-chip" data-i18n="pv_sort">Sort by: Priority</span><span class="pv-chip coral" data-i18n="pv_all">All incidents</span></span></div>
+        <div class="pv-tasks">
+          <article class="pv-task">
+            <div class="ov-head"><span class="mono" data-i18n="ov_top">TOP PRIORITY · SEEDED DEMO</span><span class="ov-live"><span class="dot"></span><span data-i18n="ov_live">LIVE FEED</span></span></div>
+            <strong id="ov-title">Suspected drain discharge, Pichola inflow</strong>
+            <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score" id="ov-score">86<span>/100</span></b></span>
+            <span><small data-i18n="pv_status">Status</small><span class="pv-status urgent" data-i18n="pv_urgent">Urgent</span></span>
+            <span><small data-i18n="pv_loc">Location</small><span class="mono" id="ov-meta">24.5748, 73.6790 · HIGH</span></span></div>
+            <div class="ov-factors" aria-hidden="true"><span style="--w:88%"></span><span style="--w:74%"></span><span style="--w:92%"></span><span style="--w:60%"></span></div>
+          </article>
+          <article class="pv-task">
+            <strong data-i18n="pv_t2">Plastic waste near Gangaur Ghat steps</strong>
+            <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score">78<span>/100</span></b></span>
+            <span><small data-i18n="pv_status">Status</small><span class="pv-status urgent" data-i18n="pv_urgent">Urgent</span></span>
+            <span><small data-i18n="pv_reports">Reports</small><span class="mono">2 → 1 incident</span></span></div>
+          </article>
+          <article class="pv-task">
+            <strong data-i18n="pv_t3">Visible crack on heritage facade</strong>
+            <div class="pv-meta"><span><small data-i18n="pv_score">Priority</small><b class="pv-score">68<span>/100</span></b></span>
+            <span><small data-i18n="pv_status">Status</small><span class="pv-status" data-i18n="pv_review">In review</span></span>
+            <span><small data-i18n="pv_reports">Reports</small><span class="mono">1</span></span></div>
+          </article>
+        </div>
+        <div class="pv-activity">
+          <h4 data-i18n="pv_activity">Activity manager</h4>
+          <span class="pv-chip" data-i18n="pv_team">Team</span><span class="pv-chip" data-i18n="pv_insights">Insights</span><span class="pv-chip" data-i18n="pv_today">Today</span>
+        </div>
+      </div>
+      <div class="pv-chart">
+        <div class="pv-head"><h3 data-i18n="pv_chart">Priority &amp; reports</h3><span class="pv-chip" data-i18n="pv_weekly">Weekly</span></div>
+        <div class="pv-totals"><span><small data-i18n="pv_open">Open incidents</small><b>9</b></span>
+        <span><small data-i18n="pv_high">High priority</small><b>3</b></span></div>
+        <div class="pv-bars" aria-hidden="true">
+          <i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:86%"></i><i style="--h:64%"></i><i style="--h:48%"></i>
+        </div>
+        <p class="pv-note mono" data-i18n="pv_note">SEEDED DEMO DATA · NOT VERIFIED OBSERVATIONS</p>
+        <p class="pv-note mono">Lake Pichola · Photo: Jakub Hałun, CC BY-SA 4.0</p>
+      </div>
+    </div>
   </div>
 
   <!-- Layout 1 (Kole Jain): logo marquee social proof, adapted honestly — real sites + data sources, no fake logos -->

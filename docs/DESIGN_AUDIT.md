@@ -107,3 +107,11 @@ forest/sandstone/ivory/lake/amber (no purple-blue/neon):
 - Marquee: aligned to source defaults repeat=4, 40s, pause-on-hover, edge fade retained.
 - Bento Grid: existing simple bento retained (source auto-rows/grid pattern already matched Kole layout 5).
 Attribution: apps/web/public/vendor/ATTRIBUTION.md. Reduced-motion disables beam/list/marquee/blur.
+
+## v5 — aligned to ACTUAL Kole Jain Figma file via official Figma MCP (2026-12-12)
+- Figma MCP read SUCCEEDED on user's duplicated file `sMM7HzyoyLn1lEzB9NnDYN` (copy of "Software Sections"). Evidence: /tmp/kole_frames/hero.png, frame614.png, frame923.png, /tmp/kole_frames.txt (12 top-level 1920px frames with node x/y/w/h). No extra MCP calls needed.
+- Frames used: hero 1:1018 (centered headline, pill CTA row, white dashboard preview w/ sidebar rail + task cards + coral bar chart), bento 1:614 (white radius-24 cards, ~30px titles, gray subcopy, light-gray inner panels, one coral filled card, stacked/tilted visual), marquee 1:923 (gray wordmarks, blur edges).
+- Measurements applied: page bg warm gray #EFEDEA, white surfaces, hairline #E6E2DC, radius 20-28px, soft shadows, coral #E4573D primary CTA/accent (forest/charcoal kept for text + dark satellite), headline clamp to ~72px tight tracking, subcopy max 560px, CTA row = site pill + coral pill + white pill, "explore the interface »" link, preview panel max 1220px grid 210/1.55fr/1fr, section padding ~104px, content max 1280px, card padding 36-38px.
+- Hero preview is real Dharohar mini-dashboard (incident task cards, priority 86/78/68, Urgent chips, coral bars), top-priority card live-fed from API (ov-* ids preserved), seeded demo labelled. No Kole brand/text/logos copied; layout system only. No fake logos/stats.
+- v3/v4 systems retained restyled: marquee, multi-section, straight-line grid, nav images, Magic UI border/animated beam (recolored coral/amber), spotlight, ticker, blur-fade.
+- Screenshots: docs/screenshots/v5-home.png, v5-home-full.png, v5-bento.png, v5-dashboard.png, v5-mobile.png. Compared against hero.png/frame614.png composition. Known capture artifacts: number ticker + blur-fade mid-animation under headless virtual time (dashboard metrics show 0 in capture; settle ~1s in real browser).
