@@ -83,3 +83,17 @@ Log in BUG_TRACKER.md; summarise counts here after the run.
 - NOT verified: OSM tiles still blank in headless capture (known; lake polygon
   + markers render), real-device camera/GPS, face/plate auto-redaction NOT
   built (stated in Governance privacy card).
+
+## v8 developer-skills audit (2026-12-12)
+Method: webapp-testing (Playwright, anthropics/skills) + systematic-debugging (obra/superpowers).
+- Console/page errors on load: none from app code. Failed requests were Google Fonts and OSM
+  tiles with `ERR_TUNNEL_CONNECTION_FAILED` — the sandbox browser has no direct egress; the same
+  tile URL returns HTTP 200 via curl and CSP already allows `tile.openstreetmap.org`. Root cause
+  is the test environment, not the app. Real-browser tile check still recommended before demo.
+- Bugs found and fixed: (1) no `hashchange` routing, (2) silent tile failure, (3) validation
+  message not announced/visible, (4) muted-text contrast 4.49:1, (5) decorative images not
+  `aria-hidden`. Each fix re-verified in headless Chromium (hash switch works, tile fallback
+  banner shows, validation alert text correct, default language `en`, zero page errors).
+- Tests: pytest **23/23** (5 new frontend contract tests). Live Gemini smoke report verified
+  (`gemini_live_connector:gemini-2.5-flash`). Mobile 390px: no horizontal overflow.
+- Screenshots: `docs/screenshots/v8-home-en.png`, `v8-map-en.png`, `v8-governance-en.png`.

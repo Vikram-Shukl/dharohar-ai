@@ -82,6 +82,7 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  no_incidents:"No incidents match these filters.",reports_word:"reports",status_word:"Status",
  resolution_h:"Resolution evidence",resolution_p:"Upload a new photo from the same viewpoint. AI compares; a human approves closure.",
  resolution_btn:"Submit resolution photo",recommendation:"Recommendation",
+ tiles_blocked:"Map background tiles could not load (network or tile server). Markers, lake outlines and the incident list still work.",
  map_blocked:"Map library could not load (CDN blocked or offline). The incident list beside still works; coordinates are shown on each card.",
  compare_need:"Choose a baseline (site history or upload) and a current photo.",
  alignment:"Alignment quality",ssim:"SSIM similarity",verdict:"Verdict",summary:"Change summary",
@@ -168,6 +169,7 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  no_incidents:"इन फ़िल्टर से कोई घटना मेल नहीं खाती।",reports_word:"रिपोर्ट",status_word:"स्थिति",
  resolution_h:"समाधान प्रमाण",resolution_p:"उसी दृष्टिकोण से नई फ़ोटो अपलोड करें। AI तुलना करता है; बंद करने की स्वीकृति मनुष्य देता है।",
  resolution_btn:"समाधान फ़ोटो भेजें",recommendation:"सिफ़ारिश",
+ tiles_blocked:"मानचित्र की पृष्ठभूमि टाइलें लोड नहीं हो सकीं (नेटवर्क या टाइल सर्वर)। मार्कर, झील की रूपरेखा और घटना सूची फिर भी काम करती है।",
  map_blocked:"मानचित्र लाइब्रेरी लोड नहीं हो सकी (CDN अवरुद्ध या ऑफ़लाइन)। बगल की घटना सूची फिर भी काम करती है; निर्देशांक हर कार्ड पर हैं।",
  compare_need:"आधार (स्थल इतिहास या अपलोड) और वर्तमान फ़ोटो चुनें।",
  alignment:"संरेखण गुणवत्ता",ssim:"SSIM समानता",verdict:"निर्णय",summary:"परिवर्तन सारांश",
@@ -202,6 +204,19 @@ $("#lang-hi").addEventListener("click", () => { lang="hi"; applyLang(); rerender
 /* ---------- navigation ---------- */
 const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, audioBlob:null,
   baselineId:null, baselineUrl:null, currentUrl:null, maps:{}, loaded:{} };
+function addTiles(map, fallbackSel){
+  const layer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {attribution:"© OpenStreetMap contributors", maxZoom:19});
+  let errors = 0;
+  layer.on("tileerror", () => {
+    if(++errors === 4 && fallbackSel){
+      const f = $(fallbackSel);
+      if(f){ f.textContent = t("tiles_blocked"); f.classList.remove("hidden"); }
+    }
+  });
+  layer.addTo(map);
+  return layer;
+}
 function showView(name){
   $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+name));
   $$(".nav-links [data-nav], .tabs [data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav===name));
@@ -213,6 +228,10 @@ function showView(name){
   setTimeout(()=>{ Object.values(state.maps).forEach(m=>{ try{m.invalidateSize();}catch(e){} }); }, 120);
 }
 $$("[data-nav]").forEach(b => b.addEventListener("click", () => { history.replaceState(null,"","#/"+b.dataset.nav); showView(b.dataset.nav); }));
+window.addEventListener("hashchange", () => {
+  const h = (location.hash||"").replace(/^#\/?/,"");
+  if(["report","map","heritage","satellite","dashboard","governance"].includes(h)) showView(h);
+});
 (function(){ const h = (location.hash||"").replace(/^#\/?/,"");
   if(["report","map","heritage","satellite","dashboard","governance"].includes(h) && h!=="report")
     setTimeout(()=>showView(h), 60); })();
@@ -319,7 +338,7 @@ $("details").addEventListener("toggle", e => {
   if(!e.target.open || miniInit) return; miniInit=true;
   if(!window.L){ $("#mini-map").innerHTML=`<p class="hint" style="padding:12px">${esc(t("map_blocked"))}</p>`; return; }
   const m=L.map("mini-map").setView([24.585,73.68],13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
+  addTiles(m, null);
   let marker=null;
   m.on("click", ev=>{ $("#lat").value=ev.latlng.lat.toFixed(6); $("#lng").value=ev.latlng.lng.toFixed(6);
     if(marker) marker.setLatLng(ev.latlng); else marker=L.marker(ev.latlng).addTo(m); });
@@ -396,9 +415,9 @@ function isDemo(o){ return o.is_demo===true || String(pick(o,["source_type","dat
 $("#report-form").addEventListener("submit", async e => {
   e.preventDefault();
   const photo = $("#photo").files[0];
-  if(!photo){ $("#photo-msg").textContent=t("need_photo"); $("#photo").focus(); return; }
+  if(!photo){ const pm=$("#photo-msg"); pm.textContent=t("need_photo"); pm.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   const lat=num($("#lat").value), lng=num($("#lng").value), siteId=$("#site-select").value;
-  if(!siteId && (lat===null||lng===null)){ $("#gps-status").textContent=t("need_loc"); return; }
+  if(!siteId && (lat===null||lng===null)){ const gs=$("#gps-status"); gs.textContent=t("need_loc"); gs.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   const fd = new FormData();
   fd.append("photo", photo); fd.append("image", photo); fd.append("file", photo);
   if(state.audioBlob){ fd.append("audio", state.audioBlob, "voice.webm"); fd.append("voice", state.audioBlob, "voice.webm"); }
@@ -602,8 +621,7 @@ function initMap(){
   if(state.maps.main) return;
   if(!window.L){ const f=$("#map-fallback"); f.textContent=t("map_blocked"); f.classList.remove("hidden"); return; }
   const m=L.map("map").setView([24.585,73.68],13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {attribution:"© OpenStreetMap contributors", maxZoom:19}).addTo(m);
+  addTiles(m, "#map-fallback");
   state.maps.main=m; state.markerLayer=L.layerGroup().addTo(m);
   drawMarkers();
 }
@@ -845,8 +863,7 @@ function initSatMap(){
   if(state.maps.sat) return;
   if(!window.L){ const f=$("#sat-map-fallback"); f.textContent=t("map_blocked"); f.classList.remove("hidden"); return; }
   const m=L.map("sat-map").setView([24.585,73.672],13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {attribution:"© OpenStreetMap contributors",maxZoom:19}).addTo(m);
+  addTiles(m, "#sat-map-fallback");
   state.maps.sat=m; state.lakeLayer=L.layerGroup().addTo(m);
   drawLakes();
 }

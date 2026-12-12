@@ -4,7 +4,7 @@
    6 straight-line grid · 7 images in nav. Identity: forest/ivory/sandstone. */
 :root{
   --forest:#173D32; --forest-2:#0F2B22; --ink:#17201D; --ivory:#F7F4ED; --paper:#FFFDF8;
-  --sand:#D9C5A5; --sand-2:#EFE6D4; --lake:#347D91; --muted:#68736D; --line:#E3DCCB;
+  --sand:#D9C5A5; --sand-2:#EFE6D4; --lake:#347D91; --muted:#57625B; --line:#E3DCCB;
   --red:#B63E38; --amber:#B78129; --radius:16px;
   --shadow:0 1px 2px rgba(23,32,29,.05),0 12px 32px -12px rgba(23,32,29,.18);
   --shadow-lift:0 2px 4px rgba(23,32,29,.06),0 24px 48px -16px rgba(23,32,29,.28);
@@ -982,3 +982,5 @@ select,input[type="search"],input:not([type="file"]):not([type="checkbox"]){min-
 }
 @media(max-width:900px){.tabs button{font-size:.66rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:900px){.tabs button{white-space:normal;overflow:visible;text-overflow:clip;min-height:56px}}
+
+.field-msg{color:var(--red);font-weight:600;min-height:1.2em}
