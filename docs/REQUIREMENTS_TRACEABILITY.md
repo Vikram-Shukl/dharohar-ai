@@ -48,12 +48,12 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 | FR-042 | Hotspot trend summaries | P1 | Hotspot layer only | - | DEFERRED | P1 |
 | FR-043 | Interactive map | P0 | Leaflet/OSM | E2E-06 | IMPLEMENTED | Not Google Maps - no API key |
 | FR-044 | Priority markers | P0 | Marker styling + label | E2E-06 | IMPLEMENTED | Not colour-only: label included |
-| FR-045 | Marker clustering | P0 | Leaflet cluster | E2E-06 | IMPLEMENTED |  |
+| FR-045 | Marker clustering | P0 | Deterministic jitter ring for co-located markers (no extra plugin) | E2E-06 | IMPLEMENTED | Overlapping markers offset, stay tappable |
 | FR-046 | Category/status filters | P0 | Map + table filters | E2E-06 | IMPLEMENTED |  |
 | FR-047 | Incident detail on select | P0 | Detail panel | E2E-06 | IMPLEMENTED |  |
 | FR-048 | Hotspots | P0 | Heat layer | E2E-06 | IMPLEMENTED | Seeded demo incidents included, labelled |
 | FR-049 | Photography stations | P0 | Site markers + QR | E2E-03 | IMPLEMENTED |  |
-| FR-050 | GeoJSON export | P1 | - | - | DEFERRED | P1 |
+| FR-050 | GeoJSON export | P1 | GET /api/v1/incidents.geojson + client-side filtered export | Unit: test_incidents_geojson | IMPLEMENTED | FeatureCollection, filters honoured |
 | FR-051 | Sentinel-2 via Earth Engine | P0 | scripts/earth_engine_ndwi.py | QA-014 | BLOCKED | No EE credentials; script written, NOT run |
 | FR-052 | Cloud masking | P0 | SCL/QA60 mask in EE script | QA-014 | BLOCKED | In script only, unexecuted |
 | FR-053 | NDWI calculation | P0 | NDWI=(B3-B8)/(B3+B8) in script | QA-014 | BLOCKED | Unexecuted |
@@ -70,7 +70,7 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 | FR-064 | PDF evidence report | P0 | ReportLab | QA-011 | IMPLEMENTED | Hindi shaping must be verified in QA run |
 | FR-065 | Rajasthan Sampark redirect | P0 | External link, citizen submits | E2E-07 | IMPLEMENTED | No auto-submission claimed |
 | FR-066 | Manual grievance reference | P1 | Schema column exists | - | DEFERRED | P1 UI |
-| FR-067 | Status history | P0 | audit_logs + status history | Integration | IMPLEMENTED |  |
+| FR-067 | Status history | P0 | audit_logs + status history + public GET /api/v1/governance/register | Unit: test_governance_register_and_audit_trail | IMPLEMENTED | Append-only audit: report_created, duplicate_merged, grievance_generated, status_changed; no backfill for seeded rows |
 | FR-068 | Admin resolution updates | P0 | PATCH status, admin-gated | QA-012 | IMPLEMENTED |  |
 | FR-069 | Resolution evidence upload | P0 | POST resolution | QA-015 | IMPLEMENTED |  |
 | FR-070 | Original vs resolution compare | P0 | CV comparison reuse | QA-015 | IMPLEMENTED | Human approves closure; AI cannot auto-close |

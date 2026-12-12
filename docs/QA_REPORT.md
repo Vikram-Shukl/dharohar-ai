@@ -28,7 +28,7 @@
 ## Unit / integration / E2E
 | Suite | Command | Result | Notes |
 |---|---|---|---|
-| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **16 passed** (2026-12-12; 14 on 2026-12-11 + 2 connector-mode) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
+| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **18 passed** (2026-12-12; 14 on 2026-12-11 + 2 connector-mode + 2 governance/GeoJSON) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
 | Frontend check | node syntax check (CI) | BLOCKED — not run | |
 | E2E desktop+mobile | Playwright/manual per TEST_PLAN | BLOCKED — not run | Attach screenshots to `docs/screenshots/` |
 
@@ -55,3 +55,31 @@ Log in BUG_TRACKER.md; summarise counts here after the run.
 - E2E report POST (photo + Hindi text + synthetic flite WAV audio): mode `gemini_live_connector:gemini-2.5-flash`, category `unknown_insufficient_evidence`, severity 1.0, confidence 0.4, priority 44.5 medium. UI submit re-run: confidence 85%, priority 49, duplicate merged. Screenshot `docs/screenshots/v6-gemini-live.png`.
 - Confidence is the model uncalibrated self-estimate, labelled as AI confidence in UI; None in offline mode.
 - Bug found+fixed during E2E: frontend sent `latitude/longitude`, backend expects `lat/lng` (BUG-INT-004); UI report submit was failing 422.
+
+## v7 AI Studio merge run 2026-12-12
+- Backend: pytest **18/18** (new: governance register + audit trail events
+  report_created/duplicate_merged/grievance_generated/status_changed;
+  GeoJSON FeatureCollection + priority filter). node --check OK.
+- Live boot `GEMINI_CONNECTOR=1`: /health gemini_live_connector; governance
+  register returned 14 incidents (6 live, 8 seeded_demo labelled), audit
+  events present; /api/v1/incidents.geojson = application/geo+json,
+  13-14 Point features with category/status/priority/source_type.
+- Playwright (headless Chromium): demo sample card filled photo+note+coords+site,
+  flow progress 1-3 done / 4 current; submit showed step indicator + elapsed
+  timer (2s, Gemini step active); real Gemini result rendered (category
+  unknown_insufficient_evidence on wide scenic sample photo, confidence 40%,
+  human review flagged) - honest, not faked.
+- Map: More options/Filters toggle, layer switches (incidents/sites/lake
+  basins approx./hotspots), "Showing 14 of 14" count, GeoJSON button present.
+- Hindi: i18n audit EN=HI=447 keys, 0 missing either way, all HTML data-i18n
+  keys present, category/status/factor/site labels localized; language
+  persists across reload (localStorage + html lang=hi verified). Screenshot
+  v7-hindi.png. Remaining English in Hindi mode: proper nouns (DHAROHAR,
+  Gemini, GeoJSON, NDWI, site/photo credits), incident titles stored as data,
+  audit detail strings, dates.
+- Screenshots viewed + iterated (toggle-switch layout, mobile 6-tab bar,
+  scroll-margin): v7-governance, v7-map, v7-report-samples,
+  v7-report-result, v7-hindi, v7-mobile.
+- NOT verified: OSM tiles still blank in headless capture (known; lake polygon
+  + markers render), real-device camera/GPS, face/plate auto-redaction NOT
+  built (stated in Governance privacy card).

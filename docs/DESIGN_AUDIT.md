@@ -182,3 +182,31 @@ blank in headless virtual time), v6-mobile.png. Fonts visibly loaded in captures
 (Geist headlines, Instrument Serif italic accent, Geist Mono eyebrows).
 Honest gaps: confidence meter is demo-only until the API returns a confidence
 field; Hindi rendering verified by i18n key audit + CSS, not a Hindi screenshot.
+
+## v7 — AI Studio merge + complete Hindi + simple UX (2026-12-12)
+User approved merging best features of his Google AI Studio Dharohar prototype
+(tested live: governance/transparency, map layers/filters/GeoJSON, controlled
+demo samples; its Hindi was partial and analysis took 30s+ with weak feedback).
+Added to our app, all backed by real DB/API, v6 identity kept:
+- Governance view (nav 06): public transparency register (real incidents,
+  seeded labelled), 6-step status workflow, append-only audit trail
+  (report_created/duplicate_merged/duplicate_needs_review/grievance_generated/
+  status_changed; no backfill), human-review safeguards, privacy/redaction card
+  (honest: auto face/plate blur not built), role model card (Citizen/Reviewer/
+  Admin, X-Admin-Token behaviour stated plainly).
+- Map: layer toggles (incidents, heritage sites/photo stations, approximate
+  lake basin polygons labelled approx., hotspots sized by priority+reports),
+  category/status/priority filters + search synced register, GeoJSON download
+  (client-side filtered + GET /api/v1/incidents.geojson), jitter ring for
+  co-located markers, result count, empty state with one clear action.
+- Report: 3 controlled demo sample cards (credited Udaipur photos only,
+  labelled illustrative; waste test photo not used - licence unclear), click
+  fills photo/note/coords/site; 4-step flow progress (Photo, Note/voice,
+  Location, Analyse); analysis step indicator + elapsed timer.
+- Simple UX: advanced map controls behind "More options / Filters", plain-word
+  explanations (priority, lake outlines), 48px+ tap targets, mobile 6-tab bar.
+- Hindi complete: EN=HI=447 i18n keys audited programmatically, 0 missing;
+  category/status/factor/site-name labels localized; persisted language;
+  Devanagari size/leading bump. Service-worker cache v7.
+Verification: pytest 18/18, node --check, live Gemini sample submit via
+Playwright, screenshots v7-* viewed and iterated.

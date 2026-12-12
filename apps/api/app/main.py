@@ -100,6 +100,11 @@ def nearest_site(conn, lat, lng):
         if dist < best_d: best, best_d = s, dist
     return best, best_d
 
+def audit(conn, actor, action, resource_type, resource_id, detail):
+    """Append-only audit trail (governance transparency). Never stores secrets/PII."""
+    conn.execute("INSERT INTO audit_logs(actor,action,resource_type,resource_id,detail,created_at)"
+                 " VALUES (?,?,?,?,?,?)", (actor, action, resource_type, resource_id, detail[:300], db.now()))
+
 # ---------- endpoints ----------
 @app.get("/health")
 def health():
@@ -258,6 +263,14 @@ async def create_report(request: Request, image: UploadFile = File(...),
         (incident_id, image_name, audio_name, description[:2000], lat, lng, language,
          analysis.category, img_hash, analysis.model_dump_json(), "live_user_submission", db.now()))
     report_id = cur.lastrowid
+    audit(conn, "citizen", "report_created", "report", report_id,
+          f"incident #{incident_id}, category {analysis.category}, mode {analysis.mode}")
+    if duplicate_status == "merged":
+        audit(conn, "system", "duplicate_merged", "incident", incident_id,
+              f"report #{report_id} merged (hamming {best_ham})")
+    elif duplicate_status == "needs_review":
+        audit(conn, "system", "duplicate_needs_review", "incident", incident_id,
+              f"possible duplicate of #{duplicate_of} (hamming {best_ham}), human review required")
     conn.commit(); conn.close()
     return {"report_id": report_id, "incident_id": incident_id,
             "duplicate_of": duplicate_of if duplicate_status != "new" else None,
@@ -310,7 +323,10 @@ def generate_grievance(req: GrievanceRequest):
     cur = conn.execute("INSERT INTO grievances(incident_id,hindi_draft,english_draft,"
                        "recommended_department,created_at) VALUES (?,?,?,?,?)",
                        (req.incident_id, hindi, english, inc["recommended_department"], db.now()))
-    gid = cur.lastrowid; conn.commit(); conn.close()
+    gid = cur.lastrowid
+    audit(conn, "citizen", "grievance_generated", "grievance", gid,
+          f"incident #{req.incident_id}, draft only - not auto-submitted")
+    conn.commit(); conn.close()
     return {"id": gid, "hindi_draft": hindi, "english_draft": english,
             "recommended_department": inc["recommended_department"],
             "sampark_url": grievance_svc.SAMPARK_URL}
@@ -351,9 +367,8 @@ def update_status(incident_id: int, req: StatusUpdate,
                  (req.status, db.now(), incident_id))
     conn.execute("INSERT INTO status_history(incident_id,from_status,to_status,note,actor,created_at)"
                  " VALUES (?,?,?,?,?,?)", (incident_id, row["status"], req.status, req.note[:500], "admin", db.now()))
-    conn.execute("INSERT INTO audit_logs(actor,action,resource_type,resource_id,detail,created_at)"
-                 " VALUES (?,?,?,?,?,?)", ("admin", "status_update", "incident", incident_id,
-                                           f"{row['status']}->{req.status}: {req.note[:200]}", db.now()))
+    audit(conn, "admin", "status_changed", "incident", incident_id,
+          f"{row['status']}->{req.status}: {req.note[:200]}")
     conn.commit()
     out = incident_dict(conn.execute("SELECT * FROM incidents WHERE id=?", (incident_id,)).fetchone())
     conn.close(); return out
@@ -379,6 +394,63 @@ async def resolution(incident_id: int, image: UploadFile = File(...)):
     save_upload(data, ALLOWED[image.content_type])
     result, verdict = orchestrator.resolution.run(original, data)
     return _comparison_response(result) | verdict
+
+@app.get("/api/v1/governance/register")
+def governance_register(limit: int = 100):
+    """Public transparency register: real incidents + append-only audit trail.
+    Seeded demo rows stay labelled source_type=seeded_demo. No reporter PII exists
+    in the schema (guest reporting), so nothing personal is exposed."""
+    conn = db.connect()
+    rows = []
+    for r in conn.execute(
+            "SELECT i.*, s.name AS site_name FROM incidents i LEFT JOIN sites s ON s.id=i.site_id "
+            "ORDER BY i.created_at DESC, i.id DESC LIMIT ?", (max(1, min(limit, 500)),)):
+        d = incident_dict(r)
+        d["site_name"] = r["site_name"]
+        d["source_label"] = "seeded_demo" if r["source_type"] == "seeded_demo" else "live"
+        rows.append(d)
+    events = [dict(r) for r in conn.execute(
+        "SELECT id,actor,action,resource_type,resource_id,detail,created_at "
+        "FROM audit_logs ORDER BY id DESC LIMIT 100")]
+    counts = {
+        "total_incidents": conn.execute("SELECT COUNT(*) c FROM incidents").fetchone()["c"],
+        "live": conn.execute("SELECT COUNT(*) c FROM incidents WHERE source_type!='seeded_demo'").fetchone()["c"],
+        "seeded_demo": conn.execute("SELECT COUNT(*) c FROM incidents WHERE source_type='seeded_demo'").fetchone()["c"],
+        "audit_events": conn.execute("SELECT COUNT(*) c FROM audit_logs").fetchone()["c"],
+    }
+    conn.close()
+    return {"register": rows, "audit_events": events, "counts": counts,
+            "notice": "Seeded demo records are labelled and are not verified observations. "
+                      "Audit trail records actions taken in this system from 2026-12-12 onward; "
+                      "earlier seeded records have no audit events (no backfill)."}
+
+@app.get("/api/v1/incidents.geojson")
+def incidents_geojson(category: str = "", status: str = "", priority: str = ""):
+    q, args = ("SELECT i.*, s.name AS site_name FROM incidents i "
+               "LEFT JOIN sites s ON s.id=i.site_id WHERE 1=1"), []
+    if category: q += " AND i.category=?"; args.append(category)
+    if status: q += " AND i.status=?"; args.append(status)
+    if priority: q += " AND i.priority_label=?"; args.append(priority)
+    conn = db.connect()
+    features = []
+    for r in conn.execute(q + " ORDER BY i.priority_score DESC", args):
+        if r["lat"] is None or r["lng"] is None:
+            continue
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [r["lng"], r["lat"]]},
+            "properties": {
+                "id": r["id"], "title": r["title"], "category": r["category"],
+                "status": r["status"], "priority_score": r["priority_score"],
+                "priority_label": r["priority_label"], "report_count": r["report_count"],
+                "site_name": r["site_name"], "source_type": r["source_type"],
+                "created_at": r["created_at"],
+                "recommended_department": r["recommended_department"],
+            }})
+    conn.close()
+    return JSONResponse({"type": "FeatureCollection", "features": features},
+                        media_type="application/geo+json",
+                        headers={"Content-Disposition": 'attachment; filename="dharohar-incidents.geojson"'})
 
 @app.get("/api/v1/dashboard/summary")
 def dashboard():

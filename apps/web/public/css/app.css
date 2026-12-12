@@ -872,3 +872,113 @@ tbody tr{transition:background .2s}
   .marquee-track{flex-wrap:nowrap;width:max-content;justify-content:center}
   .mq-copy:nth-child(n+2){display:none}
 }
+
+/* ============================================================
+   v7 — AI Studio merge: governance, map layers, demo samples
+   + complete Hindi + simple/easy UX (big targets, plain words)
+   ============================================================ */
+/* Hindi typography: Devanagari needs a touch more size/leading */
+html[lang="hi"] body{font-size:1.04rem;line-height:1.65}
+html[lang="hi"] .hint,html[lang="hi"] small{font-size:.92em}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3{line-height:1.25}
+/* big tap targets everywhere */
+.btn,.lang button,.tabs button,.nav-item>button{min-height:48px}
+select,input[type="search"],input:not([type="file"]):not([type="checkbox"]){min-height:48px}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;cursor:pointer}
+
+/* demo samples */
+.samples{max-width:1280px;margin:0 auto;padding:8px 24px 0}
+.samples-head h3{font-size:1.35rem;margin-bottom:4px}
+.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.sample-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  text-align:left;padding:0;box-shadow:var(--shadow);transition:transform .25s,border-color .25s;width:100%}
+.sample-card:hover{transform:translateY(-3px);border-color:var(--coral)}
+.sample-card img{width:100%;height:150px;object-fit:cover;display:block}
+.sample-card .sample-body{padding:16px 18px 18px}
+.sample-card b{display:block;font-size:1.02rem;margin:6px 0 4px}
+.sample-card p{margin:0;color:#6B665E;font-size:.92rem}
+.sample-tag{font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.1em;color:var(--coral-2);
+  background:#FDF0EC;border:1px solid #F3D5CC;border-radius:999px;padding:3px 9px;display:inline-block}
+.sample-use{margin-top:12px;font-weight:700;color:var(--coral-2)}
+
+/* simple 4-step flow progress */
+.flow-progress{max-width:1280px;margin:28px auto 0;padding:0 24px;list-style:none;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flow-progress li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px;color:#8A8478;font-weight:600;min-height:52px}
+.flow-progress li b{width:30px;height:30px;flex:none;border-radius:50%;background:#EDE9E3;color:#6B665E;
+  display:grid;place-items:center;font-size:.9rem}
+.flow-progress li.current{color:var(--ink);border-color:var(--coral)}
+.flow-progress li.current b{background:var(--coral);color:#fff}
+.flow-progress li.done{color:var(--ink)}
+.flow-progress li.done b{background:#2E7D5B;color:#fff}
+
+/* analysis progress steps + timer */
+#submit-progress{flex-wrap:wrap;gap:10px;align-items:center}
+#analyze-timer{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.analyze-steps{flex-basis:100%;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.analyze-steps li{display:flex;align-items:center;gap:10px;color:#8A8478;font-weight:600}
+.analyze-steps .adot{width:14px;height:14px;border-radius:50%;background:#DDD6CB;flex:none}
+.analyze-steps li.active{color:var(--ink)}
+.analyze-steps li.active .adot{background:var(--coral);animation:adotPulse 1s ease-in-out infinite}
+.analyze-steps li.done{color:#2E7D5B}
+.analyze-steps li.done .adot{background:#2E7D5B}
+@keyframes adotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.analyze-steps li.active .adot{animation:none}}
+
+/* map toolbar / layers */
+.map-toolbar{max-width:1280px;margin:16px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.map-searchbox{flex:1 1 260px;display:grid;gap:6px;font-weight:600}
+#map-count{max-width:1280px;margin:10px auto 0;padding:0 24px}
+.layer-toggles{border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.layer-toggles legend{font-weight:700;padding:0 6px}
+.legend .lake-mark{width:16px;height:12px;border-radius:4px;background:rgba(52,125,145,.35);border:2px solid #347D91;display:inline-block}
+.empty-state{background:#fff;border:1px dashed #CFC9BE;border-radius:20px;padding:28px;text-align:center}
+.empty-state p{margin:0 0 14px;color:#6B665E}
+
+/* governance */
+#view-governance .panel,#view-governance .metrics{width:calc(100% - 48px);max-width:1280px;margin-left:auto;margin-right:auto}
+.status-flow{list-style:none;margin:18px 0 4px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.status-flow li{background:#FCFBF9;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.status-flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:38%;color:var(--coral);font-weight:800;z-index:1}
+.status-flow b{display:block;margin-bottom:5px}
+.status-flow small{color:#6B665E;line-height:1.45;display:block}
+.gov-grid{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+.gov-grid .panel{width:100%!important}
+.gov-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#gov-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#gov-table th,#gov-table td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#gov-table th{font-family:"Geist Mono",monospace;font-size:.68rem;letter-spacing:.08em;color:#8A8478;text-transform:uppercase}
+.src-live{color:#2E7D5B;font-weight:700}
+.audit-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0;max-height:560px;overflow:auto}
+.audit-list li{padding:12px 2px;border-bottom:1px solid var(--line)}
+.audit-list .a-action{font-weight:700}
+.audit-list .a-meta{color:#8A8478;font-size:.82rem;display:block;margin-top:2px}
+.audit-list .a-detail{color:#6B665E;font-size:.9rem;display:block;margin-top:2px;word-break:break-word}
+.gov-cards{max-width:1280px;margin:0 auto;padding:0 24px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gov-cards .panel{width:100%!important}
+.gov-card ul{margin:12px 0 0;padding-left:20px;display:grid;gap:10px;color:#4A453F}
+.gov-card h3{font-size:1.2rem}
+
+@media(max-width:900px){
+  .sample-grid{grid-template-columns:1fr}
+  .flow-progress{grid-template-columns:repeat(2,1fr)}
+  .status-flow{grid-template-columns:repeat(2,1fr)}
+  .status-flow li::after{display:none}
+  .gov-grid,.gov-cards{grid-template-columns:1fr}
+  .tabs{overflow-x:auto}
+  .tabs button{min-width:76px}
+}
+
+/* sticky-nav scroll offsets so headings never hide under the bar */
+.samples,#report-form,.view-head,.section-head{scroll-margin-top:110px}
+.layer-toggles .check{gap:10px}
+.layer-toggles .check{flex-direction:row;flex:none;align-items:center}
+.layer-toggles .check input[type="checkbox"]{width:46px;height:27px;min-height:27px}
+.layer-toggles .check>span{font-family:inherit;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600}
+@media(max-width:900px){
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible}
+  .tabs button{min-width:0;padding:8px 2px;font-size:.72rem;line-height:1.25}
+}
+@media(max-width:900px){.tabs button{font-size:.66rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:900px){.tabs button{white-space:normal;overflow:visible;text-overflow:clip;min-height:56px}}

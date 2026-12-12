@@ -208,15 +208,18 @@ function showView(name){
   if(name==="map"){ loadIncidents(); initMap(); }
   if(name==="satellite"){ loadSatellite(); initSatMap(); }
   if(name==="dashboard"){ loadDashboard(); }
+  if(name==="governance"){ loadGovernance(); }
   window.scrollTo({top:0});
   setTimeout(()=>{ Object.values(state.maps).forEach(m=>{ try{m.invalidateSize();}catch(e){} }); }, 120);
 }
 $$("[data-nav]").forEach(b => b.addEventListener("click", () => { history.replaceState(null,"","#/"+b.dataset.nav); showView(b.dataset.nav); }));
 (function(){ const h = (location.hash||"").replace(/^#\/?/,"");
-  if(["report","map","heritage","satellite","dashboard"].includes(h) && h!=="report")
+  if(["report","map","heritage","satellite","dashboard","governance"].includes(h) && h!=="report")
     setTimeout(()=>showView(h), 60); })();
 function rerenderDynamic(){ renderIncidentList(); if(state.selectedIncident) renderDetail(state.selectedIncident);
-  if(state.loaded.satellite) loadSatellite(true); if(state.loaded.dashboard) loadDashboard(true); }
+  if(state.loaded.satellite) loadSatellite(true); if(state.loaded.dashboard) loadDashboard(true);
+  if(state.loaded.governance) loadGovernance(true);
+  renderSamples(); updateFlow(); }
 
 /* ---------- API ---------- */
 async function api(path, opts={}){
@@ -232,7 +235,7 @@ function showError(el, err, retryFn){
     ${retryFn?`<button class="btn secondary" style="margin-left:10px">${esc(t("retry"))}</button>`:""}</div>`;
   if(retryFn) el.querySelector("button").addEventListener("click", retryFn);
 }
-const siteName = s => pick(s,["name","title","site_name"],"Site");
+const siteName = s => (lang==="hi" && s.name_hi) ? s.name_hi : pick(s,["name","title","site_name"],"Site");
 const siteLat = s => num(pick(s,["latitude","lat"])) ?? num(pick(s.location||{},["latitude","lat"]));
 const siteLng = s => num(pick(s,["longitude","lng","lon"])) ?? num(pick(s.location||{},["longitude","lng","lon"]));
 
@@ -357,7 +360,7 @@ function factorBars(o){
   const total = priorityOf(o);
   return `<h3>${esc(t("priority_why"))}</h3><div class="breakdown">` + fs.map(f=>{
     const pct = f.value===null ? 0 : Math.max(0,Math.min(100, f.max>0 ? f.value/f.max*100 : f.value));
-    return `<div class="factor"><div class="factor-head"><span>${esc(titleCase(f.name))}</span>
+    return `<div class="factor"><div class="factor-head"><span>${esc(factorLabel(f.name))}</span>
       <span class="mono factor-val">${f.value===null?"—":f.value}${f.max&&f.max!==100?" / "+f.max:""}</span></div>
       <div class="track"><div class="fill" style="width:${pct}%"></div></div>
       ${f.note?`<small class="hint">${esc(f.note)}</small>`:""}</div>`;
@@ -405,6 +408,7 @@ $("#report-form").addEventListener("submit", async e => {
   fd.append("description", $("#desc").value||"");
   fd.append("language", lang);
   const btn=$("#submit-btn"); btn.disabled=true; $("#submit-progress").classList.remove("hidden");
+  startAnalyzeProgress();
   const out=$("#report-result"); out.classList.remove("hidden"); out.innerHTML=`<p>${esc(t("analyzing"))}</p>`;
   try{
     const data = await api("/api/v1/reports",{method:"POST",body:fd});
@@ -412,7 +416,7 @@ $("#report-form").addEventListener("submit", async e => {
     renderReportResult(state.lastReport);
     localStorage.removeItem("dharohar-draft");
   }catch(err){ showError(out, err, ()=>$("#report-form").requestSubmit()); }
-  finally{ btn.disabled=false; $("#submit-progress").classList.add("hidden"); }
+  finally{ btn.disabled=false; stopAnalyzeProgress(); $("#submit-progress").classList.add("hidden"); }
 });
 
 function renderReportResult(o){
@@ -427,7 +431,7 @@ function renderReportResult(o){
   const dup = pick(o,["duplicate_status","duplicate","consolidation","duplicate_check"]);
   const dupText = !dup ? "—" : typeof dup==="object"
     ? esc(pick(dup,["status","message","result"], JSON.stringify(dup)))
-    : esc(titleCase(dup));
+    : esc(dupLabel(dup));
   const review = pick(a,["human_review_required","needs_human_review","human_review"]) ?? pick(o,["human_review_required","needs_human_review"]);
   const descEn = pick(a,["description_en","english_description","description_english"]) || pick(o,["description_en"]);
   const descHi = pick(a,["description_hi","hindi_description","description_hindi"]) || pick(o,["description_hi"]);
@@ -441,11 +445,11 @@ function renderReportResult(o){
       ${dup?`<span class="badge duplicate">${esc(t("duplicate"))}: ${dupText}</span>`:""}</p>
    <div class="result-grid"><div>
      <dl class="kv">
-       <dt>${esc(t("category"))}</dt><dd><b>${esc(titleCase(cat))}</b></dd>
+       <dt>${esc(t("category"))}</dt><dd><b>${esc(catLabel(cat))}</b></dd>
        <dt>${esc(t("report_id"))}</dt><dd>${esc(reportId??"—")}</dd>
        <dt>${esc(t("incident_id"))}</dt><dd>${esc(incidentId??"—")}</dd>
        <dt>${esc(t("dept"))}</dt><dd>${esc(pick(a,["recommended_department","department"])||pick(o,["recommended_department","department"],"—"))}</dd>
-       <dt>${esc(t("status_word"))}</dt><dd>${esc(titleCase(pick(o,["status"],"reported")))}</dd>
+       <dt>${esc(t("status_word"))}</dt><dd>${esc(statusLabel(pick(o,["status"],"reported")))}</dd>
        ${pick(o,["evidence_quality"])!==null?`<dt>${esc(t("evidence_quality"))}</dt><dd>${esc(o.evidence_quality)}</dd>`:""}
      </dl>
      <h3>${esc(t("severity"))}: ${esc(sevLabel)}</h3>
@@ -454,8 +458,8 @@ function renderReportResult(o){
      <h3>${esc(t("observations"))}</h3>${listHtml(pick(a,["observations","visible_observations"])||pick(o,["observations"]))}
      <h3>${esc(t("limitations"))}</h3>${listHtml(pick(a,["limitations","evidence_limitations","uncertainty"])||pick(o,["limitations"]))}
      <h3>${esc(t("action"))}</h3><p>${esc(pick(a,["recommended_action","suggested_action","action"])||pick(o,["recommended_action"],"—"))}</p>
-     ${descEn?`<h3>English</h3><p>${esc(descEn)}</p>`:""}
-     ${descHi?`<h3>हिंदी</h3><p lang="hi">${esc(descHi)}</p>`:""}
+     ${descEn?`<h3>${esc(t("english_word"))}</h3><p>${esc(descEn)}</p>`:""}
+     ${descHi?`<h3>${esc(t("hindi_word"))}</h3><p lang="hi">${esc(descHi)}</p>`:""}
    </div><div>
      <span class="hint" style="font-weight:800;letter-spacing:.06em">${esc(t("priority").toUpperCase())}</span>
      <div class="big-score">${score===null?"—":Math.round(score)}<small style="font-size:1rem"> / 100 · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</small></div>
@@ -520,7 +524,7 @@ $("#qr-btn").addEventListener("click", async () => {
     const d = await api(`/api/v1/sites/${encodeURIComponent(id)}/qr`);
     const img = pick(d,["qr_image","qr_code","image_url","qr_url","data_url","qr_data_url","png_url"]);
     const url = pick(d,["url","link","report_url"]) || link;
-    out.innerHTML = `${img?`<img class="qr-out-img" alt="QR code" src="${esc(img)}">`:`<p class="hint">${esc(t("qr_fail"))}</p>`}
+    out.innerHTML = `${img?`<img class="qr-out-img" alt="QR" src="${esc(img)}">`:`<p class="hint">${esc(t("qr_fail"))}</p>`}
       <p><b>${esc(t("qr_url"))}</b> <a href="${esc(url)}">${esc(url)}</a></p>`;
   }catch(err){
     out.innerHTML=`<p class="hint">${esc(t("qr_fail"))} (${esc(err.message)})</p>
@@ -535,7 +539,7 @@ const incTitle = i => pick(i,["title","name"]) || titleCase(pick(i,["category"],
 function fillSelect(sel, values){
   const cur=sel.value;
   sel.innerHTML=`<option value="">${esc(t("all"))}</option>`+[...new Set(values.filter(Boolean))]
-    .map(v=>`<option value="${esc(v)}">${esc(titleCase(v))}</option>`).join("");
+    .map(v=>`<option value="${esc(v)}">${esc(valueLabel(v))}</option>`).join("");
   sel.value=cur;
 }
 async function loadIncidents(force){
@@ -566,16 +570,24 @@ function filteredIncidents(){
 function renderIncidentList(){
   const list=$("#incident-list"); if(!list) return;
   const items=filteredIncidents();
+  const mc=$("#map-count");
+  if(mc) mc.textContent = t("map_showing").replace("{n}",items.length).replace("{total}",state.incidents.length);
   list.innerHTML = items.length ? items.map(i=>{
     const band=priorityBand(i), score=priorityOf(i);
     return `<button class="incident-card task-row pri-${band} ${state.selectedIncident&&String(state.selectedIncident.id)===String(i.id)?"selected":""}" data-inc="${esc(i.id)}">
       <span class="task-check ${["closed","resolved"].includes(i.status)?"done":""}" aria-hidden="true"></span>
       <span class="task-main"><b>${esc(incTitle(i))} ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}</b>
-      <small><span class="tag-chip tag-${band}">${esc(titleCase(i.category))}</span> ${esc(titleCase(i.status||"reported"))}
+      <small><span class="tag-chip tag-${band}">${esc(catLabel(i.category))}</span> ${esc(statusLabel(i.status||"reported"))}
       · ${esc(pick(i,["report_count","reports"],1))} ${esc(t("reports_word"))}
       ${incLat(i)!==null?`· <span class="value-chip mono">${incLat(i).toFixed(4)}, ${incLng(i).toFixed(4)}</span>`:""}</small></span>
       <span class="task-due mono">${score!==null?Math.round(score)+"/100":"—"}<small>${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</small></span></button>`;
-  }).join("") : `<p class="hint">${esc(t("no_incidents"))}</p>`;
+  }).join("") : `<div class="empty-state"><p>${esc(t("no_incidents"))}</p>
+      <button type="button" class="btn primary" id="map-clear-filters">${esc(t("clear_filters"))}</button></div>`;
+  const cf=$("#map-clear-filters");
+  if(cf) cf.addEventListener("click",()=>{
+    $("#map-search").value=""; $("#map-cat").value=""; $("#map-status").value=""; $("#map-pri").value="";
+    renderIncidentList(); drawMarkers();
+  });
   $$("[data-inc]",list).forEach(b=>b.addEventListener("click",()=>{
     const inc=state.incidents.find(x=>String(x.id)===b.dataset.inc);
     if(inc) selectIncident(inc, true);
@@ -603,25 +615,43 @@ function shapeIcon(band){
 function drawMarkers(){
   const m=state.maps.main; if(!m||!state.markerLayer) return;
   state.markerLayer.clearLayers();
-  state.sites.forEach(s=>{
+  const showInc = !$("#layer-incidents") || $("#layer-incidents").checked;
+  const showSites = !$("#layer-sites") || $("#layer-sites").checked;
+  const showLakes = !$("#layer-lakes") || $("#layer-lakes").checked;
+  if(showLakes && typeof LAKES!=="undefined"){
+    LAKES.forEach(l=>L.polygon(l.coords,{color:"#347D91",weight:2,fillColor:"#347D91",fillOpacity:.22})
+      .bindPopup(`<b>${esc(l.name)}</b><br>${esc(t("lake_approx"))}`)
+      .addTo(state.markerLayer));
+  }
+  if(showSites) state.sites.forEach(s=>{
     if(siteLat(s)===null) return;
     L.marker([siteLat(s),siteLng(s)],{icon:L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],
       html:`<span class="shape site-mark" style="width:16px;height:16px;display:block"></span>`})})
       .bindPopup(`<b>${esc(siteName(s))}</b><br>${esc(pick(s,["description"],""))}`)
       .addTo(state.markerLayer);
   });
+  if(!showInc) return;
+  /* jitter: incidents sharing (near-)identical coords are offset in a small
+     ring so markers stay readable/tappable instead of stacking invisibly */
+  const seen={};
   filteredIncidents().forEach(i=>{
     if(incLat(i)===null) return;
     const band=priorityBand(i);
+    const key=incLat(i).toFixed(4)+","+incLng(i).toFixed(4);
+    const n=seen[key]=(seen[key]||0)+1;
+    let lat=incLat(i), lng=incLng(i);
+    if(n>1){ const ang=(n-1)*2.399963, r=0.00035*Math.sqrt(n-1);
+      lat+=r*Math.cos(ang); lng+=r*Math.sin(ang); }
     if($("#map-hot").checked){
+      const score=priorityOf(i)||40;
       const count=num(pick(i,["report_count","reports"],1))||1;
-      L.circle([incLat(i),incLng(i)],{radius:60+count*45,color:"#B78129",weight:1.5,
+      L.circle([lat,lng],{radius:50+score*1.6+count*25,color:"#B78129",weight:1.5,
         fillColor:"#B78129",fillOpacity:0.13}).addTo(state.markerLayer);
     }
-    L.marker([incLat(i),incLng(i)],{icon:shapeIcon(band),
+    L.marker([lat,lng],{icon:shapeIcon(band),
       title:`${incTitle(i)} — ${band} priority`})
       .on("click",()=>selectIncident(i,false))
-      .bindPopup(`<b>${esc(incTitle(i))}</b><br>${esc(titleCase(i.category))} · ${esc(band)}`)
+      .bindPopup(`<b>${esc(incTitle(i))}</b><br>${esc(catLabel(i.category))} · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}`)
       .addTo(state.markerLayer);
   });
 }
@@ -644,12 +674,12 @@ function renderDetail(i){
    <h3>${esc(incTitle(i))} ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}</h3>
    ${photo?`<img class="evidence" src="${esc(photo)}" alt="${esc(incTitle(i))}">`:""}
    <dl class="kv">
-     <dt>${esc(t("category"))}</dt><dd>${esc(titleCase(i.category))}</dd>
+     <dt>${esc(t("category"))}</dt><dd>${esc(catLabel(i.category))}</dd>
      <dt>${esc(t("priority"))}</dt><dd><b>${score===null?"—":Math.round(score)}/100</b> · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</dd>
-     <dt>${esc(t("status_word"))}</dt><dd>${esc(titleCase(i.status||"reported"))}</dd>
+     <dt>${esc(t("status_word"))}</dt><dd>${esc(statusLabel(i.status||"reported"))}</dd>
      <dt>${esc(t("reports_word"))}</dt><dd>${esc(pick(i,["report_count","reports"],1))}</dd>
      <dt>${esc(t("dept"))}</dt><dd>${esc(pick(i,["recommended_department","department"],"—"))}</dd>
-     ${incLat(i)!==null?`<dt>GPS</dt><dd>${incLat(i).toFixed(5)}, ${incLng(i).toFixed(5)}</dd>`:""}
+     ${incLat(i)!==null?`<dt>${esc(t("gps_label"))}</dt><dd>${incLat(i).toFixed(5)}, ${incLng(i).toFixed(5)}</dd>`:""}
      ${pick(i,["created_at"])?`<dt>${esc(t("selected"))}</dt><dd>${esc(fmtDate(i.created_at))}</dd>`:""}
    </dl>
    ${pick(i,["description","description_en"])?`<p>${esc(pick(i,["description","description_en"]))}</p>`:""}
@@ -724,7 +754,7 @@ function baSlider(beforeUrl, afterUrl, boxes){
       <img src="${esc(afterUrl)}" alt="${esc(t("after"))}">${boxHtml}
     </div>
     <div class="ba-handle" id="ba-handle" style="left:50%" role="slider" tabindex="0"
-      aria-label="Before after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+      aria-label="${esc(t("ba_slider"))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
   </div>`;
 }
 function wireSlider(){
@@ -784,9 +814,9 @@ function renderComparison(d, baseFile, curFile){
    <div class="stat-row">
      <div class="stat"><b>${esc(align??"—")}</b><span>${esc(t("alignment").toUpperCase())}</span></div>
      <div class="stat"><b>${ssim===null||ssim===undefined?"—":esc(typeof ssim==="number"?ssim.toFixed(3):ssim)}</b><span>${esc(t("ssim").toUpperCase())}</span></div>
-     <div class="stat"><b>${esc(titleCase(verdict))}</b><span>${esc(t("verdict").toUpperCase())}</span></div>
+     <div class="stat"><b>${esc(verdictLabel(verdict))}</b><span>${esc(t("verdict").toUpperCase())}</span></div>
      ${pick(c,["matched_keypoints","good_matches","inliers"])!==null?
-       `<div class="stat"><b>${esc(pick(c,["matched_keypoints","good_matches","inliers"]))}</b><span>MATCHED KEYPOINTS</span></div>`:""}
+       `<div class="stat"><b>${esc(pick(c,["matched_keypoints","good_matches","inliers"]))}</b><span>${esc(t("matched_keypoints"))}</span></div>`:""}
    </div>
    <h3>${esc(t("summary"))}</h3>
    ${sumEn?`<p>${esc(sumEn)}</p>`:"<p>—</p>"}${sumHi?`<p lang="hi">${esc(sumHi)}</p>`:""}
@@ -825,7 +855,7 @@ function drawLakes(){
   state.lakeLayer.clearLayers();
   if(!$("#sat-lakes").checked) return;
   LAKES.forEach(l=>L.polygon(l.coords,{color:"#347D91",weight:2,fillColor:"#347D91",fillOpacity:.28})
-    .bindPopup(`<b>${esc(l.name)}</b><br>Approximate boundary for orientation only — not a surveyed shoreline.`)
+    .bindPopup(`<b>${esc(l.name)}</b><br>${esc(t("lake_approx"))}`)
     .addTo(state.lakeLayer));
 }
 $("#sat-lakes").addEventListener("change",drawLakes);
@@ -894,7 +924,7 @@ function renderDashboard(s){
   const entries=Array.isArray(byCat)?byCat.map(x=>[pick(x,["category","name"]),pick(x,["count","value"],0)]):Object.entries(byCat);
   const max=Math.max(...entries.map(e=>num(e[1])||0),1);
   $("#dash-chart").innerHTML=entries.length?entries.map(([k,v])=>
-    `<div class="chart-row"><span>${esc(titleCase(k))}</span>
+    `<div class="chart-row"><span>${esc(catLabel(k))}</span>
      <div class="chart-track"><div class="chart-fill" style="width:${(num(v)||0)/max*100}%"></div></div>
      <b class="mono chart-val">${esc(v)}</b></div>`).join(""):`<p class="hint">—</p>`;
   const queue=state.incidents.filter(i=>i.human_review_required||i.needs_human_review||
@@ -903,7 +933,7 @@ function renderDashboard(s){
     `<div class="queue-item task-row anim-list-item" style="animation-delay:${Math.min(qi*0.09,0.9)}s">
      <span class="task-check" aria-hidden="true"></span>
      <span class="task-main"><b>${esc(incTitle(i))}</b> ${isDemo(i)?`<span class="badge demo">${esc(t("demo_record"))}</span>`:""}
-     <small><span class="tag-chip tag-${priorityBand(i)}">${esc(titleCase(i.category))}</span> ${esc(titleCase(i.status||"reported"))}</small></span>
+     <small><span class="tag-chip tag-${priorityBand(i)}">${esc(catLabel(i.category))}</span> ${esc(statusLabel(i.status||"reported"))}</small></span>
      <span class="task-due mono">${priorityOf(i)===null?"—":Math.round(priorityOf(i))+"/100"}<small>${esc(t("priority"))}</small></span></div>`).join("")
     :`<p class="hint">${esc(t("queue_empty"))}</p>`;
   renderDashStrip();
@@ -918,10 +948,10 @@ function renderDashTable(){
      <td><b>${esc(incTitle(i))}</b>${isDemo(i)?` <span class="badge demo">${esc(t("demo_record"))}</span>`:""}
        ${needs?` <span class="badge review">${esc(t("human_review"))}</span>`:""}
        <br><small class="hint">#${esc(i.id)}${incLat(i)!==null?` · ${incLat(i).toFixed(4)}, ${incLng(i).toFixed(4)}`:""}</small></td>
-     <td>${esc(titleCase(i.category))}</td>
+     <td>${esc(catLabel(i.category))}</td>
      <td><span class="shape ${band==="high"?"diamond":band==="medium"?"square":"circle"}"></span>${priorityOf(i)===null?"—":Math.round(priorityOf(i))} · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</td>
      <td>${esc(pick(i,["report_count","reports"],1))}</td>
-     <td><span class="status-chip"><span class="status-dot ${band}" aria-hidden="true"></span>${esc(titleCase(i.status||"reported"))}</span></td>
+     <td><span class="status-chip"><span class="status-dot ${band}" aria-hidden="true"></span>${esc(statusLabel(i.status||"reported"))}</span></td>
      <td><label class="hidden" for="st-${esc(i.id)}">${esc(t("th_update"))}</label>
        <select id="st-${esc(i.id)}">${STATUSES.map(s=>
          `<option value="${s}" ${s===i.status?"selected":""}>${esc(titleCase(s))}</option>`).join("")}</select>
@@ -938,7 +968,7 @@ async function updateStatus(id){
     await api(`/api/v1/incidents/${encodeURIComponent(id)}/status`,{method:"PATCH",
       headers:{"Content-Type":"application/json","X-Admin-Token":token,"Authorization":"Bearer "+token},
       body:JSON.stringify({status})});
-    msg.innerHTML=`<div class="alert">${esc(t("updated"))} #${esc(id)} → ${esc(titleCase(status))}</div>`;
+    msg.innerHTML=`<div class="alert">${esc(t("updated"))} #${esc(id)} → ${esc(statusLabel(status))}</div>`;
     const inc=state.incidents.find(i=>String(i.id)===String(id)); if(inc) inc.status=status;
     loadDashboard(true);
   }catch(err){
@@ -1373,3 +1403,339 @@ function renderDashStrip(){
     +'<span><span class="status-dot medium" aria-hidden="true"></span>'+review+" "+esc(t("strip_review"))+'</span>'
     +'<span><span class="status-dot low" aria-hidden="true"></span>'+closed+" "+esc(t("strip_closed"))+'</span></div>';
 }
+
+/* ============================================================
+   v7 — AI Studio merge (governance, map layers, demo samples)
+   + complete Hindi + simple UX. All data real from API/DB.
+   ============================================================ */
+Object.assign(I18N.en,{
+  nav_governance:"Governance",
+  np_gov_t:"Open register",np_gov:"Every incident, status and audit event — public and labelled.",
+  samples_h:"Try a demo sample",
+  samples_p:"No photo handy? Pick a sample — it fills the form, then you press Analyse. Real Gemini analysis runs on it.",
+  sample_tag:"CONTROLLED DEMO SAMPLE",sample_use:"Use this sample →",
+  sample1_t:"Plastic waste at Gangaur Ghat",sample1_p:"Illustrative photo of the ghat. Note says plastic near the steps.",
+  sample1_note:"Plastic bottles and bags floating near the Gangaur Ghat steps since morning.",
+  sample2_t:"Crack on heritage facade",sample2_p:"Illustrative City Palace photo. Note reports a visible crack.",
+  sample2_note:"A visible crack has appeared on the old heritage wall near City Palace.",
+  sample3_t:"Drain discharge, Pichola inflow",sample3_p:"Illustrative lake photo. Note reports dark drain water entering.",
+  sample3_note:"Dark drain water is flowing into Lake Pichola near the inflow, bad smell.",
+  sample_loaded:"Sample filled in. Now press “Analyse & submit report” below.",
+  flow_photo:"Photo",flow_note:"Note / voice",flow_loc:"Location",flow_analyse:"Analyse",
+  as_upload:"Uploading photo",as_gemini:"Gemini is looking at the evidence",
+  as_score:"Checking duplicates and priority",
+  more_options:"More options / Filters",geojson_btn:"Download GeoJSON",
+  layers_h:"Map layers",layer_incidents:"Incidents",
+  layer_sites:"Heritage sites / photo stations",layer_lakes:"Lake basins (approx.)",
+  layers_note:"Lake outlines are approximate, for orientation only — not surveyed shorelines. Priority means how urgently a human should look first (0–100).",
+  legend_lake:"Lake basin (approx.)",lake_approx:"Approximate boundary for orientation only — not a surveyed shoreline.",
+  map_showing:"Showing {n} of {total} incidents on the map and list.",
+  clear_filters:"Clear search and filters",
+  gov_h:"Governance — open register",
+  gov_p:"Everything the system records, in public: incidents, their status, and an audit trail of actions. Demo records are labelled. No reporter name is stored or shown.",
+  gov_flow_h:"How an incident moves",
+  wf1_t:"Reported",wf1:"Citizen sends photo + location. No account.",
+  wf2_t:"AI analysed",wf2:"Gemini reads visible evidence; duplicates merge.",
+  wf3_t:"Human review",wf3:"A person checks uncertain or high-priority cases.",
+  wf4_t:"Assigned",wf4:"Department is recommended; grievance draft prepared.",
+  wf5_t:"Resolved",wf5:"New photo from the same viewpoint is compared.",
+  wf6_t:"Verified",wf6:"Only a human closes an incident. AI never closes.",
+  gov_register_h:"Transparency register",refresh3:"Refresh",
+  gov_register_p:"Latest incidents first. “Seeded demo” rows are examples, not real observations.",
+  th_id:"ID",th_incident2:"Incident",th_site:"Site",th_cat2:"Category",th_pri2:"Priority",
+  th_status2:"Status",th_source:"Source",th_date:"Date",loading2:"Loading…",
+  gov_audit_h:"Audit trail",
+  gov_audit_p:"Append-only log of actions in this system. Older seeded records have no events — nothing is backfilled.",
+  gov_review_h:"Human-review safeguards",
+  gov_review_1:"Uncertain duplicate matches are never auto-merged; a person decides.",
+  gov_review_2:"Low-confidence or high-severity AI results are flagged for review.",
+  gov_review_3:"AI cannot certify water or structural safety, and cannot close incidents.",
+  gov_privacy_h:"Privacy & redaction",
+  gov_privacy_1:"Guest reporting: no name, phone or account is collected.",
+  gov_privacy_2:"Citizens are asked to avoid faces and number plates; automatic face/plate blurring is not yet built — flagged honestly.",
+  gov_privacy_3:"Exact coordinates are stored for the incident; only the incident location is public, never the reporter.",
+  gov_privacy_4:"Grievances are drafts. You submit them yourself on Rajasthan Sampark — no auto-submission.",
+  gov_roles_h:"Who can do what",
+  gov_role_1:"Citizen — report, view the map and this register, download grievance drafts. No login.",
+  gov_role_2:"Reviewer — same public view in this build; review flags are shown on the dashboard.",
+  gov_role_3:"Admin — status changes need the X-Admin-Token header; every change is written to the audit trail above.",
+  gov_total:"Total incidents",gov_live:"Live reports",gov_seeded:"Seeded demo",gov_events:"Audit events",
+  src_live:"Live",src_seeded:"Seeded demo",gov_empty:"No incidents yet. File the first report from the Report tab.",
+  audit_empty:"No audit events yet. Actions like new reports and status changes will appear here.",
+  act_report_created:"Report created",act_duplicate_merged:"Duplicate merged",
+  act_duplicate_needs_review:"Possible duplicate — human review",
+  act_grievance_generated:"Grievance draft generated",act_status_changed:"Status changed",act_status_update:"Status changed",
+  actor_citizen:"citizen",actor_admin:"admin",actor_system:"system",
+  gps_label:"GPS",matched_keypoints:"MATCHED KEYPOINTS",ba_slider:"Before and after comparison slider",
+  english_word:"English",hindi_word:"हिंदी",
+  dup_new:"New incident",dup_merged:"Merged with existing incident",dup_needs_review:"Possible duplicate — human review",
+  verdict_change_detected:"Change detected",verdict_no_significant_change:"No significant change",
+  verdict_inconclusive:"Inconclusive — alignment too poor",
+  cat_floating_plastic_waste:"Floating plastic waste",cat_garbage_dumping:"Garbage dumping",
+  cat_suspected_sewage_discharge:"Suspected sewage discharge",cat_graffiti:"Graffiti",
+  cat_visible_surface_cracks:"Visible surface cracks",cat_potential_algae_growth:"Potential algae growth",
+  cat_vegetation_on_structure:"Vegetation on structure",cat_surface_deterioration:"Surface deterioration",
+  cat_unknown_insufficient_evidence:"Not enough evidence",cat_unknown:"Unknown",
+  st_reported:"Reported",st_under_review:"Under review",st_verified:"Verified",
+  st_action_recommended:"Action recommended",st_resolution_reported:"Resolution reported",
+  st_resolution_reviewed:"Resolution reviewed",st_closed:"Closed",st_rejected:"Rejected",
+  st_reopened:"Reopened",st_needs_review:"Needs review",
+  fac_severity:"Severity",fac_environmental:"Environment",fac_heritage:"Heritage",
+  fac_exposure:"Exposure",fac_recurrence:"Recurrence"
+});
+Object.assign(I18N.hi,{
+  nav_governance:"शासन / पारदर्शिता",
+  np_gov_t:"खुला रजिस्टर",np_gov:"हर घटना, स्थिति और ऑडिट घटना — सार्वजनिक और लेबल सहित।",
+  samples_h:"डेमो नमूना आज़माएँ",
+  samples_p:"फ़ोटो नहीं है? एक नमूना चुनें — फ़ॉर्म भर जाएगा, फिर आप विश्लेषण दबाएँ। इस पर असली Gemini विश्लेषण चलेगा।",
+  sample_tag:"नियंत्रित डेमो नमूना",sample_use:"यह नमूना उपयोग करें →",
+  sample1_t:"गंगौर घाट पर प्लास्टिक कचरा",sample1_p:"घाट की उदाहरण फ़ोटो। नोट में सीढ़ियों के पास प्लास्टिक बताया गया है।",
+  sample1_note:"सुबह से गंगौर घाट की सीढ़ियों के पास प्लास्टिक की बोतलें और थैलियाँ तैर रही हैं।",
+  sample2_t:"विरासत दीवार पर दरार",sample2_p:"सिटी पैलेस की उदाहरण फ़ोटो। नोट में दिखने वाली दरार बताई गई है।",
+  sample2_note:"सिटी पैलेस के पास पुरानी विरासत दीवार पर एक दरार दिखने लगी है।",
+  sample3_t:"नाला बहाव, पिछोला प्रवेश",sample3_p:"झील की उदाहरण फ़ोटो। नोट में काला नाला पानी आता बताया गया है।",
+  sample3_note:"झील पिछोला में प्रवेश के पास काला नाला पानी आ रहा है, बदबू भी है।",
+  sample_loaded:"नमूना भर गया। अब नीचे “विश्लेषण करें और रिपोर्ट भेजें” दबाएँ।",
+  flow_photo:"फ़ोटो",flow_note:"नोट / आवाज़",flow_loc:"स्थान",flow_analyse:"विश्लेषण",
+  as_upload:"फ़ोटो अपलोड हो रहा है",as_gemini:"Gemini प्रमाण देख रहा है",
+  as_score:"डुप्लिकेट और प्राथमिकता जाँच हो रही है",
+  more_options:"अधिक विकल्प / फ़िल्टर",geojson_btn:"GeoJSON डाउनलोड करें",
+  layers_h:"मानचित्र परतें",layer_incidents:"घटनाएँ",
+  layer_sites:"विरासत स्थल / फ़ोटो स्टेशन",layer_lakes:"झील क्षेत्र (अनुमानित)",
+  layers_note:"झील की रूपरेखा अनुमानित है, केवल दिशा-समझ के लिए — सर्वेक्षित किनारा नहीं। प्राथमिकता का मतलब है कि मनुष्य को कितनी जल्दी पहले देखना चाहिए (0–100)।",
+  legend_lake:"झील क्षेत्र (अनुमानित)",lake_approx:"केवल दिशा-समझ हेतु अनुमानित सीमा — सर्वेक्षित किनारा नहीं।",
+  map_showing:"मानचित्र और सूची में {total} में से {n} घटनाएँ दिख रही हैं।",
+  clear_filters:"खोज और फ़िल्टर साफ़ करें",
+  gov_h:"शासन — खुला रजिस्टर",
+  gov_p:"सिस्टम जो कुछ दर्ज करता है, वह सार्वजनिक है: घटनाएँ, उनकी स्थिति और कार्रवाइयों का ऑडिट रिकॉर्ड। डेमो रिकॉर्ड लेबल सहित हैं। रिपोर्ट करने वाले का नाम न संग्रहीत होता है, न दिखता है।",
+  gov_flow_h:"घटना कैसे आगे बढ़ती है",
+  wf1_t:"रिपोर्ट हुई",wf1:"नागरिक फ़ोटो + स्थान भेजता है। खाता नहीं।",
+  wf2_t:"AI विश्लेषण",wf2:"Gemini दिखने वाला प्रमाण पढ़ता है; डुप्लिकेट जुड़ते हैं।",
+  wf3_t:"मानव समीक्षा",wf3:"अनिश्चित या उच्च-प्राथमिकता मामले मनुष्य जाँचता है।",
+  wf4_t:"विभाग तय",wf4:"विभाग सुझाया जाता है; शिकायत ड्राफ़्ट तैयार होता है।",
+  wf5_t:"समाधान",wf5:"उसी दृष्टिकोण से नई फ़ोटो की तुलना होती है।",
+  wf6_t:"सत्यापित",wf6:"घटना केवल मनुष्य बंद करता है। AI कभी बंद नहीं करता।",
+  gov_register_h:"पारदर्शिता रजिस्टर",refresh3:"ताज़ा करें",
+  gov_register_p:"नवीनतम घटनाएँ पहले। “सीडेड डेमो” पंक्तियाँ उदाहरण हैं, वास्तविक अवलोकन नहीं।",
+  th_id:"ID",th_incident2:"घटना",th_site:"स्थल",th_cat2:"श्रेणी",th_pri2:"प्राथमिकता",
+  th_status2:"स्थिति",th_source:"स्रोत",th_date:"तिथि",loading2:"लोड हो रहा है…",
+  gov_audit_h:"ऑडिट रिकॉर्ड",
+  gov_audit_p:"इस सिस्टम की कार्रवाइयों का केवल-जुड़ने वाला लॉग। पुराने सीडेड रिकॉर्ड की घटनाएँ नहीं हैं — कुछ भी बाद में नहीं जोड़ा गया।",
+  gov_review_h:"मानव-समीक्षा सुरक्षा",
+  gov_review_1:"अनिश्चित डुप्लिकेट मिलान कभी अपने आप नहीं जुड़ते; मनुष्य तय करता है।",
+  gov_review_2:"कम-आत्मविश्वास या उच्च-गंभीरता AI परिणाम समीक्षा हेतु चिह्नित होते हैं।",
+  gov_review_3:"AI पानी या संरचना की सुरक्षा प्रमाणित नहीं कर सकता, और घटनाएँ बंद नहीं कर सकता।",
+  gov_privacy_h:"गोपनीयता और छिपाव",
+  gov_privacy_1:"अतिथि रिपोर्टिंग: नाम, फ़ोन या खाता नहीं लिया जाता।",
+  gov_privacy_2:"नागरिकों से चेहरों और नंबर प्लेट से बचने को कहा जाता है; स्वतः चेहरा/प्लेट धुंधला करना अभी नहीं बना — ईमानदारी से बताया गया है।",
+  gov_privacy_3:"घटना के सटीक निर्देशांक संग्रहीत होते हैं; केवल घटना का स्थान सार्वजनिक है, रिपोर्ट करने वाला कभी नहीं।",
+  gov_privacy_4:"शिकायतें ड्राफ़्ट हैं। आप राजस्थान संपर्क पर स्वयं जमा करते हैं — स्वतः जमा नहीं होता।",
+  gov_roles_h:"कौन क्या कर सकता है",
+  gov_role_1:"नागरिक — रिपोर्ट करें, मानचित्र और यह रजिस्टर देखें, शिकायत ड्राफ़्ट डाउनलोड करें। लॉगिन नहीं।",
+  gov_role_2:"समीक्षक — इस संस्करण में वही सार्वजनिक दृश्य; समीक्षा चिह्न डैशबोर्ड पर दिखते हैं।",
+  gov_role_3:"एडमिन — स्थिति बदलने हेतु X-Admin-Token हेडर चाहिए; हर बदलाव ऊपर ऑडिट रिकॉर्ड में लिखा जाता है।",
+  gov_total:"कुल घटनाएँ",gov_live:"लाइव रिपोर्ट",gov_seeded:"सीडेड डेमो",gov_events:"ऑडिट घटनाएँ",
+  src_live:"लाइव",src_seeded:"सीडेड डेमो",gov_empty:"अभी कोई घटना नहीं। रिपोर्ट टैब से पहली रिपोर्ट दर्ज करें।",
+  audit_empty:"अभी कोई ऑडिट घटना नहीं। नई रिपोर्ट और स्थिति बदलाव जैसी कार्रवाइयाँ यहाँ दिखेंगी।",
+  act_report_created:"रिपोर्ट बनी",act_duplicate_merged:"डुप्लिकेट जुड़ा",
+  act_duplicate_needs_review:"संभावित डुप्लिकेट — मानव समीक्षा",
+  act_grievance_generated:"शिकायत ड्राफ़्ट बना",act_status_changed:"स्थिति बदली",act_status_update:"स्थिति बदली",
+  actor_citizen:"नागरिक",actor_admin:"एडमिन",actor_system:"सिस्टम",
+  gps_label:"GPS",matched_keypoints:"मिले हुए की-पॉइंट",ba_slider:"पहले और अब की तुलना स्लाइडर",
+  english_word:"English",hindi_word:"हिंदी",
+  dup_new:"नई घटना",dup_merged:"मौजूदा घटना से जुड़ी",dup_needs_review:"संभावित डुप्लिकेट — मानव समीक्षा",
+  verdict_change_detected:"बदलाव मिला",verdict_no_significant_change:"कोई बड़ा बदलाव नहीं",
+  verdict_inconclusive:"अनिर्णायक — संरेखण बहुत खराब",
+  cat_floating_plastic_waste:"तैरता प्लास्टिक कचरा",cat_garbage_dumping:"कचरा फेंकना",
+  cat_suspected_sewage_discharge:"संदिग्ध सीवेज बहाव",cat_graffiti:"दीवार पर लिखावट",
+  cat_visible_surface_cracks:"दिखने वाली सतह दरारें",cat_potential_algae_growth:"संभावित शैवाल वृद्धि",
+  cat_vegetation_on_structure:"संरचना पर वनस्पति",cat_surface_deterioration:"सतह क्षरण",
+  cat_unknown_insufficient_evidence:"पर्याप्त प्रमाण नहीं",cat_unknown:"अज्ञात",
+  st_reported:"रिपोर्ट हुई",st_under_review:"समीक्षा में",st_verified:"सत्यापित",
+  st_action_recommended:"कार्रवाई सुझाई गई",st_resolution_reported:"समाधान बताया गया",
+  st_resolution_reviewed:"समाधान समीक्षित",st_closed:"बंद",st_rejected:"अस्वीकृत",
+  st_reopened:"फिर खुली",st_needs_review:"समीक्षा आवश्यक",
+  fac_severity:"गंभीरता",fac_environmental:"पर्यावरण",fac_heritage:"विरासत",
+  fac_exposure:"प्रभाव",fac_recurrence:"पुनरावृत्ति"
+});
+Object.assign(I18N.en,{
+  multi_k:"STREET · HISTORY · SPACE",beam_street:"01 STREET",beam_history:"02 HISTORY",beam_space:"03 SPACE",
+  ba_baseline:"BASELINE 2024",ba_align:"ORB ALIGN 0.95",
+  ndwi_green:"GREEN B03",ndwi_water:"NDWI > 0 ≈ WATER",
+  bc1_k:"DUPLICATE CONSOLIDATION",bc_rep_a:"REPORT A",bc_rep_b:"REPORT B",bc_one:"1 INCIDENT · 2 EVIDENCE",
+  bc2_k:"PRIORITY ENGINE",bc3_k:"HERITAGE MEMORY",bc4_k:"GRIEVANCE",bc5_k:"QR STATIONS",
+  bc6_k:"SATELLITE · SENTINEL-2",bc_dated:"km² · DATED",
+  foot_sections:"SECTIONS",foot_intel:"INTELLIGENCE",foot_honesty:"HONESTY",foot_qr:"QR stations"
+});
+Object.assign(I18N.hi,{
+  multi_k:"सड़क · इतिहास · अंतरिक्ष",beam_street:"01 सड़क",beam_history:"02 इतिहास",beam_space:"03 अंतरिक्ष",
+  ba_baseline:"आधार 2024",ba_align:"ORB संरेखण 0.95",
+  ndwi_green:"हरा B03",ndwi_water:"NDWI > 0 ≈ पानी",
+  bc1_k:"डुप्लिकेट विलय",bc_rep_a:"रिपोर्ट A",bc_rep_b:"रिपोर्ट B",bc_one:"1 घटना · 2 प्रमाण",
+  bc2_k:"प्राथमिकता इंजन",bc3_k:"विरासत स्मृति",bc4_k:"शिकायत",bc5_k:"QR स्टेशन",
+  bc6_k:"उपग्रह · SENTINEL-2",bc_dated:"km² · दिनांकित",
+  foot_sections:"खंड",foot_intel:"बुद्धिमत्ता",foot_honesty:"ईमानदारी",foot_qr:"QR स्टेशन"
+});
+applyLang();
+
+/* localized data-value labels (categories/statuses/factors from API) */
+function catLabel(c){ const k="cat_"+String(c||"unknown"); return I18N[lang][k]||I18N.en[k]||titleCase(c); }
+function statusLabel(s){ const k="st_"+String(s||"reported"); return I18N[lang][k]||I18N.en[k]||titleCase(s); }
+function factorLabel(f){ const k="fac_"+String(f||"").toLowerCase(); return I18N[lang][k]||I18N.en[k]||titleCase(f); }
+function valueLabel(v){ return I18N[lang]["cat_"+v]||I18N[lang]["st_"+v]||titleCase(v); }
+function dupLabel(d){ const k="dup_"+String(d); return I18N[lang][k]||I18N.en[k]||titleCase(d); }
+function verdictLabel(v){ const k="verdict_"+String(v); return I18N[lang][k]||I18N.en[k]||titleCase(v); }
+
+/* ---------- demo samples (controlled, illustrative photos) ---------- */
+const SAMPLES=[
+  {img:"img/gangaur-ghat.jpg",t:"sample1_t",p:"sample1_p",note:"sample1_note",lat:24.5793,lng:73.6837,site:3},
+  {img:"img/city-palace.jpg",t:"sample2_t",p:"sample2_p",note:"sample2_note",lat:24.5764,lng:73.6835,site:5},
+  {img:"img/pichola-hero.jpg",t:"sample3_t",p:"sample3_p",note:"sample3_note",lat:24.5748,lng:73.6790,site:1}
+];
+function renderSamples(){
+  const grid=$("#sample-grid"); if(!grid) return;
+  grid.innerHTML=SAMPLES.map((s,i)=>`
+    <button type="button" class="sample-card" data-sample="${i}">
+      <img src="${esc(s.img)}" alt="" loading="lazy">
+      <span class="sample-body">
+        <span class="sample-tag">${esc(t("sample_tag"))}</span>
+        <b>${esc(t(s.t))}</b><p>${esc(t(s.p))}</p>
+        <span class="sample-use">${esc(t("sample_use"))}</span>
+      </span>
+    </button>`).join("");
+  $$("[data-sample]",grid).forEach(b=>b.addEventListener("click",()=>useSample(SAMPLES[Number(b.dataset.sample)])));
+}
+async function useSample(s){
+  try{
+    const res=await fetch(s.img); const blob=await res.blob();
+    const file=new File([blob],"demo-sample.jpg",{type:blob.type||"image/jpeg"});
+    const dt=new DataTransfer(); dt.items.add(file);
+    const input=$("#photo"); input.files=dt.files;
+    input.dispatchEvent(new Event("change",{bubbles:true}));
+  }catch(e){ /* photo stays empty; user can still upload */ }
+  $("#desc").value=t(s.note);
+  $("#lat").value=s.lat.toFixed(6); $("#lng").value=s.lng.toFixed(6);
+  if(state.sites.some(x=>String(x.id)===String(s.site))) $("#site-select").value=String(s.site);
+  saveDraft(); updateFlow();
+  $("#gps-status").textContent=t("sample_loaded");
+  $("#report-form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- simple flow progress (1 photo, 2 note, 3 location, 4 analyse) ---------- */
+function updateFlow(){
+  const bar=$("#flow-progress"); if(!bar) return;
+  const hasPhoto=!!($("#photo").files&&$("#photo").files[0]);
+  const hasNote=!!($("#desc").value.trim()||state.audioBlob);
+  const hasLoc=!!($("#site-select").value||($("#lat").value&&$("#lng").value));
+  const done={photo:hasPhoto,note:hasNote,loc:hasLoc,analyse:false};
+  let currentFound=false;
+  $$("li",bar).forEach(li=>{
+    const k=li.dataset.flow;
+    li.classList.toggle("done",!!done[k]);
+    const isCurrent=!done[k]&&!currentFound;
+    li.classList.toggle("current",isCurrent);
+    if(isCurrent) currentFound=true;
+  });
+}
+["photo","desc","lat","lng","site-select"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){ el.addEventListener("change",updateFlow); el.addEventListener("input",updateFlow); }
+});
+
+/* ---------- analysis progress: elapsed timer + step states ---------- */
+let analyzeTimer=null;
+function startAnalyzeProgress(){
+  const steps=$$("#analyze-steps li"); const timerEl=$("#analyze-timer");
+  const t0=Date.now();
+  const paint=()=>{
+    const sec=Math.floor((Date.now()-t0)/1000);
+    if(timerEl) timerEl.textContent=sec+"s";
+    /* honest pacing: upload ~first 2s, Gemini the bulk, scoring at the end;
+       exact phase is not streamed by the API, so steps advance by elapsed time */
+    const active=sec<2?0:1;
+    steps.forEach((li,i)=>{
+      li.classList.toggle("done",i<active);
+      li.classList.toggle("active",i===active);
+    });
+  };
+  paint();
+  analyzeTimer=setInterval(paint,500);
+}
+function stopAnalyzeProgress(){
+  if(analyzeTimer){ clearInterval(analyzeTimer); analyzeTimer=null; }
+  $$("#analyze-steps li").forEach(li=>{ li.classList.remove("active"); li.classList.add("done"); });
+}
+
+/* ---------- map: more-options toggle, layers, GeoJSON export ---------- */
+(function(){
+  const btn=$("#map-more-btn"), panel=$("#map-more");
+  if(btn&&panel) btn.addEventListener("click",()=>{
+    const open=panel.classList.toggle("hidden")===false;
+    btn.setAttribute("aria-expanded",String(open));
+  });
+  ["layer-incidents","layer-sites","layer-lakes"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener("change",drawMarkers);
+  });
+  const gj=$("#map-geojson");
+  if(gj) gj.addEventListener("click",()=>{
+    const fc={type:"FeatureCollection",features:filteredIncidents()
+      .filter(i=>incLat(i)!==null&&incLng(i)!==null)
+      .map(i=>({type:"Feature",
+        geometry:{type:"Point",coordinates:[incLng(i),incLat(i)]},
+        properties:{id:i.id,title:incTitle(i),category:i.category,status:i.status,
+          priority_score:priorityOf(i),priority_label:priorityBand(i),
+          report_count:pick(i,["report_count","reports"],1),
+          source_type:i.source_type||null,created_at:i.created_at||null}}))};
+    const blob=new Blob([JSON.stringify(fc,null,2)],{type:"application/geo+json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="dharohar-incidents.geojson";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+})();
+
+/* ---------- governance: register + audit trail (real API data) ---------- */
+async function loadGovernance(keep){
+  const tbody=$("#gov-tbody"), auditEl=$("#gov-audit"), countsEl=$("#gov-counts");
+  if(!tbody) return;
+  if(!keep){ tbody.innerHTML=`<tr><td colspan="8">${esc(t("loading"))}</td></tr>`; }
+  try{
+    const d=await api("/api/v1/governance/register");
+    state.loaded.governance=true;
+    const c=d.counts||{};
+    countsEl.innerHTML=[
+      [t("gov_total"),c.total_incidents,""],[t("gov_live"),c.live,""],
+      [t("gov_seeded"),c.seeded_demo,""],[t("gov_events"),c.audit_events,""]
+    ].map(([label,val,cls])=>`<div class="metric ${cls}"><b>${esc(val??"—")}</b><span>${esc(label)}</span></div>`).join("");
+    const rows=d.register||[];
+    tbody.innerHTML=rows.length?rows.map(r=>{
+      const band=priorityBand(r), seeded=r.source_label==="seeded_demo"||isDemo(r);
+      return `<tr>
+        <td class="mono">#${esc(r.id)}</td>
+        <td><b>${esc(incTitle(r))}</b>${seeded?` <span class="badge demo">${esc(t("demo_record"))}</span>`:""}</td>
+        <td>${esc((()=>{const st=state.sites.find(x=>x.name===r.site_name);return st?siteName(st):(r.site_name||"—");})())}</td>
+        <td>${esc(catLabel(r.category))}</td>
+        <td><span class="shape ${band==="high"?"diamond":band==="medium"?"square":"circle"}"></span>${priorityOf(r)===null?"—":Math.round(priorityOf(r))} · ${esc(t(band==="high"?"pri_high":band==="medium"?"pri_med":"pri_low"))}</td>
+        <td><span class="status-chip"><span class="status-dot ${band}" aria-hidden="true"></span>${esc(statusLabel(r.status))}</span></td>
+        <td>${seeded?`<span class="badge demo">${esc(t("src_seeded"))}</span>`:`<span class="src-live">${esc(t("src_live"))}</span>`}</td>
+        <td>${esc(fmtDate(r.created_at))}</td></tr>`;
+    }).join(""):`<tr><td colspan="8">${esc(t("gov_empty"))}</td></tr>`;
+    const events=d.audit_events||[];
+    auditEl.innerHTML=events.length?`<ul class="audit-list">`+events.map(e=>{
+      const act=t("act_"+e.action)!==("act_"+e.action)?t("act_"+e.action):titleCase(e.action);
+      const actor=t("actor_"+e.actor)!==("actor_"+e.actor)?t("actor_"+e.actor):e.actor;
+      return `<li><span class="a-action">${esc(act)}</span>
+        <span class="a-meta">${esc(actor)} · ${esc(e.resource_type)} #${esc(e.resource_id??"—")} · ${esc(fmtDate(e.created_at))}</span>
+        ${e.detail?`<span class="a-detail">${esc(e.detail)}</span>`:""}</li>`;
+    }).join("")+`</ul>`:`<div class="empty-state"><p>${esc(t("audit_empty"))}</p></div>`;
+  }catch(err){
+    tbody.innerHTML=`<tr><td colspan="8"></td></tr>`;
+    showError(tbody.querySelector("td"),err,()=>loadGovernance());
+  }
+}
+(function(){
+  const b=$("#gov-refresh");
+  if(b) b.addEventListener("click",()=>loadGovernance());
+  renderSamples(); updateFlow();
+})();

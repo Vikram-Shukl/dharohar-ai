@@ -34,6 +34,8 @@
         <div class="nav-panel"><img src="img/fateh-sagar.jpg" alt=""><div><b data-i18n="np_sat_t">Lake extent from orbit</b><p data-i18n="np_sat">Sentinel-2 NDWI surface-water observations, dated and labelled.</p><span class="mono">04 · SPACE</span></div></div></div>
       <div class="nav-item"><button data-nav="dashboard"><span data-i18n="nav_dashboard">Dashboard</span></button>
         <div class="nav-panel"><img src="img/gangaur-ghat.jpg" alt=""><div><b data-i18n="np_dash_t">Review queue</b><p data-i18n="np_dash">Priority-ranked incidents. AI recommends; people decide closure.</p><span class="mono">05 · CONSOLE</span></div></div></div>
+      <div class="nav-item"><button data-nav="governance"><span data-i18n="nav_governance">Governance</span></button>
+        <div class="nav-panel"><img src="img/pichola-hero.jpg" alt=""><div><b data-i18n="np_gov_t">Open register</b><p data-i18n="np_gov">Every incident, status and audit event — public and labelled.</p><span class="mono">06 · TRUST</span></div></div></div>
     </nav>
     <div class="top-actions">
       <div class="lang" role="group" aria-label="Language / भाषा">
@@ -49,6 +51,7 @@
   <button data-nav="heritage"><span>03</span><span data-i18n="nav_heritage">Heritage Memory</span></button>
   <button data-nav="satellite"><span>04</span><span data-i18n="nav_satellite">Satellite</span></button>
   <button data-nav="dashboard"><span>05</span><span data-i18n="nav_dashboard">Dashboard</span></button>
+  <button data-nav="governance"><span>06</span><span data-i18n="nav_governance">Governance</span></button>
 </nav>
 <main id="main">
 <div id="global-error" class="alert error hidden" role="alert"></div>
@@ -174,13 +177,13 @@
 
   <!-- Layout 3 (Kole Jain): clickable multi-section, auto-switch + progress -->
   <section class="multi" aria-labelledby="multi-h">
-    <div class="section-head"><p class="kicker mono">STREET · HISTORY · SPACE</p>
+    <div class="section-head"><p class="kicker mono" data-i18n="multi_k">STREET · HISTORY · SPACE</p>
       <h2 id="multi-h"><span data-i18n="multi_h_a">Three layers. One</span> <span class="hl-chip" data-i18n="multi_h_chip">incident</span> <span data-i18n="multi_h_b">record.</span></h2></div>
     <div class="beam-flow" id="beam-flow" aria-hidden="true">
       <svg class="beam-svg" id="beam-svg" fill="none" aria-hidden="true"></svg>
-      <div class="beam-node" data-beam="street"><img src="img/gangaur-ghat.jpg" alt=""><span class="mono">01 STREET</span></div>
-      <div class="beam-node" data-beam="history"><img src="img/city-palace.jpg" alt=""><span class="mono">02 HISTORY</span></div>
-      <div class="beam-node" data-beam="space"><img src="img/fateh-sagar.jpg" alt=""><span class="mono">03 SPACE</span></div>
+      <div class="beam-node" data-beam="street"><img src="img/gangaur-ghat.jpg" alt=""><span class="mono" data-i18n="beam_street">01 STREET</span></div>
+      <div class="beam-node" data-beam="history"><img src="img/city-palace.jpg" alt=""><span class="mono" data-i18n="beam_history">02 HISTORY</span></div>
+      <div class="beam-node" data-beam="space"><img src="img/fateh-sagar.jpg" alt=""><span class="mono" data-i18n="beam_space">03 SPACE</span></div>
     </div>
     <div class="segmented" role="group" aria-label="Intelligence layers quick switch">
       <button type="button" data-seg="street" aria-pressed="true"><span data-i18n="layer1_t">Street</span></button>
@@ -209,11 +212,11 @@
         </div>
         <div role="tabpanel" id="mpanel-history" aria-labelledby="mtab-history" class="mpanel" hidden>
           <img src="img/city-palace.jpg" alt="City Palace facade, Udaipur">
-          <div class="mini-ba mono"><span>BASELINE 2024</span><span class="ba-line"></span><span>ORB ALIGN 0.95</span><span class="ba-line"></span><span>SSIM 0.92</span></div>
+          <div class="mini-ba mono"><span data-i18n="ba_baseline">BASELINE 2024</span><span class="ba-line"></span><span data-i18n="ba_align">ORB ALIGN 0.95</span><span class="ba-line"></span><span>SSIM 0.92</span></div>
         </div>
         <div role="tabpanel" id="mpanel-space" aria-labelledby="mtab-space" class="mpanel" hidden>
           <img src="img/fateh-sagar.jpg" alt="Fateh Sagar Lake, Udaipur">
-          <div class="mini-ndwi mono"><span class="ndwi-g">GREEN B03</span><span>−</span><span class="ndwi-n">NIR B08</span><span>=</span><span class="ndwi-r">NDWI &gt; 0 ≈ WATER</span></div>
+          <div class="mini-ndwi mono"><span class="ndwi-g" data-i18n="ndwi_green">GREEN B03</span><span>−</span><span class="ndwi-n">NIR B08</span><span>=</span><span class="ndwi-r" data-i18n="ndwi_water">NDWI &gt; 0 ≈ WATER</span></div>
         </div>
       </div>
     </div>
@@ -225,30 +228,30 @@
       <h2 id="bento-h" data-i18n="bento_h">Built like a product, honest like a field journal.</h2></div>
     <div class="bento">
       <article class="bento-card wide">
-        <p class="mono bc-k">DUPLICATE CONSOLIDATION</p><h3 data-i18n="b1_t">Same problem, one incident.</h3>
+        <p class="mono bc-k" data-i18n="bc1_k">DUPLICATE CONSOLIDATION</p><h3 data-i18n="b1_t">Same problem, one incident.</h3>
         <p data-i18n="b1">50 m radius, 24 h window, same category, perceptual-hash match. Uncertain pairs go to human review, never auto-merged.</p>
-        <div class="bc-visual mono"><span>REPORT A</span><span class="bc-arrow">→</span><span>REPORT B</span><span class="bc-arrow">→</span><b>1 INCIDENT · 2 EVIDENCE</b></div>
+        <div class="bc-visual mono"><span data-i18n="bc_rep_a">REPORT A</span><span class="bc-arrow">→</span><span data-i18n="bc_rep_b">REPORT B</span><span class="bc-arrow">→</span><b data-i18n="bc_one">1 INCIDENT · 2 EVIDENCE</b></div>
       </article>
       <article class="bento-card tilt">
-        <p class="mono bc-k">PRIORITY ENGINE</p><b class="bc-big">86<span>/100</span></b>
+        <p class="mono bc-k" data-i18n="bc2_k">PRIORITY ENGINE</p><b class="bc-big">86<span>/100</span></b>
         <p data-i18n="b2">Severity 35 · environment 25 · heritage 20 · exposure 10 · recurrence 10. Every score explains itself.</p>
       </article>
       <article class="bento-card">
-        <p class="mono bc-k">HERITAGE MEMORY</p><h3 data-i18n="b3_t">Then vs. now, aligned.</h3>
+        <p class="mono bc-k" data-i18n="bc3_k">HERITAGE MEMORY</p><h3 data-i18n="b3_t">Then vs. now, aligned.</h3>
         <p data-i18n="b3">ORB + RANSAC homography, SSIM, change regions. Poor alignment returns inconclusive.</p>
       </article>
       <article class="bento-card">
-        <p class="mono bc-k">GRIEVANCE</p><h3 data-i18n="b4_t">Hindi + English, PDF-ready.</h3>
+        <p class="mono bc-k" data-i18n="bc4_k">GRIEVANCE</p><h3 data-i18n="b4_t">Hindi + English, PDF-ready.</h3>
         <p data-i18n="b4">Draft prepared for Rajasthan Sampark. You submit it; we never claim auto-submission.</p>
       </article>
       <article class="bento-card">
-        <p class="mono bc-k">QR STATIONS</p><h3 data-i18n="b5_t">Scan at the ghat.</h3>
+        <p class="mono bc-k" data-i18n="bc5_k">QR STATIONS</p><h3 data-i18n="b5_t">Scan at the ghat.</h3>
         <p data-i18n="b5">Printed QR opens the report form with the site pre-selected. Repeat photography, zero friction.</p>
       </article>
       <article class="bento-card wide dark">
-        <p class="mono bc-k">SATELLITE · SENTINEL-2</p><h3 data-i18n="b6_t">The lake, measured from orbit.</h3>
+        <p class="mono bc-k" data-i18n="bc6_k">SATELLITE · SENTINEL-2</p><h3 data-i18n="b6_t">The lake, measured from orbit.</h3>
         <p data-i18n="b6">NDWI surface-water extent across dated observations. Demo values are labelled synthetic until Earth Engine access lands.</p>
-        <div class="bc-visual mono"><span>NDWI</span><span class="bc-bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i></span><span>km² · DATED</span></div>
+        <div class="bc-visual mono"><span>NDWI</span><span class="bc-bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i></span><span data-i18n="bc_dated">km² · DATED</span></div>
       </article>
     </div>
   </section>
@@ -264,6 +267,17 @@
   <div class="section-head form-head"><p class="kicker mono" data-i18n="form_k">THE TOOL</p>
     <h2 data-i18n="form_h">File a field report</h2>
     <p class="hint" data-i18n="tip3">AI reads visible evidence only. It cannot certify water safety or structural safety.</p></div>
+  <section class="samples" aria-labelledby="samples-h">
+    <div class="samples-head"><h3 id="samples-h" data-i18n="samples_h">Try a demo sample</h3>
+      <p class="hint" data-i18n="samples_p">No photo handy? Pick a sample — it fills the form, then you press Analyse. Real Gemini analysis runs on it.</p></div>
+    <div class="sample-grid" id="sample-grid"></div>
+  </section>
+  <ol class="flow-progress" id="flow-progress" aria-label="Report steps">
+    <li data-flow="photo" class="current"><b>1</b><span data-i18n="flow_photo">Photo</span></li>
+    <li data-flow="note"><b>2</b><span data-i18n="flow_note">Note / voice</span></li>
+    <li data-flow="loc"><b>3</b><span data-i18n="flow_loc">Location</span></li>
+    <li data-flow="analyse"><b>4</b><span data-i18n="flow_analyse">Analyse</span></li>
+  </ol>
   <form id="report-form" novalidate>
     <div class="steps">
       <fieldset class="step">
@@ -328,7 +342,16 @@
       </div>
       <button type="submit" class="btn primary big" id="submit-btn" data-i18n="analyze">Analyze &amp; submit report</button>
     </div>
-    <div id="submit-progress" class="progress hidden" aria-live="polite"><span class="bar"></span><span data-i18n="analyzing">Uploading evidence and running analysis…</span></div>
+    <div id="submit-progress" class="progress hidden" aria-live="polite">
+      <span class="bar"></span>
+      <span data-i18n="analyzing">Uploading evidence and running analysis…</span>
+      <span class="mono" id="analyze-timer">0s</span>
+      <ol class="analyze-steps" id="analyze-steps">
+        <li data-astep="upload"><span class="adot"></span><span data-i18n="as_upload">Uploading photo</span></li>
+        <li data-astep="gemini"><span class="adot"></span><span data-i18n="as_gemini">Gemini is looking at the evidence</span></li>
+        <li data-astep="score"><span class="adot"></span><span data-i18n="as_score">Checking duplicates and priority</span></li>
+      </ol>
+    </div>
   </form>
 
   <div id="report-result" class="result hidden" aria-live="polite"></div>
@@ -349,14 +372,25 @@
 <section id="view-map" class="view" aria-labelledby="map-h">
   <div class="view-head"><h2 id="map-h"><span class="sec-no">02</span> <span data-i18n="map_h">Conservation map — Udaipur</span></h2>
   <p class="hint" data-i18n="map_p">Marker shape + label show priority, not colour alone. Circles mark repeat-report hotspots. Demo records are labelled.</p></div>
-  <div class="filters" role="search">
-    <label><span data-i18n="f_search">Search</span><input id="map-search" type="search" data-i18n-ph="f_search_ph" placeholder="Title, site, category…"></label>
+  <div class="map-toolbar">
+    <label class="map-searchbox"><span data-i18n="f_search">Search</span><input id="map-search" type="search" data-i18n-ph="f_search_ph" placeholder="Title, site, category…"></label>
+    <button type="button" class="btn secondary" id="map-more-btn" aria-expanded="false" aria-controls="map-more"><span data-i18n="more_options">More options / Filters</span></button>
+    <button type="button" class="btn secondary" id="map-geojson"><span data-i18n="geojson_btn">Download GeoJSON</span></button>
+    <button type="button" class="btn secondary" id="map-refresh" data-i18n="refresh">Refresh</button>
+  </div>
+  <div class="filters hidden" id="map-more" role="search">
     <label><span data-i18n="f_category">Category</span><select id="map-cat"><option value="" data-i18n="all">All</option></select></label>
     <label><span data-i18n="f_status">Status</span><select id="map-status"><option value="" data-i18n="all2">All</option></select></label>
     <label><span data-i18n="f_priority">Priority</span><select id="map-pri"><option value="" data-i18n="all3">All</option><option value="high" data-i18n="pri_high">High</option><option value="medium" data-i18n="pri_med">Medium</option><option value="low" data-i18n="pri_low">Low</option></select></label>
-    <label class="check"><input type="checkbox" id="map-hot" checked> <span data-i18n="f_hot">Hotspots</span></label>
-    <button class="btn secondary" id="map-refresh" data-i18n="refresh">Refresh</button>
+    <fieldset class="layer-toggles"><legend data-i18n="layers_h">Map layers</legend>
+      <label class="check"><input type="checkbox" id="layer-incidents" checked> <span data-i18n="layer_incidents">Incidents</span></label>
+      <label class="check"><input type="checkbox" id="layer-sites" checked> <span data-i18n="layer_sites">Heritage sites / photo stations</span></label>
+      <label class="check"><input type="checkbox" id="layer-lakes" checked> <span data-i18n="layer_lakes">Lake basins (approx.)</span></label>
+      <label class="check"><input type="checkbox" id="map-hot" checked> <span data-i18n="f_hot">Hotspots</span></label>
+    </fieldset>
+    <p class="hint" data-i18n="layers_note">Lake outlines are approximate, for orientation only — not surveyed shorelines. Priority means how urgently a human should look first (0–100).</p>
   </div>
+  <p class="hint" id="map-count" aria-live="polite"></p>
   <div class="map-layout">
     <div>
       <div id="map" aria-label="Incident map of Udaipur"></div>
@@ -366,6 +400,7 @@
         <li><span class="shape square medium"></span><span data-i18n="pri_med2">Medium</span></li>
         <li><span class="shape circle low"></span><span data-i18n="pri_low2">Low</span></li>
         <li><span class="shape site-mark"></span><span data-i18n="legend_site">Heritage / lake site</span></li>
+        <li><span class="shape lake-mark"></span><span data-i18n="legend_lake">Lake basin (approx.)</span></li>
       </ul>
     </div>
     <aside>
@@ -474,16 +509,69 @@
     <div id="dash-msg" aria-live="polite"></div>
   </section>
 </section>
-</main>
 
+<!-- ============ 06 GOVERNANCE ============ -->
+<section id="view-governance" class="view" aria-labelledby="gov-h">
+  <div class="view-head"><h2 id="gov-h"><span class="sec-no">06</span> <span data-i18n="gov_h">Governance — open register</span></h2>
+  <p class="hint" data-i18n="gov_p">Everything the system records, in public: incidents, their status, and an audit trail of actions. Demo records are labelled. No reporter name is stored or shown.</p></div>
+  <div id="gov-counts" class="metrics" aria-live="polite"></div>
+  <section class="panel" aria-labelledby="gov-flow-h">
+    <h3 id="gov-flow-h" data-i18n="gov_flow_h">How an incident moves</h3>
+    <ol class="status-flow" id="status-flow">
+      <li><b data-i18n="wf1_t">Reported</b><small data-i18n="wf1">Citizen sends photo + location. No account.</small></li>
+      <li><b data-i18n="wf2_t">AI analysed</b><small data-i18n="wf2">Gemini reads visible evidence; duplicates merge.</small></li>
+      <li><b data-i18n="wf3_t">Human review</b><small data-i18n="wf3">A person checks uncertain or high-priority cases.</small></li>
+      <li><b data-i18n="wf4_t">Assigned</b><small data-i18n="wf4">Department is recommended; grievance draft prepared.</small></li>
+      <li><b data-i18n="wf5_t">Resolved</b><small data-i18n="wf5">New photo from the same viewpoint is compared.</small></li>
+      <li><b data-i18n="wf6_t">Verified</b><small data-i18n="wf6">Only a human closes an incident. AI never closes.</small></li>
+    </ol>
+  </section>
+  <div class="gov-grid">
+    <section class="panel" aria-labelledby="gov-register-h">
+      <div class="gov-panel-head"><h3 id="gov-register-h" data-i18n="gov_register_h">Transparency register</h3>
+        <button type="button" class="btn secondary" id="gov-refresh" data-i18n="refresh3">Refresh</button></div>
+      <p class="hint" data-i18n="gov_register_p">Latest incidents first. “Seeded demo” rows are examples, not real observations.</p>
+      <div class="table-wrap"><table id="gov-table">
+        <thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_incident2">Incident</th><th data-i18n="th_site">Site</th><th data-i18n="th_cat2">Category</th><th data-i18n="th_pri2">Priority</th><th data-i18n="th_status2">Status</th><th data-i18n="th_source">Source</th><th data-i18n="th_date">Date</th></tr></thead>
+        <tbody id="gov-tbody"><tr><td colspan="8" data-i18n="loading2">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="gov-audit-h">
+      <h3 id="gov-audit-h" data-i18n="gov_audit_h">Audit trail</h3>
+      <p class="hint" data-i18n="gov_audit_p">Append-only log of actions in this system. Older seeded records have no events — nothing is backfilled.</p>
+      <div id="gov-audit" aria-live="polite"></div>
+    </section>
+  </div>
+  <div class="gov-cards">
+    <article class="panel gov-card"><h3 data-i18n="gov_review_h">Human-review safeguards</h3>
+      <ul>
+        <li data-i18n="gov_review_1">Uncertain duplicate matches are never auto-merged; a person decides.</li>
+        <li data-i18n="gov_review_2">Low-confidence or high-severity AI results are flagged for review.</li>
+        <li data-i18n="gov_review_3">AI cannot certify water or structural safety, and cannot close incidents.</li>
+      </ul></article>
+    <article class="panel gov-card"><h3 data-i18n="gov_privacy_h">Privacy &amp; redaction</h3>
+      <ul>
+        <li data-i18n="gov_privacy_1">Guest reporting: no name, phone or account is collected.</li>
+        <li data-i18n="gov_privacy_2">Citizens are asked to avoid faces and number plates; automatic face/plate blurring is not yet built — flagged honestly.</li>
+        <li data-i18n="gov_privacy_3">Exact coordinates are stored for the incident; only the incident location is public, never the reporter.</li>
+        <li data-i18n="gov_privacy_4">Grievances are drafts. You submit them yourself on Rajasthan Sampark — no auto-submission.</li>
+      </ul></article>
+    <article class="panel gov-card"><h3 data-i18n="gov_roles_h">Who can do what</h3>
+      <ul>
+        <li data-i18n="gov_role_1">Citizen — report, view the map and this register, download grievance drafts. No login.</li>
+        <li data-i18n="gov_role_2">Reviewer — same public view in this build; review flags are shown on the dashboard.</li>
+        <li data-i18n="gov_role_3">Admin — status changes need the X-Admin-Token header; every change is written to the audit trail above.</li>
+      </ul></article>
+  </div>
+</section>
 </main>
 <!-- Layout 6: straight-line footer grid -->
 <footer>
   <div class="foot-grid">
     <div><b>DHAROHAR AI</b><p data-i18n="footer1">Space-to-Street Conservation Intelligence for Udaipur.</p></div>
-    <div><p class="mono foot-k">SECTIONS</p><button data-nav="report">01 Report</button><button data-nav="map">02 Map</button><button data-nav="heritage">03 Heritage</button></div>
-    <div><p class="mono foot-k">INTELLIGENCE</p><button data-nav="satellite">04 Satellite</button><button data-nav="dashboard">05 Dashboard</button><a href="#report-form" data-goto-report>QR stations</a></div>
-    <div><p class="mono foot-k">HONESTY</p><p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p></div>
+    <div><p class="mono foot-k" data-i18n="foot_sections">SECTIONS</p><button data-nav="report">01 <span data-i18n="nav_report">Report</span></button><button data-nav="map">02 <span data-i18n="nav_map">Map</span></button><button data-nav="heritage">03 <span data-i18n="nav_heritage">Heritage</span></button></div>
+    <div><p class="mono foot-k" data-i18n="foot_intel">INTELLIGENCE</p><button data-nav="satellite">04 <span data-i18n="nav_satellite">Satellite</span></button><button data-nav="dashboard">05 <span data-i18n="nav_dashboard">Dashboard</span></button><button data-nav="governance">06 <span data-i18n="nav_governance">Governance</span></button><a href="#report-form" data-goto-report><span data-i18n="foot_qr">QR stations</span></a></div>
+    <div><p class="mono foot-k" data-i18n="foot_honesty">HONESTY</p><p class="hint" data-i18n="footer2">Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.</p></div>
   </div>
   <p class="hint mono foot-credits">Imagery: Wikimedia Commons — Pichola, Gangaur Ghat, City Palace by Jakub Hałun (CC BY-SA 4.0); Fateh Sagar by Mustang Joe (CC0). Layout system after Kole Jain, “7 Modern UI Layouts”.</p>
 </footer>

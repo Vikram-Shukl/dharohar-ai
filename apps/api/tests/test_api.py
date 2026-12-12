@@ -86,3 +86,35 @@ def test_nearby_and_media_traversal(client):
     assert near and all("distance_m" in n for n in near)
     assert client.get("/media/..%2F..%2Fetc%2Fpasswd").status_code in (400, 404)
     assert client.get("/media/demo_lake.png").status_code == 200
+
+def test_governance_register_and_audit_trail(client):
+    r1 = post_report(client, lat=24.5805, lng=73.6785)
+    assert r1.status_code == 200, r1.text
+    inc_id = r1.json()["incident_id"]
+    post_report(client, lat=24.5805, lng=73.6785)  # identical -> merged
+    g = client.post("/api/v1/grievances/generate", json={"incident_id": inc_id}).json()
+    assert g["id"]
+    patch = client.patch(f"/api/v1/incidents/{inc_id}/status",
+                         json={"status": "under_review", "note": "checking"},
+                         headers={"X-Admin-Token": "demo-admin"})
+    assert patch.status_code == 200, patch.text
+    gov = client.get("/api/v1/governance/register").json()
+    assert gov["counts"]["seeded_demo"] >= 8 and gov["counts"]["live"] >= 1
+    assert all("source_label" in row for row in gov["register"])
+    assert any(row["source_label"] == "seeded_demo" for row in gov["register"])
+    actions = {e["action"] for e in gov["audit_events"]}
+    assert {"report_created", "duplicate_merged", "grievance_generated", "status_changed"} <= actions
+    assert all(e["created_at"] for e in gov["audit_events"])
+
+def test_incidents_geojson(client):
+    post_report(client, lat=24.5805, lng=73.6785)
+    res = client.get("/api/v1/incidents.geojson")
+    assert res.status_code == 200
+    assert "geo+json" in res.headers["content-type"]
+    fc = res.json()
+    assert fc["type"] == "FeatureCollection" and len(fc["features"]) >= 9
+    f = fc["features"][0]
+    assert f["geometry"]["type"] == "Point" and len(f["geometry"]["coordinates"]) == 2
+    assert {"id", "category", "status", "priority_label", "source_type"} <= set(f["properties"])
+    seeded = client.get("/api/v1/incidents.geojson", params={"priority": "high"}).json()
+    assert all(x["properties"]["priority_label"] == "high" for x in seeded["features"])
