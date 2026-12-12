@@ -238,18 +238,25 @@ for i, (n, d) in enumerate(stats):
         [(n, {"bold": True, "size": 34, "font": HEAD, "color": col})],
         [(d, {"size": 13, "color": sub})],
     ], spacing=1.2)
-card(s, 0.7, 4.25, 11.93, 1.85)
-text(s, 1.05, 4.5, 11.3, 1.5, [
+card(s, 0.7, 4.25, 8.55, 1.85)
+text(s, 1.05, 4.5, 7.9, 1.5, [
     [("Roadmap: ", {"bold": True, "size": 15.5}),
      ("Earth Engine NDWI run · QR stations at ghats · municipal pilot with one lake ward.   ", {"size": 15.5, "color": MUTED}),
      ("Ask: ", {"bold": True, "size": 15.5}),
      ("a pilot partner and Earth Engine access.", {"size": 15.5, "color": MUTED})],
     [("Offline heuristic fallback is labelled whenever Gemini is unreachable. Every seeded record is labelled demo. Photo credits: Jakub Hałun CC BY-SA 4.0 (Pichola, Gangaur Ghat, City Palace) · Mustang Joe CC0 (Fateh Sagar), via Wikimedia Commons.", {"size": 11.5, "color": MUTED})],
 ], spacing=1.35)
+card(s, 9.5, 4.25, 3.13, 1.85)
+s.shapes.add_picture(str(Path(__file__).parent / "repo-qr.png"), Inches(9.78), Inches(4.42), Inches(1.5), Inches(1.5))
+text(s, 11.42, 4.5, 1.15, 1.5, [
+    [("Scan for the code", {"bold": True, "size": 12.5, "font": HEAD})],
+    [("Public repo, main branch", {"size": 10.5, "color": MUTED})],
+], spacing=1.25)
 text(s, 0.7, 6.35, 11.9, 0.4, [
-    [("DHAROHAR AI — space to street, built for Udaipur.", {"italic": True, "size": 17, "font": HEAD, "color": CORAL})],
+    [("DHAROHAR AI — space to street, built for Udaipur.   ", {"italic": True, "size": 17, "font": HEAD, "color": CORAL}),
+     ("github.com/Vikram-Shukl/dharohar-ai", {"size": 14, "font": MONO, "color": INK, "bold": True})],
 ])
-notes(s, "Close on honesty as the differentiator: labelled demo data, labelled fallback, inconclusive instead of invented damage. Repo link + QR go here once GitHub push lands.")
+notes(s, "Close on honesty as the differentiator: labelled demo data, labelled fallback, inconclusive instead of invented damage. Point judges to the QR and repo: github.com/Vikram-Shukl/dharohar-ai (public, main branch).")
 
 prs.save(OUT)
 print("saved", OUT)
