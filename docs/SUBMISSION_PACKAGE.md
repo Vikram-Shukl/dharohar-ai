@@ -1,9 +1,12 @@
 # DHAROHAR AI — Submission Package (deadline 17 Dec 2026, 11:59 PM)
 
 Prepared 12 Dec 2026. Three deliverables: GitHub repo, short demo video, pitch deck.
-Status at prep time: UI v5 aligned to Kole Jain Figma file (official Figma MCP, file
-duplicated to vikram's drafts as "Software Sections (Copy)"); backend tests 14/14;
-live Gemini still pending key; satellite data labelled synthetic/demo.
+Status updated 12 Dec 2026: UI v6 (Kole Jain Figma file via official Figma MCP +
+resources collections, Geist/DM Sans); backend tests 16/16; live Gemini VERIFIED
+(photo + Hindi text, confidence in UI); satellite data labelled synthetic/demo.
+Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
+speaker notes, builder script build_deck.py). Repo link/QR slot on slide 8 notes
+pending GitHub push.
 
 ## 1. Pitch deck — 8 slides, exact content
 
@@ -57,7 +60,7 @@ visible and say the degradation line from DEMO_PLAN.md. Never hide the label.
 
 - 12 Dec: Gemini key via secure entry → live analysis + voice verified, docs updated [vikram: key only]
 - 13 Dec: GitHub repo created + pushed, README screenshots refreshed to UI v5 [vikram: repo/account confirm]
-- 14 Dec: Deck built from section 1, screenshots from live app [agent]
+- 14 Dec: Deck built from section 1, screenshots from live app [agent] — DONE early 12 Dec
 - 15 Dec: Demo video recorded per section 2, captions, backup copy [vikram: voice or approve AI voice]
 - 16 Dec: Full rehearsal x3 timed, OSM tiles checked in real Chrome, fresh-seed run [both]
 - 17 Dec: Submit before evening, not 11:59 PM. Verify links open logged-out [both]
