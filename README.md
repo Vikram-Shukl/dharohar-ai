@@ -32,19 +32,19 @@ Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite
 ## Honest status
 | Area | Status |
 |---|---|
-| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; QA run pending (`docs/QA_REPORT.md`) |
+| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **16/16 tests passed** (`docs/QA_REPORT.md`) |
 | Gemini live analysis | **Verified live 2026-12-12** via Secure Vault connector (text + vision + audio report, structured JSON); `GEMINI_API_KEY` route for own machine; labelled heuristic fallback |
 | Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
 | Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |
 | P1 features (14 of 80 requirements) | Deferred by plan |
 
-Full matrix: `docs/REQUIREMENTS_TRACEABILITY.md` (59 implemented, 7 blocked, 14 deferred, 0 marked passed until QA executes). Seeded demo records are labelled `seeded_demo` everywhere; satellite surface area is never presented as volume, depth, or live monitoring.
+Full matrix: `docs/REQUIREMENTS_TRACEABILITY.md` (59 implemented, 7 blocked, 14 deferred; backend/integration subset verified 16/16 on 2026-12-12, browser/manual rows stay IMPLEMENTED until separately verified). Seeded demo records are labelled `seeded_demo` everywhere; satellite surface area is never presented as volume, depth, or live monitoring.
 
 ## Demo
 5-minute script + wifi/Gemini failure fallbacks: `docs/DEMO_PLAN.md`. Judge summary: `docs/PITCH.md`.
 
 ## Screenshots
-_To be captured during the design audit (Phase 7) into `docs/screenshots/` — citizen report flow, map dashboard, heritage comparison, satellite panel, grievance PDF. No screenshots are claimed until they exist._
+Captured in `docs/screenshots/` — UI v6 home and dashboard, live Gemini result (`v6-gemini-live.png`), report flow, map and satellite panel. Earlier UI versions are kept there for the design audit trail.
 
 ## Docs
 `docs/PRD.md` · `IMPLEMENTATION_PLAN.md` · `ARCHITECTURE.md` · `REQUIREMENTS_TRACEABILITY.md` · `TECHNICAL_DECISIONS.md` · `TEST_PLAN.md` · `SECURITY_PLAN.md` · `DEMO_PLAN.md` · `DESIGN_SYSTEM.md` · `REPOSITORY_RESEARCH.md` · `SKILLS_USED.md` · `BUG_TRACKER.md` · `QA_REPORT.md` · `HACKATHON_JUDGE_REVIEW.md` · `PITCH.md` · `DEPLOYMENT.md` · `datasets/README.md`

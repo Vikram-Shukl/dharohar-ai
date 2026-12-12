@@ -28,7 +28,7 @@
 ## Unit / integration / E2E
 | Suite | Command | Result | Notes |
 |---|---|---|---|
-| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **14 passed** (2026-12-11, re-run 2026-12-12) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
+| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **16 passed** (2026-12-12; 14 on 2026-12-11 + 2 connector-mode) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
 | Frontend check | node syntax check (CI) | BLOCKED — not run | |
 | E2E desktop+mobile | Playwright/manual per TEST_PLAN | BLOCKED — not run | Attach screenshots to `docs/screenshots/` |
 

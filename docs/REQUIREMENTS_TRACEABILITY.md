@@ -91,5 +91,5 @@ Statuses: IMPLEMENTED = built; backend subset test-verified per QA_REPORT.md, br
 - IMPLEMENTED (built, unverified): **59** — of which P0: 59/66 (89% P0 implementation coverage)
 - BLOCKED: **7** (FR-051…FR-057, Earth Engine credentials)
 - DEFERRED: **14** (all P1)
-- Verified subset: backend/integration QA executed 2026-12-11 and re-run 2026-12-12, **14/14 tests passed** (see QA_REPORT.md) covering priority, duplicate merge, comparison, schema, lifecycle, auth, grievance PDF and resolution. Rows stay IMPLEMENTED (not PASSED) where only browser/manual or live-credential verification is still pending — implementation coverage is not full verification.
+- Verified subset: backend/integration QA executed 2026-12-11 and re-run 2026-12-12, **16/16 tests passed** (14 on 2026-12-11, +2 connector-mode tests 2026-12-12) (see QA_REPORT.md) covering priority, duplicate merge, comparison, schema, lifecycle, auth, grievance PDF and resolution. Rows stay IMPLEMENTED (not PASSED) where only browser/manual or live-credential verification is still pending — implementation coverage is not full verification.
 - Known verification gaps inside IMPLEMENTED: Gemini report analysis live-verified 2026-12-12 via connector; audio transcription quality + comparison summary not separately verified; Hindi PDF shaping (FR-064) pending QA run.
