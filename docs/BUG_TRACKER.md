@@ -7,7 +7,7 @@ Template: `ID | Title | Severity | Repro | Expected | Actual | Root cause | Fix 
 ## Known limitations entered as tracked items (not hidden)
 | ID | Title | Severity | Status | Notes |
 |---|---|---|---|---|
-| LIM-001 | Live Gemini unverified — no `GEMINI_API_KEY` in env (key exists in builder's n8n only) | High | BLOCKED | Heuristic fallback labelled; verify QA-001/003/013 once key provided via env/secure entry |
+| LIM-001 | Live Gemini verification | High | RESOLVED 2026-12-13 | Verified 2026-12-12 via Secure Vault connector and 2026-12-13 on deployed Render app (mode `gemini:gemini-2.5-flash`, confidence 0.85, 3.5 s); heuristic fallback stays labelled |
 | LIM-002 | Earth Engine NDWI not run — no EE credentials; dashboard satellite values are seeded synthetic, labelled | High | BLOCKED | `scripts/earth_engine_ndwi.py` ready; FR-051…057 BLOCKED |
 | LIM-003 | SQLite runtime: no PostGIS/RLS enforcement; haversine proximity; token admin auth | Medium | OPEN (accepted) | Postgres schema in `database/`; see TECHNICAL_DECISIONS #1 |
 | LIM-004 | ORB alignment only if OpenCV installed; otherwise viewpoint-shifted pairs return inconclusive | Medium | OPEN (accepted) | Safe failure by design |

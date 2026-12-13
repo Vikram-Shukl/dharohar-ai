@@ -1,6 +1,6 @@
 # QA Report
 
-**Status: EXECUTED (backend + integration).** Latest run 2026-12-12: `pytest apps/api/tests -q` -> **16 passed, 0 failed** (2 new connector-mode tests). Live Gemini VERIFIED 2026-12-12 via Secure Vault connector (see Gemini live run below). Earth Engine, real-device camera/GPS and axe scan remain BLOCKED/unverified. Target metrics are never copied here as results.
+**Status: EXECUTED (backend + integration).** Latest run 2026-12-13: `pytest apps/api/tests -q` -> **30 passed, 0 failed**. Live Gemini VERIFIED 2026-12-12 via Secure Vault connector and 2026-12-13 on the deployed Render app (garbage_dumping, confidence 0.85, 3.5 s; `/health` mode `gemini:gemini-2.5-flash`, `sampark_email_configured: true`). Earth Engine, real-device camera/GPS and axe scan remain BLOCKED/unverified. Target metrics are never copied here as results.
 
 ## Run metadata
 - Date/time (IST): _pending_
@@ -11,11 +11,11 @@
 ## Summary counts
 | Metric | Value |
 |---|---|
-| Total tests planned | 14 backend + QA-001..020 scenarios |
-| Executed | 14 backend tests + live integration checks |
-| Passed | 14 |
+| Total tests planned | 30 backend + QA-001..020 scenarios |
+| Executed | 30 backend tests + live integration checks |
+| Passed | 30 |
 | Failed | 0 |
-| Blocked | Live Gemini, Earth Engine, real-device, axe |
+| Blocked | Earth Engine, real-device, axe |
 | Pass rate | 100% of executed backend tests |
 | Open critical defects | 0 known |
 | Open high defects | 0 known |
@@ -23,12 +23,12 @@
 ## PRD QA scenarios (QA-001…QA-020, see TEST_PLAN.md)
 | ID | Result | Evidence / notes |
 |---|---|---|
-| QA-001…QA-020 | BLOCKED — not run | QA-001/003 additionally blocked on live Gemini key; QA-014 expects labelled fallback |
+| QA-001…QA-020 | Partially executed | Live Gemini report flow verified 2026-12-12/13 (QA-001/003 path); heritage comparison 5/5 change_detected; QA-014 labelled fallback verified; remaining scenarios not formally run |
 
 ## Unit / integration / E2E
 | Suite | Command | Result | Notes |
 |---|---|---|---|
-| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **18 passed** (2026-12-12; 14 on 2026-12-11 + 2 connector-mode + 2 governance/GeoJSON) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
+| Backend unit | `.venv/bin/python -m pytest apps/api/tests -q` | **30 passed** (2026-12-13; 14 on 2026-12-11, then connector-mode, governance/GeoJSON, filing-channel and sample tests) | priority, haversine, dHash, SSIM, comparison, schema, lifecycle, report+duplicate merge, auth, grievance PDF, resolution |
 | Frontend check | node syntax check (CI) | BLOCKED — not run | |
 | E2E desktop+mobile | Playwright/manual per TEST_PLAN | BLOCKED — not run | Attach screenshots to `docs/screenshots/` |
 

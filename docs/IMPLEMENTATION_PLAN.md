@@ -3,7 +3,7 @@
 Solo builder, 11–17 Dec 2026 (submission Thu 17 Dec 11:59 PM IST), pitch Sun 20 Dec. Rule: complete P0 end-to-end workflows before any P1; a working narrow demo beats a broad broken one.
 
 ## Architecture actually being built (see TECHNICAL_DECISIONS.md)
-FastAPI + SQLite default (Postgres/PostGIS schema in `database/` for Supabase), vanilla PWA frontend + Leaflet/OSM served by FastAPI, Gemini REST when `GEMINI_API_KEY` is set else a **labelled** offline heuristic, Pillow/numpy CV (dHash/SSIM; ORB if OpenCV present), ReportLab PDF, Docker. No Supabase / Earth Engine / Google Maps credentials available — those paths are BLOCKED with transparent fallbacks. Gemini key exists in the builder's n8n only, not in env — live Gemini is **not yet verified**.
+FastAPI + SQLite default (Postgres/PostGIS schema in `database/` for Supabase), vanilla PWA frontend + Leaflet/OSM served by FastAPI, Gemini REST when `GEMINI_API_KEY` is set else a **labelled** offline heuristic, Pillow/numpy CV (dHash/SSIM; ORB if OpenCV present), ReportLab PDF, Docker. No Supabase / Earth Engine / Google Maps credentials available — those paths are BLOCKED with transparent fallbacks. Live Gemini is **verified** (2026-12-12 connector route; 2026-12-13 deployed on Render with `GEMINI_API_KEY` set by the builder).
 
 ## Phases
 | Phase | Work | Exit criterion |
@@ -33,7 +33,7 @@ FastAPI + SQLite default (Postgres/PostGIS schema in `database/` for Supabase), 
 ## Dependencies / blockers
 | Dependency | Status | Fallback |
 |---|---|---|
-| `GEMINI_API_KEY` in env | BLOCKED — key in n8n only | Labelled offline heuristic; live path coded, unverified |
+| `GEMINI_API_KEY` in env | DONE — set in Render Environment 2026-12-13, live analysis verified on the deployed app | Labelled offline heuristic if Gemini is unreachable |
 | Supabase project | BLOCKED — no credentials | SQLite default; PostGIS schema provided |
 | Earth Engine access | BLOCKED — no credentials | Seeded synthetic observations, labelled; EE script ready to run |
 | Google Maps API key | BLOCKED | Leaflet + OpenStreetMap |
