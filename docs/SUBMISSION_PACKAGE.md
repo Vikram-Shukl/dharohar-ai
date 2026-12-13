@@ -2,7 +2,7 @@
 
 Prepared 12 Dec 2026. Three deliverables: GitHub repo, short demo video, pitch deck.
 Status updated 12 Dec 2026: UI v6 (Kole Jain Figma file via official Figma MCP +
-resources collections, Geist/DM Sans); backend tests 23/23; live Gemini VERIFIED
+resources collections, Geist/DM Sans); backend tests 25/25; live Gemini VERIFIED
 (photo + Hindi text, confidence in UI); satellite data labelled synthetic/demo.
 Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
 speaker notes, builder script build_deck.py). GitHub push DONE 12 Dec 2026:
@@ -11,6 +11,11 @@ added to slide 8 and speaker note updated, deck rebuilt and verified.
 Demo video made 12 Dec 2026 (62 s, 1080p landscape, kept local, to be added later;
 real app screenshots, English AI voiceover, burned captions; demo labels visible).
 Pending user decision: keep AI voice or re-record with his own voice.
+Live app deployed 12 Dec 2026 on Render (free plan, no card):
+https://dharohar-ai.onrender.com — verified loading logged-out the same night,
+all sections render. GEMINI_API_KEY set by vikram in Render Environment 13 Dec;
+live analysis verified on the deployed app (garbage_dumping, confidence 0.85,
+3.5 s). Keep-alive ping every 5 min prevents free-plan sleep.
 
 ## 1. Pitch deck — 8 slides, exact content
 
@@ -37,7 +42,7 @@ one idea per slide, real Udaipur photos (credits on slide 8). No stock/AI imager
 7. **Governance + proof of fix** — Bilingual Hindi/English grievance + PDF evidence
    package for Rajasthan Sampark (citizen submits, no fake auto-submission).
    Admin dashboard, lifecycle, resolution verification: AI recommends, human closes.
-8. **Status, honesty, ask** — Built and tested (23/23), live Gemini verified,
+8. **Status, honesty, ask** — Built and tested (25/25), live Gemini verified,
    offline heuristic fallback labelled when Gemini unreachable, every seeded
    record labelled. Roadmap: EE run, QR stations at ghats, municipal pilot.
    Photo credits. Repo link + QR: github.com/Vikram-Shukl/dharohar-ai.
@@ -68,6 +73,7 @@ visible and say the degradation line from DEMO_PLAN.md. Never hide the label.
 - 13 Dec: GitHub repo created + pushed — DONE 12 Dec: https://github.com/Vikram-Shukl/dharohar-ai (public, main)
 - 14 Dec: Deck built from section 1, screenshots from live app [agent] — DONE early 12 Dec, repo QR added slide 8
 - Demo video: made 12 Dec, kept local for now [vikram: add later, keep AI voice or record own]
+- Live app: https://dharohar-ai.onrender.com deployed 12 Dec; Gemini key set + live analysis verified 13 Dec; 5-min keep-alive ping active
 - 16 Dec: Full rehearsal x3 timed, OSM tiles checked in real Chrome, fresh-seed run [both]
 - 17 Dec: Submit before evening, not 11:59 PM. Verify links open logged-out [both]
 - 20 Dec: Top-10 pitch — DEMO_PLAN.md script, hotspot + backup recording ready [vikram]

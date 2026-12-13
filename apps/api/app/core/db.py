@@ -82,6 +82,15 @@ def _demo_scene(path: Path, kind: str):
             d.rectangle([0, y, 640, y+25], fill=(217-i*8, 197-i*8, 165-i*8))
         d.rectangle([470, 60, 540, 170], fill=(217, 197, 165))       # chhatri
         d.polygon([(460, 60), (505, 20), (550, 60)], fill=(23, 61, 50))
+        # masonry texture so ORB finds keypoints (flat bands gave inconclusive)
+        for i in range(6):
+            y = 170 + i * 27
+            for x in range(20 + (i % 2) * 40, 620, 80):
+                d.rectangle([x, y + 5, x + 34, y + 20], outline=(90, 70, 50), width=2)
+                d.ellipse([x + 44, y + 7, x + 56, y + 19], fill=(23, 61, 50))
+        for x in range(40, 460, 60):
+            d.rectangle([x, 80, x + 36, 150], fill=(217, 197, 165), outline=(90, 70, 50), width=2)
+            d.arc([x, 58, x + 36, 102], 180, 360, fill=(247, 244, 237), width=4)
     else:  # palace facade
         d.rectangle([0, 0, 640, 480], fill=(217, 197, 165))
         d.rectangle([0, 0, 640, 60], fill=(23, 61, 50))
@@ -124,9 +133,14 @@ def init_db():
                           "seeded_demo", None,
                           "Synthetic demonstration data. Real NDWI processing requires Earth Engine access; "
                           "surface-water area is not volume or depth."))
-        for site_id, kind, fname in [(1, "lake", "demo_lake.png"), (3, "ghat", "demo_ghat.png"),
-                                     (5, "palace", "demo_palace.png")]:
-            _demo_scene(config.DEMO_DIR / fname, kind)
+    # Ensure a labelled synthetic baseline exists for EVERY site (also on
+    # pre-existing DBs), so Heritage demo pair never 404s for a listed site.
+    for site_id, kind, fname in [(1, "lake", "demo_lake.png"), (2, "lake", "demo_fateh.png"),
+                                 (3, "ghat", "demo_ghat.png"), (4, "ghat", "demo_ambrai.png"),
+                                 (5, "palace", "demo_palace.png")]:
+        _demo_scene(config.DEMO_DIR / fname, kind)  # deterministic; refresh texture fixes
+        if conn.execute("SELECT COUNT(*) c FROM historical_images WHERE site_id=?",
+                        (site_id,)).fetchone()["c"] == 0:
             conn.execute("INSERT INTO historical_images(site_id,image_url,capture_date,source,source_license,image_hash)"
                          " VALUES (?,?,?,?,?,?)",
                          (site_id, f"/media/{fname}", "2024-01-15",

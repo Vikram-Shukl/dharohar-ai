@@ -118,3 +118,13 @@ def test_incidents_geojson(client):
     assert {"id", "category", "status", "priority_label", "source_type"} <= set(f["properties"])
     seeded = client.get("/api/v1/incidents.geojson", params={"priority": "high"}).json()
     assert all(x["properties"]["priority_label"] == "high" for x in seeded["features"])
+
+def test_heritage_demo_pair_every_site(client):
+    """Regression: sites 2/4 had no baseline (404), site 3 ghat scene was
+    too flat for ORB (inconclusive). Every listed site must compare."""
+    for sid in (1, 2, 3, 4, 5):
+        r = client.post("/api/v1/comparisons", data={"site_id": sid, "use_demo_pair": "1"})
+        assert r.status_code == 200, (sid, r.text)
+        d = r.json()
+        assert d["verdict"] == "change_detected", (sid, d)
+        assert d["alignment_quality"] >= 0.35 and d["ssim"] is not None

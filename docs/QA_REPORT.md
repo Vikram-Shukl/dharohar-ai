@@ -94,6 +94,24 @@ Method: webapp-testing (Playwright, anthropics/skills) + systematic-debugging (o
   message not announced/visible, (4) muted-text contrast 4.49:1, (5) decorative images not
   `aria-hidden`. Each fix re-verified in headless Chromium (hash switch works, tile fallback
   banner shows, validation alert text correct, default language `en`, zero page errors).
-- Tests: pytest **23/23** (5 new frontend contract tests). Live Gemini smoke report verified
+- Tests: pytest **25/25** (5 new frontend contract tests). Live Gemini smoke report verified
   (`gemini_live_connector:gemini-2.5-flash`). Mobile 390px: no horizontal overflow.
 - Screenshots: `docs/screenshots/v8-home-en.png`, `v8-map-en.png`, `v8-governance-en.png`.
+
+## Live deployment QA — 2026-12-13 (Render, real, no simulation)
+- Found: report POST hung >100 s on Render (gemini-2.5-flash thinking +
+  full-size image + sync handler blocking event loop). Fixed: thinkingBudget=0,
+  maxOutputTokens cap, 1024px image downscale, explicit httpx timeouts,
+  threadpool analysis, error logging. Retest: HTTP 200 in 3.5 s,
+  mode gemini:gemini-2.5-flash, garbage_dumping, severity 4, confidence 0.85.
+- Duplicate re-submit merged (hamming 0, priority recomputed 62.2 -> 66.2).
+- Gangaur wide shot: unknown_insufficient_evidence, severity 0, confidence 0.8 (honest).
+- Audio WAV part accepted, analysis returned in 2.4 s (tone file; speech
+  transcription quality still unverified).
+- Found: Heritage baselines missing for sites 2/4 (404), site 3 ghat scene
+  inconclusive (flat bands, no ORB keypoints). Fixed: baselines for all 5
+  sites + masonry texture; regression test added. Tests 25/25.
+- Grievance EN+HI generated, PDF %PDF-1.4; admin PATCH 401 without/with wrong
+  token; bad coords 422; wrong file type 415; GeoJSON FeatureCollection;
+  governance register + audit events include live reports; OSM tile HTTP 200,
+  CSP allows tiles (sandbox browser proxy blocks tile images; fallback notice shows).
