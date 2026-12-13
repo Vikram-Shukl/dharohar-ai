@@ -1,7 +1,7 @@
 # DHAROHAR AI
 
 **Every Smartphone Becomes a Conservation Sensor.**
-Space-to-Street Conservation Intelligence for Udaipur's lakes and heritage — citizen photo/voice reports, Gemini analysis, heritage repeat-photography comparison, duplicate consolidation, explainable priority, map dashboard, satellite NDWI pipeline, one-tap Sampark filing (WhatsApp/181/copy, PDF as record), and human-approved resolution verification.
+Space-to-Street Conservation Intelligence for Udaipur's lakes and heritage — citizen photo/voice reports, Gemini analysis, heritage repeat-photography comparison, duplicate consolidation, explainable priority, map dashboard, satellite NDWI pipeline, Sampark filing three honest ways (WhatsApp fastest / 181 talk-now / automated email, slower), and human-approved resolution verification.
 
 Built solo for the Build with Gemini Mini Hackathon (GDG/CCD Udaipur): submission 17 Dec 2026, pitch 20 Dec 2026.
 
@@ -30,16 +30,16 @@ Live Gemini has two routes: `GEMINI_API_KEY` env on your own machine (mode `gemi
 4. **Prioritise** — deterministic 0–100 score with per-factor explanation; evidence quality separate.
 5. **Remember** — Heritage Memory: baseline vs current photo, alignment + SSIM + change highlight; poor alignment returns *inconclusive*, not "damage".
 6. **Watch** — Sentinel-2 NDWI Earth Engine script (`scripts/earth_engine_ndwi.py`) for lake surface-water area.
-7. **Act** — one-tap filing: complaint ready in Hindi/English, share photo + text to Rajasthan Sampark on WhatsApp (94610 67924), call 181, or copy-paste to the portal; PDF is a record copy only. Citizen taps send; no auto-submission. Admin verifies, tracks lifecycle, and approves closure after resolution-photo comparison.
+7. **Act** — citizen chooses speed vs effort: WhatsApp share to Rajasthan Sampark (94610 67924, fastest, from the citizen's own number), call 181 (talk now), or automated email filing (photo + PDF emailed to rajsampark@rajasthan.gov.in with consent; slower, their team enters it, no instant parivad number). Admin verifies, tracks lifecycle, and approves closure after resolution-photo comparison.
 
-**One-tap filing (no double effort):** DHAROHAR taiyaar karta hai, ek tap mein Sampark tak. After analysis the complaint text is ready in Hindi/English (category, site, GPS + Maps link, priority, description, incident ID). The primary button uses the phone's native share sheet (Web Share API) with the actual report photo attached — the citizen picks WhatsApp and the Rajasthan Sampark chat (94610 67924) and taps send; no PDF upload, no re-typing. Fallbacks: a `wa.me` link with the text pre-filled (photo attached manually in WhatsApp), a `tel:181` call button with a read-out script, and copy-paste for the Sampark portal. The PDF remains only as a record copy. DHAROHAR never auto-submits to the government; the citizen always taps send themselves.
+**Filing: citizen chooses speed vs effort.** After analysis the complaint is ready in Hindi/English (category, site, GPS + Maps link, priority, description, incident ID) and three channels are shown with honest speed labels. (1) **WhatsApp — fastest:** native share sheet (Web Share API) with the actual report photo attached to the Rajasthan Sampark chat (94610 67924); the chatbot registers it from the citizen's own number right away. (2) **Call 181 — talk now:** helpline button with the complaint as a read-out script. (3) **Automated email — automatic but slower:** with the citizen's name, mobile and explicit consent, DHAROHAR emails the complaint with photo + PDF attached to rajsampark@rajasthan.gov.in (the Sampark grievance email listed by DOIT&C Rajasthan); the Sampark team registers it from the email manually, so it is slower than WhatsApp and there is no instant parivad number — we never claim one. Email needs `SMTP_USER` + `SMTP_PASS` (Gmail App Password) in the server env; until set, complaints are stored in an outbox as `queued_setup_pending` with a prefilled mailto fallback and are never reported as sent. One send per incident per mobile, rate-limited, every send in the governance audit trail. **Roadmap:** an official Nagar Nigam / Sampark API integration would make filing instant *and* automatic; until that exists, speed and effort are the citizen's choice.
 
 Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite default (Postgres/PostGIS schema in `database/`), vanilla PWA + Leaflet/OpenStreetMap, Pillow/numpy CV (dHash/SSIM, ORB if OpenCV present), ReportLab PDF, Docker. Deviations from the original Next.js/Supabase/Google Maps plan are documented in `docs/TECHNICAL_DECISIONS.md`.
 
 ## Honest status
 | Area | Status |
 |---|---|
-| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **26/26 tests passed** (`docs/QA_REPORT.md`) |
+| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **29/29 tests passed** (`docs/QA_REPORT.md`) |
 | Gemini live analysis | **Verified live 2026-12-12** via Secure Vault connector (text + vision + audio report, structured JSON); `GEMINI_API_KEY` route for own machine; labelled heuristic fallback |
 | Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
 | Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |

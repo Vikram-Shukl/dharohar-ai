@@ -28,6 +28,11 @@ CREATE TABLE IF NOT EXISTS historical_images(id INTEGER PRIMARY KEY AUTOINCREMEN
  image_url TEXT, capture_date TEXT, source TEXT, source_license TEXT, image_hash TEXT);
 CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT, actor TEXT,
  action TEXT, resource_type TEXT, resource_id INTEGER, detail TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS sampark_outbox(id INTEGER PRIMARY KEY AUTOINCREMENT,
+ incident_id INTEGER, report_id INTEGER, citizen_name TEXT, citizen_mobile TEXT,
+ citizen_email TEXT, language TEXT, recipient TEXT, subject TEXT, body TEXT,
+ status TEXT, error TEXT, created_at TEXT, sent_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_outbox_inc_mobile ON sampark_outbox(incident_id,citizen_mobile);
 CREATE INDEX IF NOT EXISTS idx_inc_latlng ON incidents(lat,lng);
 CREATE INDEX IF NOT EXISTS idx_rep_inc ON reports(incident_id);
 """

@@ -1,5 +1,6 @@
 """Bilingual grievance drafts + PDF evidence package.
-Never claims automatic government submission; citizen submits via Sampark."""
+Filing channels (honest speed labels): WhatsApp fastest, 181 talk-now,
+automated email slower (see sampark_email.py). No instant parivad number."""
 import io, os
 from pathlib import Path
 
@@ -116,9 +117,10 @@ def make_pdf(incident: dict, hindi: str, english: str, image_path: str | None) -
         for para in text.split("\n"):
             story.append(Paragraph(escape(para) if para.strip() else "&nbsp;", body))
         story.append(Spacer(1, 5*mm))
-    story.append(Paragraph("Record copy only. File in one tap from the app: WhatsApp to Rajasthan Sampark "
-                           "(94610 67924), call 181, or paste the complaint text at " + SAMPARK_URL +
-                           ". Dharohar AI does not submit grievances automatically; the citizen taps send. "
+    story.append(Paragraph("Record copy. File from the app, fastest first: WhatsApp to Rajasthan Sampark "
+                           "(94610 67924, from your number), call 181, or automated email to "
+                           "rajsampark@rajasthan.gov.in (slower; the Sampark team enters it manually, "
+                           "no instant parivad number). Portal: " + SAMPARK_URL + ". "
                            "Hindi rendering uses Noto Sans Devanagari when available; complex-script "
                            "shaping in ReportLab is basic, verify before submission.", body))
     doc.build(story)

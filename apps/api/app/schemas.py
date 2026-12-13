@@ -47,3 +47,55 @@ class StatusUpdate(BaseModel):
 
 class GrievanceRequest(BaseModel):
     incident_id: int
+
+class SendToSamparkRequest(BaseModel):
+    """Citizen-consented automated email filing to Rajasthan Sampark."""
+    incident_id: int | None = None
+    report_id: int | None = None
+    citizen_name: str = Field(min_length=2, max_length=80)
+    citizen_mobile: str
+    citizen_email: str | None = None
+    consent: bool = False
+    language: str = "en"
+
+    @field_validator("citizen_name")
+    @classmethod
+    def _name(cls, v):
+        v = " ".join(str(v).split())
+        if len(v) < 2:
+            raise ValueError("Please enter your name.")
+        return v
+
+    @field_validator("citizen_mobile")
+    @classmethod
+    def _mobile(cls, v):
+        import re
+        digits = re.sub(r"\D", "", str(v))
+        if digits.startswith("91") and len(digits) == 12:
+            digits = digits[2:]
+        if not re.fullmatch(r"[6-9]\d{9}", digits):
+            raise ValueError("Enter a valid 10-digit Indian mobile number.")
+        return digits
+
+    @field_validator("citizen_email")
+    @classmethod
+    def _email(cls, v):
+        if v is None or str(v).strip() == "":
+            return None
+        import re
+        v = str(v).strip()
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
+            raise ValueError("Enter a valid email address, or leave it blank.")
+        return v
+
+    @field_validator("consent")
+    @classmethod
+    def _consent(cls, v):
+        if v is not True:
+            raise ValueError("Consent is required to send the complaint on your behalf.")
+        return v
+
+    @field_validator("language")
+    @classmethod
+    def _lang(cls, v):
+        return v if v in ("en", "hi") else "en"

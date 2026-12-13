@@ -2,7 +2,7 @@
 
 Prepared 12 Dec 2026. Three deliverables: GitHub repo, short demo video, pitch deck.
 Status updated 12 Dec 2026: UI v6 (Kole Jain Figma file via official Figma MCP +
-resources collections, Geist/DM Sans); backend tests 26/26; live Gemini VERIFIED
+resources collections, Geist/DM Sans); backend tests 29/29; live Gemini VERIFIED
 (photo + Hindi text, confidence in UI); satellite data labelled synthetic/demo.
 Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
 speaker notes, builder script build_deck.py). GitHub push DONE 12 Dec 2026:
@@ -39,13 +39,14 @@ one idea per slide, real Udaipur photos (credits on slide 8). No stock/AI imager
 6. **Space to street** — Sentinel-2 NDWI pipeline (Earth Engine script in repo)
    flags lake change; citizens verify on ground. Honest label: demo satellite
    values until EE access; no fabricated measurements anywhere in the product.
-7. **Governance + proof of fix** — One-tap filing: complaint ready in Hindi/English,
-   photo + text share to Rajasthan Sampark WhatsApp (94610 67924), or 181 call /
-   copy-paste; PDF is record only, no upload step (citizen taps send).
+7. **Governance + proof of fix** — Filing, citizen chooses speed vs effort:
+   WhatsApp share to Rajasthan Sampark (94610 67924) fastest, 181 call to talk
+   now, or automated email (photo + PDF, slower, team enters it, no instant
+   parivad number). Honest speed labels on every channel.
    Admin dashboard, lifecycle, resolution verification: AI recommends, human closes.
-8. **Status, honesty, ask** — Built and tested (26/26), live Gemini verified,
+8. **Status, honesty, ask** — Built and tested (29/29), live Gemini verified,
    offline heuristic fallback labelled when Gemini unreachable, every seeded
-   record labelled. Roadmap: EE run, QR stations at ghats, municipal pilot.
+   record labelled. Roadmap: EE run, QR stations at ghats, official Nagar Nigam / Sampark API integration (instant + automatic filing), municipal pilot.
    Photo credits. Repo link + QR: github.com/Vikram-Shukl/dharohar-ai.
 
 Speaker notes per slide: reuse DEMO_PLAN.md timings (5-min pitch, 20 Dec).
@@ -62,7 +63,7 @@ with his own voice. Original 2-minute plan kept below for a possible re-record.
 | 0:15–0:45 | QR report: photo, Hindi voice, pin, analysis result | "A citizen scans, photographs, speaks in Hindi. Gemini returns structured observations — with its limitations stated, not hidden." |
 | 0:45–1:05 | Same incident again → duplicate merge + priority breakdown | "Duplicates consolidate instead of piling up. Priority is explainable — every factor visible, evidence quality scored separately." |
 | 1:05–1:25 | Heritage Memory before/after + inconclusive pair | "Heritage Memory compares today with the baseline. When photos don't align, it says inconclusive — it never invents damage." |
-| 1:25–1:40 | Satellite panel (demo label visible) + one-tap WhatsApp filing | "Satellite NDWI flags lake change; citizens verify on the street. The complaint is ready in Hindi and English and goes to Sampark on WhatsApp in one tap. No PDF upload, no double effort." |
+| 1:25–1:40 | Satellite panel (demo label visible) + three-channel filing | "Satellite NDWI flags lake change; citizens verify on the street. The complaint is ready in Hindi and English. WhatsApp is fastest, 181 is talk-now, automated email needs no effort but is slower. Speed or effort, citizen's choice." |
 | 1:40–2:00 | Admin dashboard, resolution before/after, closing hero | "AI recommends, a human closes. DHAROHAR AI — space to street, built for Udaipur." |
 
 Fallback if live Gemini not ready at recording: keep the offline-heuristic label
@@ -81,4 +82,4 @@ visible and say the degradation line from DEMO_PLAN.md. Never hide the label.
 
 ## Honesty rules (unchanged)
 Seeded/demo records labelled; satellite values demo until EE run; no accuracy
-claims beyond QA_REPORT measurements; no auto-submission claim for Sampark.
+claims beyond QA_REPORT measurements; email filing never promised an instant parivad number.

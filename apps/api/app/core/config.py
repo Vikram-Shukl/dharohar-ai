@@ -16,6 +16,14 @@ GEMINI_CONNECTOR_HELPER = os.getenv(
     "GEMINI_CONNECTOR_HELPER",
     str(Path.home() / "workspace/custom-connectors/custom.gemini/bin/gemini_call.py")).strip()
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "demo-admin")
+# Automated Sampark email filing (see services/sampark_email.py). Read live
+# from env there so tests/deploys can toggle without restart of imports.
+SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587") or "587")
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASS = os.getenv("SMTP_PASS", "")  # Gmail App Password, never in code/logs
+SMTP_FROM = os.getenv("SMTP_FROM", "")
+SAMPARK_EMAIL = os.getenv("SAMPARK_EMAIL", "rajsampark@rajasthan.gov.in")
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "60"))
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 CORS_ORIGINS = [o.strip() for o in os.getenv(

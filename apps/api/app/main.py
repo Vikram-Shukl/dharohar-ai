@@ -14,9 +14,10 @@ from PIL import Image
 
 from .agents.orchestrator import ReportingOrchestrator
 from .core import config, db
-from .schemas import GrievanceRequest, StatusUpdate
+from .schemas import GrievanceRequest, SendToSamparkRequest, StatusUpdate
 from .services import cv as cv_svc
 from .services import grievance as grievance_svc
+from .services import sampark_email as sampark_svc
 from .services.geo import haversine_m
 
 app = FastAPI(title="Dharohar AI API", version="1.0.0",
@@ -114,7 +115,8 @@ def health():
             else "offline_heuristic")
     return {"status": "ok",
             "gemini_configured": bool(config.GEMINI_API_KEY or config.GEMINI_CONNECTOR),
-            "mode": mode}
+            "mode": mode,
+            "sampark_email_configured": sampark_svc.smtp_configured()}
 
 @app.get("/api/v1/sites")
 def sites():
@@ -348,11 +350,135 @@ def generate_grievance(req: GrievanceRequest):
     audit(conn, "citizen", "grievance_generated", "grievance", gid,
           f"incident #{req.incident_id}, draft only - not auto-submitted")
     conn.commit(); conn.close()
-    return {"id": gid, "hindi_draft": hindi, "english_draft": english,
+    return {"id": gid, "incident_id": req.incident_id,
+            "hindi_draft": hindi, "english_draft": english,
             "recommended_department": inc["recommended_department"],
             "sampark_url": grievance_svc.SAMPARK_URL,
             **grievance_svc.complaint_text(inc, site["name"] if site else None,
                                            site["name_hi"] if site else None)}
+
+_sampark_rate = defaultdict(list)
+
+def _sampark_rate_limit(request: Request, mobile: str):
+    """Anti-spam: max 5 sends/hour per IP, 3/hour per mobile."""
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    for key, cap in ((f"ip:{ip}", 5), (f"mob:{mobile}", 3)):
+        _sampark_rate[key] = [t for t in _sampark_rate[key] if now - t < 3600]
+        if len(_sampark_rate[key]) >= cap:
+            raise HTTPException(429, "Too many complaint sends; please try again later "
+                                     "or call Sampark helpline 181.")
+    _sampark_rate[f"ip:{ip}"].append(now)
+    _sampark_rate[f"mob:{mobile}"].append(now)
+
+@app.post("/api/v1/grievances/send-to-sampark")
+def send_to_sampark(req: SendToSamparkRequest, request: Request):
+    """One tap, automated: email the ready complaint (photo + PDF attached)
+    to Rajasthan Sampark (rajsampark@rajasthan.gov.in) with citizen consent.
+    The Sampark team registers it from email - no instant parivad number.
+    Without SMTP configured the complaint is queued honestly, never 'sent'."""
+    if not req.incident_id and not req.report_id:
+        raise HTTPException(422, "Provide incident_id or report_id.")
+    conn = db.connect()
+    report = None
+    if req.report_id:
+        report = conn.execute("SELECT * FROM reports WHERE id=?", (req.report_id,)).fetchone()
+        if not report: conn.close(); raise HTTPException(404, "Report not found.")
+        incident_id = report["incident_id"]
+    else:
+        incident_id = req.incident_id
+    row = conn.execute("SELECT * FROM incidents WHERE id=?", (incident_id,)).fetchone()
+    if not row: conn.close(); raise HTTPException(404, "Incident not found.")
+    inc = dict(row)
+    if report is None:
+        report = conn.execute("SELECT * FROM reports WHERE incident_id=? ORDER BY id LIMIT 1",
+                              (incident_id,)).fetchone()
+    site = conn.execute("SELECT name, name_hi FROM sites WHERE id=?",
+                        (inc.get("site_id"),)).fetchone() if inc.get("site_id") else None
+    # dedupe: one successful send per incident per mobile
+    done = conn.execute("SELECT * FROM sampark_outbox WHERE incident_id=? AND citizen_mobile=? "
+                        "AND status='sent' ORDER BY id DESC LIMIT 1",
+                        (incident_id, req.citizen_mobile)).fetchone()
+    if done:
+        conn.close()
+        return {"status": "already_sent", "incident_id": incident_id,
+                "outbox_id": done["id"], "recipient": done["recipient"],
+                "sent_at": done["sent_at"],
+                "message": "This complaint was already emailed to Rajasthan Sampark "
+                           "from this mobile number. For status, call 181."}
+    _sampark_rate_limit(request, req.citizen_mobile)
+    photo_path = None
+    if report is not None and report["image_path"]:
+        p = config.UPLOAD_DIR / Path(report["image_path"]).name
+        photo_path = str(p) if p.exists() else None
+    if not photo_path and inc.get("image_url"):
+        p = config.DEMO_DIR / Path(inc["image_url"]).name
+        photo_path = str(p) if p.exists() else None
+    hindi, english = grievance_svc.drafts(inc)
+    try:
+        pdf_bytes = grievance_svc.make_pdf(inc, hindi, english, photo_path)
+    except Exception:
+        pdf_bytes = None
+    settings = sampark_svc.smtp_settings()
+    msg = sampark_svc.build_email(
+        inc, site["name"] if site else None, site["name_hi"] if site else None,
+        req.citizen_name, req.citizen_mobile, req.citizen_email, req.language,
+        photo_path=photo_path, pdf_bytes=pdf_bytes, settings=settings)
+    body = msg.get_body(preferencelist=("plain",)).get_content()
+    # reuse a queued row for the same incident+mobile instead of piling up
+    queued = conn.execute("SELECT id FROM sampark_outbox WHERE incident_id=? AND citizen_mobile=? "
+                          "AND status!='sent' ORDER BY id DESC LIMIT 1",
+                          (incident_id, req.citizen_mobile)).fetchone()
+    if queued:
+        outbox_id = queued["id"]
+        conn.execute("UPDATE sampark_outbox SET report_id=?, citizen_name=?, citizen_email=?, "
+                     "language=?, recipient=?, subject=?, body=? WHERE id=?",
+                     (req.report_id, req.citizen_name, req.citizen_email, req.language,
+                      settings["recipient"], msg["Subject"], body, outbox_id))
+    else:
+        cur = conn.execute(
+            "INSERT INTO sampark_outbox(incident_id,report_id,citizen_name,citizen_mobile,"
+            "citizen_email,language,recipient,subject,body,status,created_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (incident_id, req.report_id, req.citizen_name, req.citizen_mobile,
+             req.citizen_email, req.language, settings["recipient"], msg["Subject"],
+             body, "queued_setup_pending", db.now()))
+        outbox_id = cur.lastrowid
+    conn.commit()
+    mailto = sampark_svc.mailto_url(msg)
+    if not sampark_svc.smtp_configured(settings):
+        audit(conn, "citizen", "sampark_email_queued", "incident", incident_id,
+              "complaint queued; SMTP not configured, not sent")
+        conn.commit(); conn.close()
+        return {"status": "queued_setup_pending", "incident_id": incident_id,
+                "outbox_id": outbox_id, "recipient": settings["recipient"],
+                "sent_at": None, "mailto_url": mailto,
+                "message": "Complaint is ready and saved, but email sending is not "
+                           "set up on the server yet, so it has NOT been sent. "
+                           "Use the mail link below, WhatsApp, or call 181."}
+    try:
+        sampark_svc.send_email(msg, settings)
+    except Exception as exc:  # honest failure, complaint stays queued
+        conn.execute("UPDATE sampark_outbox SET status='send_failed', error=? WHERE id=?",
+                     (str(exc)[:300], outbox_id))
+        audit(conn, "system", "sampark_email_failed", "incident", incident_id,
+              "SMTP send failed; complaint kept in outbox, not sent")
+        conn.commit(); conn.close()
+        return {"status": "send_failed", "incident_id": incident_id,
+                "outbox_id": outbox_id, "recipient": settings["recipient"],
+                "sent_at": None, "mailto_url": mailto,
+                "message": "Email could not be sent right now. Your complaint is "
+                           "saved; please use the mail link below, WhatsApp, or call 181."}
+    sent_at = db.now()
+    conn.execute("UPDATE sampark_outbox SET status='sent', sent_at=?, error=NULL WHERE id=?",
+                 (sent_at, outbox_id))
+    audit(conn, "citizen", "sampark_email_sent", "incident", incident_id,
+          f"complaint emailed to {settings['recipient']} with consent")
+    conn.commit(); conn.close()
+    return {"status": "sent", "incident_id": incident_id, "outbox_id": outbox_id,
+            "recipient": settings["recipient"], "sent_at": sent_at,
+            "message": "Complaint emailed to Rajasthan Sampark. Their team will "
+                       "register it from the email; for status, call 181."}
 
 @app.get("/api/v1/grievances/{grievance_id}/pdf")
 def grievance_pdf(grievance_id: int):

@@ -58,7 +58,7 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  f_search2:"Search",f_status2:"Status",th_incident:"Incident",th_cat:"Category",th_pri:"Priority",
  th_reports:"Reports",th_status:"Status",th_update:"Update status",
  footer1:"Space-to-Street Conservation Intelligence for Udaipur.",
- footer2:"Complaints are prepared for one-tap sending to Rajasthan Sampark (WhatsApp / 181 / portal) — you tap send; this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.",
+ footer2:"File with Rajasthan Sampark your way: WhatsApp (fastest, from your number), call 181 (talk now), or automated email (no effort, slower — their team enters it). No instant complaint number is promised. AI output is an observation aid, not a safety certificate.",
  // dynamic
  need_photo:"Please add a photograph first — it is the evidence.",photo_big:"Photo is larger than 10 MB. Please choose a smaller image.",
  need_loc:"Add a location: pick a site, use GPS, or enter coordinates.",
@@ -75,8 +75,27 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  mode_gemini:"Analyzed with Gemini",mode_offline:"Offline heuristic mode — Gemini not configured; treat as provisional",
  demo_record:"Demo record",report_id:"Report ID",incident_id:"Incident ID",
  gen_grievance:"Prepare my complaint",view_map:"View on map",
- grievance_h:"Your complaint is ready — send it in one tap",
- grievance_note:"DHAROHAR prepares the complaint; one tap takes it to Rajasthan Sampark. Nothing is sent automatically — you tap send yourself in WhatsApp.",
+ grievance_h:"Your complaint is ready — choose how to file it",
+ grievance_note:"Three ways to reach Rajasthan Sampark. Pick speed or zero effort — each label below says honestly how fast it is.",
+ choose_channel:"Filing options — fastest first",
+ ch_wa_t:"WhatsApp — Fastest",ch_wa_p:"Sampark chatbot, from your own number, right now. Photo and complaint go together; you tap send.",
+ ch_call_t:"Call 181 — Talk now",ch_call_p:"Speak to the Sampark helpline directly. The complaint text below is your script.",
+ ch_email_t:"Automated email — Automatic but slower",ch_email_p:"We email the complaint with photo and PDF to rajsampark@rajasthan.gov.in for you. Their team enters it manually, so it is slower and there is no instant complaint number.",
+ send_sampark:"Send to Rajasthan Sampark",
+ your_name:"Your name",your_mobile:"Mobile number (10 digits)",
+ your_email_opt:"Email (optional — copy of the complaint)",
+ consent_label:"I agree that DHAROHAR may email this complaint to Rajasthan Sampark on my behalf, with my name and mobile number.",
+ send_now:"Send complaint now",sending:"Sending complaint…",
+ sent_h:"Complaint sent to Rajasthan Sampark ✓",
+ sent_p:"Sent by email at {time}. The Sampark team will register it from the email — this takes longer than WhatsApp. For status, call 181.",
+ queued_h:"Complaint is ready, email setup is pending",
+ queued_p:"Email sending is not set up on the server yet, so this has NOT been sent. Your complaint is saved. Use the mail link below, WhatsApp (fastest), or call 181.",
+ mailto_btn:"Open in my mail app",
+ already_h:"Already sent ✓",
+ already_p:"This complaint was already emailed to Rajasthan Sampark from this mobile number. For status, call 181.",
+ failed_h:"Email could not be sent",
+ failed_p:"Your complaint is saved but the email did not go. Use the mail link below, WhatsApp (fastest), or call 181.",
+ fill_fields:"Please fill name, a valid 10-digit mobile, and tick the consent box.",
  share_photo:"Send with photo on WhatsApp",share_text:"Share complaint",
  share_note:"Your phone's share sheet opens with the photo and complaint attached. Choose WhatsApp, then the Rajasthan Sampark chat (94610 67924), and tap send. No PDF upload, no re-typing.",
  share_note_nophoto:"Your phone's share sheet opens with the complaint text. Choose WhatsApp, then the Rajasthan Sampark chat (94610 67924), and tap send.",
@@ -153,7 +172,7 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  f_search2:"खोजें",f_status2:"स्थिति",th_incident:"घटना",th_cat:"श्रेणी",th_pri:"प्राथमिकता",
  th_reports:"रिपोर्ट",th_status:"स्थिति",th_update:"स्थिति अपडेट करें",
  footer1:"उदयपुर के लिए अंतरिक्ष-से-सड़क संरक्षण बुद्धिमत्ता।",
- footer2:"शिकायतें राजस्थान संपर्क को एक टैप में भेजने हेतु तैयार होती हैं (WhatsApp / 181 / पोर्टल) — भेजना आप दबाते हैं; यह ऐप स्वतः सरकारी जमा का दावा नहीं करता। AI आउटपुट अवलोकन सहायता है, सुरक्षा प्रमाणपत्र नहीं।",
+ footer2:"राजस्थान संपर्क में शिकायत अपने तरीके से दर्ज करें: WhatsApp (सबसे तेज़, आपके नंबर से), 181 पर कॉल (तुरंत बात), या स्वतः ईमेल (बिना मेहनत, लेकिन धीमा — उनकी टीम दर्ज करती है)। तुरंत शिकायत संख्या का वादा नहीं। AI आउटपुट अवलोकन सहायता है, सुरक्षा प्रमाणपत्र नहीं।",
  need_photo:"कृपया पहले फ़ोटो जोड़ें — यही प्रमाण है।",photo_big:"फ़ोटो 10 MB से बड़ी है। कृपया छोटी छवि चुनें।",
  need_loc:"स्थान जोड़ें: स्थल चुनें, GPS उपयोग करें, या निर्देशांक लिखें।",
  gps_ok:"GPS स्थान सेट हुआ",gps_denied:"स्थान अनुमति अस्वीकृत — स्थल चुनें या निर्देशांक लिखें।",
@@ -169,8 +188,27 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  mode_gemini:"Gemini से विश्लेषण",mode_offline:"ऑफ़लाइन ह्यूरिस्टिक मोड — Gemini कॉन्फ़िगर नहीं; अस्थायी मानें",
  demo_record:"डेमो रिकॉर्ड",report_id:"रिपोर्ट ID",incident_id:"घटना ID",
  gen_grievance:"मेरी शिकायत तैयार करें",view_map:"मानचित्र पर देखें",
- grievance_h:"आपकी शिकायत तैयार है — एक टैप में भेजें",
- grievance_note:"धरोहर शिकायत तैयार करता है, एक टैप में राजस्थान संपर्क तक। कुछ भी स्वतः नहीं भेजा जाता — WhatsApp में भेजना आपको ही दबाना है।",
+ grievance_h:"आपकी शिकायत तैयार है — दर्ज करने का तरीका चुनें",
+ grievance_note:"राजस्थान संपर्क तक पहुँचने के तीन तरीके। गति चुनें या बिना मेहनत — हर विकल्प के साथ ईमानदारी से लिखा है कि वह कितना तेज़ है।",
+ choose_channel:"शिकायत दर्ज करने के विकल्प — सबसे तेज़ पहले",
+ ch_wa_t:"WhatsApp — सबसे तेज़",ch_wa_p:"संपर्क चैटबॉट, आपके अपने नंबर से, अभी। फ़ोटो और शिकायत साथ जाती है; भेजना आप दबाते हैं।",
+ ch_call_t:"181 पर कॉल — तुरंत बात",ch_call_p:"संपर्क हेल्पलाइन से सीधे बात करें। नीचे का शिकायत पाठ ही आपकी स्क्रिप्ट है।",
+ ch_email_t:"स्वतः ईमेल — Automatic, लेकिन धीमा",ch_email_p:"हम शिकायत फ़ोटो और PDF सहित rajsampark@rajasthan.gov.in पर ईमेल कर देते हैं। उनकी टीम उसे हाथ से दर्ज करती है, इसलिए यह धीमा है और तुरंत शिकायत संख्या नहीं मिलती।",
+ send_sampark:"राजस्थान संपर्क को भेजें",
+ your_name:"आपका नाम",your_mobile:"मोबाइल नंबर (10 अंक)",
+ your_email_opt:"ईमेल (वैकल्पिक — शिकायत की प्रति के लिए)",
+ consent_label:"मैं सहमत हूँ कि धरोहर मेरी ओर से यह शिकायत मेरे नाम और मोबाइल नंबर सहित राजस्थान संपर्क को ईमेल करे।",
+ send_now:"शिकायत अभी भेजें",sending:"शिकायत भेजी जा रही है…",
+ sent_h:"शिकायत राजस्थान संपर्क को भेज दी गई ✓",
+ sent_p:"ईमेल {time} पर भेजा गया। संपर्क टीम ईमेल से शिकायत दर्ज करेगी — इसमें WhatsApp से ज़्यादा समय लगता है। स्थिति जानने के लिए 181 पर कॉल करें।",
+ queued_h:"शिकायत तैयार है, ईमेल सेटअप बाकी है",
+ queued_p:"सर्वर पर ईमेल भेजना अभी सेट नहीं है, इसलिए यह शिकायत भेजी नहीं गई है। आपकी शिकायत सहेज ली गई है। नीचे का मेल लिंक, WhatsApp (सबसे तेज़) या 181 कॉल उपयोग करें।",
+ mailto_btn:"मेरे मेल ऐप में खोलें",
+ already_h:"पहले ही भेजी जा चुकी है ✓",
+ already_p:"यह शिकायत इस मोबाइल नंबर से राजस्थान संपर्क को पहले ही ईमेल की जा चुकी है। स्थिति जानने के लिए 181 पर कॉल करें।",
+ failed_h:"ईमेल नहीं भेजा जा सका",
+ failed_p:"आपकी शिकायत सहेजी गई है, लेकिन ईमेल नहीं गया। नीचे का मेल लिंक, WhatsApp (सबसे तेज़) या 181 कॉल उपयोग करें।",
+ fill_fields:"कृपया नाम, सही 10-अंक मोबाइल भरें और सहमति बॉक्स पर टिक करें।",
  share_photo:"फ़ोटो के साथ WhatsApp पर भेजें",share_text:"शिकायत साझा करें",
  share_note:"फ़ोन की शेयर शीट फ़ोटो और शिकायत के साथ खुलेगी। WhatsApp चुनें, फिर राजस्थान संपर्क चैट (94610 67924), और भेजें दबाएँ। PDF अपलोड नहीं, दोबारा लिखना नहीं।",
  share_note_nophoto:"फ़ोन की शेयर शीट शिकायत पाठ के साथ खुलेगी। WhatsApp चुनें, फिर राजस्थान संपर्क चैट (94610 67924), और भेजें दबाएँ।",
@@ -518,10 +556,10 @@ async function generateGrievance(incidentId, out){
     const g = await api("/api/v1/grievances/generate",{method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({incident_id:incidentId, language:lang})});
-    renderGrievance(g, out);
+    renderGrievance(g, out, incidentId);
   }catch(err){ showError(out, err, ()=>generateGrievance(incidentId,out)); }
 }
-function renderGrievance(g, out){
+function renderGrievance(g, out, incidentId){
   const hi = pick(g,["hindi_draft","draft_hi","hindi","description_hi"],"");
   const en = pick(g,["english_draft","draft_en","english","description_en"],"");
   const gid = pick(g,["id","grievance_id"]);
@@ -535,19 +573,45 @@ function renderGrievance(g, out){
   const canShareFiles = !!(photoFile && navigator.share && navigator.canShare
     && navigator.canShare({files:[photoFile]}));
   const canShare = !!navigator.share;
+  const incId = incidentId || g.incident_id || null;
   out.innerHTML = `<h3>${esc(t("grievance_h"))}</h3>
    <p class="hint">${esc(t("grievance_note"))}</p>
    ${pick(g,["recommended_department","department"])?`<p><b>${esc(t("dept"))}:</b> ${esc(pick(g,["recommended_department","department"]))}</p>`:""}
+   <h4>${esc(t("choose_channel"))}</h4>
+   <div class="channel-grid">
+     <div class="channel-card fastest">
+       <b>${esc(t("ch_wa_t"))}</b><p class="hint">${esc(t("ch_wa_p"))}</p>
+       <div class="row wrap">
+         ${canShare?`<button class="btn primary" id="${uid}-share">${esc(t(canShareFiles?"share_photo":"share_text"))}</button>`:""}
+         ${wa?`<a class="btn ${canShare?"secondary":"primary"}" id="${uid}-wa" href="${esc(wa)}" target="_blank" rel="noopener">${esc(t("wa_send"))}</a>`:""}
+       </div>
+       ${canShare?`<p class="hint">${esc(t(canShareFiles?"share_note":"share_note_nophoto"))}</p>`:`<p class="hint">${esc(t("wa_note"))}</p>`}
+     </div>
+     <div class="channel-card">
+       <b>${esc(t("ch_call_t"))}</b><p class="hint">${esc(t("ch_call_p"))}</p>
+       <div class="row wrap"><a class="btn secondary" href="tel:181">${esc(t("call_181"))}</a></div>
+     </div>
+     <div class="channel-card">
+       <b>${esc(t("ch_email_t"))}</b><p class="hint">${esc(t("ch_email_p"))}</p>
+       <div class="row wrap">
+         <button class="btn secondary" id="${uid}-email-open" ${incId?"":"disabled"}>${esc(t("send_sampark"))}</button>
+       </div>
+       <form id="${uid}-email-form" class="sampark-form" hidden>
+         <label>${esc(t("your_name"))}<input id="${uid}-name" type="text" autocomplete="name" maxlength="80"></label>
+         <label>${esc(t("your_mobile"))}<input id="${uid}-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13"></label>
+         <label>${esc(t("your_email_opt"))}<input id="${uid}-email" type="email" autocomplete="email"></label>
+         <label class="consent"><input id="${uid}-consent" type="checkbox"> ${esc(t("consent_label"))}</label>
+         <p class="hint" id="${uid}-form-msg" role="alert"></p>
+         <button class="btn primary" type="submit" id="${uid}-email-send">${esc(t("send_now"))}</button>
+       </form>
+       <div id="${uid}-email-out" aria-live="polite"></div>
+     </div>
+   </div>
    <label for="${uid}-text">${esc(t("complaint_ready"))}</label>
    <textarea id="${uid}-text" ${lang==="hi"?'lang="hi"':""} rows="6">${esc(complaint)}</textarea>
    <div class="row wrap">
-     ${canShare?`<button class="btn primary" id="${uid}-share">${esc(t(canShareFiles?"share_photo":"share_text"))}</button>`:""}
-     ${wa?`<a class="btn ${canShare?"secondary":"primary"}" id="${uid}-wa" href="${esc(wa)}" target="_blank" rel="noopener">${esc(t("wa_send"))}</a>`:""}
-     <a class="btn secondary" href="tel:181">${esc(t("call_181"))}</a>
      <button class="btn secondary" data-copy="${uid}-text">${esc(t("copy_complaint"))}</button>
    </div>
-   ${canShare?`<p class="hint">${esc(t(canShareFiles?"share_note":"share_note_nophoto"))}</p>`:""}
-   <p class="hint">${esc(t("wa_note"))}</p>
    <details><summary>${esc(t("call_script_h"))}</summary><p ${lang==="hi"?'lang="hi"':""}>${esc(complaint)}</p></details>
    <div class="grievance-grid">
      <div><label for="${uid}-hi">${esc(t("hindi_draft"))}</label>
@@ -575,6 +639,46 @@ function renderGrievance(g, out){
   });
   if(ta && waBtn) ta.addEventListener("input", ()=>{
     waBtn.href="https://wa.me/919461067924?text="+encodeURIComponent(ta.value); });
+  const emailOpen=document.getElementById(uid+"-email-open"),
+        emailForm=document.getElementById(uid+"-email-form"),
+        emailOut=document.getElementById(uid+"-email-out");
+  if(emailOpen && emailForm) emailOpen.addEventListener("click", ()=>{
+    emailForm.hidden=!emailForm.hidden;
+    if(!emailForm.hidden) document.getElementById(uid+"-name").focus();
+  });
+  if(emailForm) emailForm.addEventListener("submit", async(ev)=>{
+    ev.preventDefault();
+    const name=document.getElementById(uid+"-name").value.trim(),
+          mobile=document.getElementById(uid+"-mobile").value.trim(),
+          email=document.getElementById(uid+"-email").value.trim(),
+          consent=document.getElementById(uid+"-consent").checked,
+          msgEl=document.getElementById(uid+"-form-msg"),
+          sendBtn=document.getElementById(uid+"-email-send");
+    if(name.length<2 || !/^[6-9]\d{9}$/.test(mobile.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"")) || !consent){
+      msgEl.textContent=t("fill_fields"); return;
+    }
+    msgEl.textContent=""; sendBtn.disabled=true; sendBtn.textContent=t("sending");
+    try{
+      const d=await api("/api/v1/grievances/send-to-sampark",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({incident_id:incId,citizen_name:name,citizen_mobile:mobile,
+          citizen_email:email||null,consent:true,language:lang})});
+      const time=d.sent_at?new Date(d.sent_at).toLocaleString(lang==="hi"?"hi-IN":"en-IN"):"";
+      const views={
+        sent:[t("sent_h"),t("sent_p").replace("{time}",time)],
+        already_sent:[t("already_h"),t("already_p")],
+        queued_setup_pending:[t("queued_h"),t("queued_p")],
+        send_failed:[t("failed_h"),t("failed_p")]};
+      const v=views[d.status]||[t("failed_h"),t("failed_p")];
+      emailOut.innerHTML=`<div class="alert ${d.status==="sent"||d.status==="already_sent"?"warn":"error"}" role="status" style="margin:12px 0">
+        <b>${esc(v[0])}</b><p>${esc(v[1])}</p>
+        ${d.mailto_url?`<a class="btn secondary" href="${esc(d.mailto_url)}">${esc(t("mailto_btn"))}</a>`:""}
+        </div>`;
+      if(d.status==="sent"||d.status==="already_sent") emailForm.hidden=true;
+    }catch(err){
+      emailOut.innerHTML=`<div class="alert error" role="alert" style="margin:12px 0"><b>${esc(t("failed_h"))}</b><p>${esc(err.message||"")}</p></div>`;
+    }finally{ sendBtn.disabled=false; sendBtn.textContent=t("send_now"); }
+  });
   $$("[data-copy]",out).forEach(b=>b.addEventListener("click", async()=>{
     const el=document.getElementById(b.dataset.copy);
     try{ await navigator.clipboard.writeText(el.value); const o=b.textContent; b.textContent=t("copied"); setTimeout(()=>b.textContent=o,1600); }
@@ -1076,7 +1180,7 @@ Object.assign(I18N.en,{
   b1:"50 m radius, 24 h window, same category, perceptual-hash match. Uncertain pairs go to human review, never auto-merged.",
   b2:"Severity 35 · environment 25 · heritage 20 · exposure 10 · recurrence 10. Every score explains itself.",
   b3_t:"Then vs. now, aligned.",b3:"ORB + RANSAC homography, SSIM, change regions. Poor alignment returns inconclusive.",
-  b4_t:"One tap to Sampark.",b4:"Complaint prepared in Hindi + English. WhatsApp, 181 call, or copy-paste — you tap send; we never claim auto-submission.",
+  b4_t:"Speed or zero effort — you choose.",b4:"Complaint ready in Hindi + English. WhatsApp is fastest, 181 is talk-now, automated email needs no effort but is slower. Honest labels, no instant-number promise.",
   b5_t:"Scan at the ghat.",b5:"Printed QR opens the report form with the site pre-selected. Repeat photography, zero friction.",
   b6_t:"The lake, measured from orbit.",
   b6:"NDWI surface-water extent across dated observations. Demo values are labelled synthetic until Earth Engine access lands.",
@@ -1103,7 +1207,7 @@ Object.assign(I18N.hi,{
   b1:"50 मीटर दायरा, 24 घंटे, एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं, अपने आप नहीं जुड़ते।",
   b2:"गंभीरता 35 · पर्यावरण 25 · विरासत 20 · प्रभाव 10 · पुनरावृत्ति 10। हर स्कोर खुद को समझाता है।",
   b3_t:"तब बनाम अब, संरेखित।",b3:"ORB + RANSAC होमोग्राफ़ी, SSIM, बदलाव क्षेत्र। खराब संरेखण पर निष्कर्ष नहीं।",
-  b4_t:"एक टैप में संपर्क तक।",b4:"शिकायत हिंदी + अंग्रेज़ी में तैयार। WhatsApp, 181 कॉल या कॉपी-पेस्ट — भेजना आप दबाते हैं; स्वतः जमा का दावा नहीं।",
+  b4_t:"गति या बिना मेहनत — आपकी पसंद।",b4:"शिकायत हिंदी + अंग्रेज़ी में तैयार। WhatsApp सबसे तेज़, 181 पर तुरंत बात, स्वतः ईमेल बिना मेहनत लेकिन धीमा। ईमानदार लेबल, तुरंत संख्या का वादा नहीं।",
   b5_t:"घाट पर स्कैन करें।",b5:"छपा QR स्थल पहले से चुना हुआ रिपोर्ट फ़ॉर्म खोलता है। पुनः फ़ोटोग्राफ़ी, बिना झंझट।",
   b6_t:"झील, कक्षा से मापी गई।",
   b6:"दिनांकित अवलोकनों में NDWI सतह-जल विस्तार। Earth Engine पहुँच तक डेमो मान सिंथेटिक लेबल के साथ हैं।",
@@ -1347,7 +1451,7 @@ Object.assign(I18N.en,{
   pipe3_t:"Duplicate check",pipe3:"Same category within 50 m and 24 h, perceptual-hash match. Uncertain pairs go to human review.",
   pipe4_t:"Priority scoring",pipe4_c:"5 factors",
   pipe4:"Severity, environment, heritage, exposure, recurrence. Every score shows its breakdown.",
-  pipe5_t:"One-tap filing",pipe5:"Complaint prepared for Rajasthan Sampark: WhatsApp, 181, or copy-paste. You tap send yourself.",
+  pipe5_t:"Filing, your way",pipe5:"WhatsApp fastest, call 181 to talk now, or automated email with photo + PDF (slower, team enters it). You choose speed vs effort.",
   settings_h:"Console settings",settings_lang:"Language",
   settings_lang_p:"Interface language for this device.",
   strip_total:"TOTAL INCIDENTS",strip_open:"open",strip_review:"in review",strip_closed:"closed"
@@ -1365,7 +1469,7 @@ Object.assign(I18N.hi,{
   pipe3_t:"डुप्लिकेट जाँच",pipe3:"50 मीटर और 24 घंटे के भीतर एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं।",
   pipe4_t:"प्राथमिकता स्कोर",pipe4_c:"5 कारक",
   pipe4:"गंभीरता, पर्यावरण, विरासत, प्रभाव, पुनरावृत्ति। हर स्कोर अपना विवरण दिखाता है।",
-  pipe5_t:"एक-टैप शिकायत",pipe5:"राजस्थान संपर्क हेतु शिकायत तैयार: WhatsApp, 181 या कॉपी-पेस्ट। भेजना आप स्वयं दबाते हैं।",
+  pipe5_t:"शिकायत, आपके तरीके से",pipe5:"WhatsApp सबसे तेज़, 181 पर तुरंत बात, या फ़ोटो + PDF सहित स्वतः ईमेल (धीमा, टीम दर्ज करती है)। गति या मेहनत — आपकी पसंद।",
   settings_h:"कंसोल सेटिंग्स",settings_lang:"भाषा",
   settings_lang_p:"इस डिवाइस हेतु इंटरफ़ेस भाषा।",
   strip_total:"कुल घटनाएँ",strip_open:"खुली",strip_review:"समीक्षा में",strip_closed:"बंद"
@@ -1517,10 +1621,10 @@ Object.assign(I18N.en,{
   gov_review_2:"Low-confidence or high-severity AI results are flagged for review.",
   gov_review_3:"AI cannot certify water or structural safety, and cannot close incidents.",
   gov_privacy_h:"Privacy & redaction",
-  gov_privacy_1:"Guest reporting: no name, phone or account is collected.",
+  gov_privacy_1:"Guest reporting: no account. Name/mobile are asked only if you choose automated email filing, with your consent, and are never shown in this register.",
   gov_privacy_2:"Citizens are asked to avoid faces and number plates; automatic face/plate blurring is not yet built — flagged honestly.",
   gov_privacy_3:"Exact coordinates are stored for the incident; only the incident location is public, never the reporter.",
-  gov_privacy_4:"Grievances are drafts. You submit them yourself on Rajasthan Sampark — no auto-submission.",
+  gov_privacy_4:"Filing channels are labelled honestly: WhatsApp fastest, 181 talk-now, automated email slower (Sampark team enters it, no instant complaint number).",
   gov_roles_h:"Who can do what",
   gov_role_1:"Citizen — report, view the map and this register, download grievance drafts. No login.",
   gov_role_2:"Reviewer — same public view in this build; review flags are shown on the dashboard.",
@@ -1530,7 +1634,7 @@ Object.assign(I18N.en,{
   audit_empty:"No audit events yet. Actions like new reports and status changes will appear here.",
   act_report_created:"Report created",act_duplicate_merged:"Duplicate merged",
   act_duplicate_needs_review:"Possible duplicate — human review",
-  act_grievance_generated:"Grievance draft generated",act_status_changed:"Status changed",act_status_update:"Status changed",
+  act_grievance_generated:"Grievance draft generated",act_status_changed:"Status changed",act_status_update:"Status changed",act_sampark_email_sent:"Complaint emailed to Sampark",act_sampark_email_queued:"Complaint queued (email setup pending)",act_sampark_email_failed:"Sampark email failed",
   actor_citizen:"citizen",actor_admin:"admin",actor_system:"system",
   gps_label:"GPS",matched_keypoints:"MATCHED KEYPOINTS",ba_slider:"Before and after comparison slider",
   english_word:"English",hindi_word:"हिंदी",
@@ -1592,10 +1696,10 @@ Object.assign(I18N.hi,{
   gov_review_2:"कम-आत्मविश्वास या उच्च-गंभीरता AI परिणाम समीक्षा हेतु चिह्नित होते हैं।",
   gov_review_3:"AI पानी या संरचना की सुरक्षा प्रमाणित नहीं कर सकता, और घटनाएँ बंद नहीं कर सकता।",
   gov_privacy_h:"गोपनीयता और छिपाव",
-  gov_privacy_1:"अतिथि रिपोर्टिंग: नाम, फ़ोन या खाता नहीं लिया जाता।",
+  gov_privacy_1:"अतिथि रिपोर्टिंग: खाता नहीं। नाम/मोबाइल केवल स्वतः ईमेल शिकायत चुनने पर आपकी सहमति से लिया जाता है, और इस रजिस्टर में कभी नहीं दिखता।",
   gov_privacy_2:"नागरिकों से चेहरों और नंबर प्लेट से बचने को कहा जाता है; स्वतः चेहरा/प्लेट धुंधला करना अभी नहीं बना — ईमानदारी से बताया गया है।",
   gov_privacy_3:"घटना के सटीक निर्देशांक संग्रहीत होते हैं; केवल घटना का स्थान सार्वजनिक है, रिपोर्ट करने वाला कभी नहीं।",
-  gov_privacy_4:"शिकायतें ड्राफ़्ट हैं। आप राजस्थान संपर्क पर स्वयं जमा करते हैं — स्वतः जमा नहीं होता।",
+  gov_privacy_4:"शिकायत के तरीके ईमानदारी से लेबल हैं: WhatsApp सबसे तेज़, 181 पर तुरंत बात, स्वतः ईमेल धीमा (संपर्क टीम दर्ज करती है, तुरंत शिकायत संख्या नहीं)।",
   gov_roles_h:"कौन क्या कर सकता है",
   gov_role_1:"नागरिक — रिपोर्ट करें, मानचित्र और यह रजिस्टर देखें, शिकायत ड्राफ़्ट डाउनलोड करें। लॉगिन नहीं।",
   gov_role_2:"समीक्षक — इस संस्करण में वही सार्वजनिक दृश्य; समीक्षा चिह्न डैशबोर्ड पर दिखते हैं।",
@@ -1605,7 +1709,7 @@ Object.assign(I18N.hi,{
   audit_empty:"अभी कोई ऑडिट घटना नहीं। नई रिपोर्ट और स्थिति बदलाव जैसी कार्रवाइयाँ यहाँ दिखेंगी।",
   act_report_created:"रिपोर्ट बनी",act_duplicate_merged:"डुप्लिकेट जुड़ा",
   act_duplicate_needs_review:"संभावित डुप्लिकेट — मानव समीक्षा",
-  act_grievance_generated:"शिकायत ड्राफ़्ट बना",act_status_changed:"स्थिति बदली",act_status_update:"स्थिति बदली",
+  act_grievance_generated:"शिकायत ड्राफ़्ट बना",act_status_changed:"स्थिति बदली",act_status_update:"स्थिति बदली",act_sampark_email_sent:"शिकायत संपर्क को ईमेल हुई",act_sampark_email_queued:"शिकायत कतार में (ईमेल सेटअप बाकी)",act_sampark_email_failed:"संपर्क ईमेल विफल",
   actor_citizen:"नागरिक",actor_admin:"एडमिन",actor_system:"सिस्टम",
   gps_label:"GPS",matched_keypoints:"मिले हुए की-पॉइंट",ba_slider:"पहले और अब की तुलना स्लाइडर",
   english_word:"English",hindi_word:"हिंदी",

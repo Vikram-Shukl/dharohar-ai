@@ -986,3 +986,14 @@ select,input[type="search"],input:not([type="file"]):not([type="checkbox"]){min-
 .field-msg{color:var(--red);font-weight:600;min-height:1.2em}
 
 textarea[id$="-text"]{min-height:150px;padding:14px;border:1px solid var(--line);border-radius:10px;font:inherit;line-height:1.6}
+
+/* Sampark filing channels: fastest first, honest speed labels */
+.channel-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0 18px}
+.channel-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#FCFBF9}
+.channel-card.fastest{border:2px solid var(--coral)}
+.channel-card b{font-size:1.02rem}
+.sampark-form{display:grid;gap:10px;margin-top:12px}
+.sampark-form label{display:grid;gap:4px;font-weight:600}
+.sampark-form input[type="text"],.sampark-form input[type="tel"],.sampark-form input[type="email"]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.sampark-form .consent{display:flex;gap:8px;align-items:flex-start;font-weight:500}
+.sampark-form .consent input{margin-top:4px;width:20px;height:20px;flex:none}
