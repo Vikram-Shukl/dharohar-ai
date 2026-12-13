@@ -74,6 +74,10 @@ def test_comparison_grievance_pdf_resolution(client):
     g = client.post("/api/v1/grievances/generate", json={"incident_id": inc_id}).json()
     assert g["sampark_url"] == "https://sampark.rajasthan.gov.in/"
     assert "महोदय" in g["hindi_draft"] and "Subject" in g["english_draft"]
+    assert g["whatsapp_url_en"].startswith("https://wa.me/919461067924?text=")
+    assert g["whatsapp_url_hi"].startswith("https://wa.me/919461067924?text=")
+    assert len(g["complaint_text_en"]) < 900 and len(g["complaint_text_hi"]) < 900
+    assert g["sampark_helpline"] == "181"
     pdf = client.get(f"/api/v1/grievances/{g['id']}/pdf")
     assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
     res = client.post(f"/api/v1/incidents/{inc_id}/resolution",

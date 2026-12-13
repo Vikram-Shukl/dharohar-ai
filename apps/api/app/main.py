@@ -338,6 +338,8 @@ def generate_grievance(req: GrievanceRequest):
     row = conn.execute("SELECT * FROM incidents WHERE id=?", (req.incident_id,)).fetchone()
     if not row: conn.close(); raise HTTPException(404, "Incident not found.")
     inc = dict(row)
+    site = conn.execute("SELECT name, name_hi FROM sites WHERE id=?",
+                        (inc.get("site_id"),)).fetchone() if inc.get("site_id") else None
     hindi, english = orchestrator.grievance.draft(inc)
     cur = conn.execute("INSERT INTO grievances(incident_id,hindi_draft,english_draft,"
                        "recommended_department,created_at) VALUES (?,?,?,?,?)",
@@ -348,7 +350,9 @@ def generate_grievance(req: GrievanceRequest):
     conn.commit(); conn.close()
     return {"id": gid, "hindi_draft": hindi, "english_draft": english,
             "recommended_department": inc["recommended_department"],
-            "sampark_url": grievance_svc.SAMPARK_URL}
+            "sampark_url": grievance_svc.SAMPARK_URL,
+            **grievance_svc.complaint_text(inc, site["name"] if site else None,
+                                           site["name_hi"] if site else None)}
 
 @app.get("/api/v1/grievances/{grievance_id}/pdf")
 def grievance_pdf(grievance_id: int):

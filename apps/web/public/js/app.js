@@ -58,7 +58,7 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  f_search2:"Search",f_status2:"Status",th_incident:"Incident",th_cat:"Category",th_pri:"Priority",
  th_reports:"Reports",th_status:"Status",th_update:"Update status",
  footer1:"Space-to-Street Conservation Intelligence for Udaipur.",
- footer2:"Grievance drafts are prepared for you to submit yourself on Rajasthan Sampark — this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.",
+ footer2:"Complaints are prepared for one-tap sending to Rajasthan Sampark (WhatsApp / 181 / portal) — you tap send; this app never claims automatic government submission. AI output is an observation aid, not a safety certificate.",
  // dynamic
  need_photo:"Please add a photograph first — it is the evidence.",photo_big:"Photo is larger than 10 MB. Please choose a smaller image.",
  need_loc:"Add a location: pick a site, use GPS, or enter coordinates.",
@@ -74,10 +74,17 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  human_review:"Human review required",no_review:"No mandatory human review flagged",
  mode_gemini:"Analyzed with Gemini",mode_offline:"Offline heuristic mode — Gemini not configured; treat as provisional",
  demo_record:"Demo record",report_id:"Report ID",incident_id:"Incident ID",
- gen_grievance:"Generate grievance draft",view_map:"View on map",
- grievance_h:"Bilingual grievance draft — review and edit before submitting",
- grievance_note:"This draft is not submitted automatically. Copy it or download the PDF, then submit it yourself on Rajasthan Sampark.",
- hindi_draft:"Hindi draft (हिंदी)",english_draft:"English draft",download_pdf:"Download evidence PDF",
+ gen_grievance:"Prepare my complaint",view_map:"View on map",
+ grievance_h:"Your complaint is ready — send it in one tap",
+ grievance_note:"DHAROHAR prepares the complaint; one tap takes it to Rajasthan Sampark. Nothing is sent automatically — you tap send yourself in WhatsApp.",
+ share_photo:"Send with photo on WhatsApp",share_text:"Share complaint",
+ share_note:"Your phone's share sheet opens with the photo and complaint attached. Choose WhatsApp, then the Rajasthan Sampark chat (94610 67924), and tap send. No PDF upload, no re-typing.",
+ share_note_nophoto:"Your phone's share sheet opens with the complaint text. Choose WhatsApp, then the Rajasthan Sampark chat (94610 67924), and tap send.",
+ wa_send:"Send on WhatsApp (Sampark)",wa_note:"Opens WhatsApp to Rajasthan Sampark (94610 67924) with the complaint text ready. Attach your photo in WhatsApp before sending — the link cannot attach it for you.",
+ call_181:"Call 181 (Sampark helpline)",call_script_h:"Read this out on the call:",
+ copy_complaint:"Copy complaint text",copied:"Copied ✓",
+ complaint_ready:"Ready complaint text (edit before sending if you like)",
+ hindi_draft:"Hindi draft (हिंदी)",english_draft:"English draft",download_pdf:"PDF for your record",
  sampark:"Open Rajasthan Sampark portal",copy:"Copy",
  no_incidents:"No incidents match these filters.",reports_word:"reports",status_word:"Status",
  resolution_h:"Resolution evidence",resolution_p:"Upload a new photo from the same viewpoint. AI compares; a human approves closure.",
@@ -146,7 +153,7 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  f_search2:"खोजें",f_status2:"स्थिति",th_incident:"घटना",th_cat:"श्रेणी",th_pri:"प्राथमिकता",
  th_reports:"रिपोर्ट",th_status:"स्थिति",th_update:"स्थिति अपडेट करें",
  footer1:"उदयपुर के लिए अंतरिक्ष-से-सड़क संरक्षण बुद्धिमत्ता।",
- footer2:"शिकायत ड्राफ़्ट राजस्थान संपर्क पर स्वयं जमा करने के लिए तैयार किए जाते हैं — यह ऐप कभी स्वतः सरकारी जमा का दावा नहीं करता। AI आउटपुट अवलोकन सहायता है, सुरक्षा प्रमाणपत्र नहीं।",
+ footer2:"शिकायतें राजस्थान संपर्क को एक टैप में भेजने हेतु तैयार होती हैं (WhatsApp / 181 / पोर्टल) — भेजना आप दबाते हैं; यह ऐप स्वतः सरकारी जमा का दावा नहीं करता। AI आउटपुट अवलोकन सहायता है, सुरक्षा प्रमाणपत्र नहीं।",
  need_photo:"कृपया पहले फ़ोटो जोड़ें — यही प्रमाण है।",photo_big:"फ़ोटो 10 MB से बड़ी है। कृपया छोटी छवि चुनें।",
  need_loc:"स्थान जोड़ें: स्थल चुनें, GPS उपयोग करें, या निर्देशांक लिखें।",
  gps_ok:"GPS स्थान सेट हुआ",gps_denied:"स्थान अनुमति अस्वीकृत — स्थल चुनें या निर्देशांक लिखें।",
@@ -161,10 +168,17 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  human_review:"मानव समीक्षा आवश्यक",no_review:"अनिवार्य मानव समीक्षा चिह्नित नहीं",
  mode_gemini:"Gemini से विश्लेषण",mode_offline:"ऑफ़लाइन ह्यूरिस्टिक मोड — Gemini कॉन्फ़िगर नहीं; अस्थायी मानें",
  demo_record:"डेमो रिकॉर्ड",report_id:"रिपोर्ट ID",incident_id:"घटना ID",
- gen_grievance:"शिकायत ड्राफ़्ट बनाएँ",view_map:"मानचित्र पर देखें",
- grievance_h:"द्विभाषी शिकायत ड्राफ़्ट — जमा करने से पहले जाँचें और संपादित करें",
- grievance_note:"यह ड्राफ़्ट स्वतः जमा नहीं होता। इसे कॉपी करें या PDF डाउनलोड करें, फिर राजस्थान संपर्क पर स्वयं जमा करें।",
- hindi_draft:"हिंदी ड्राफ़्ट",english_draft:"अंग्रेज़ी ड्राफ़्ट",download_pdf:"प्रमाण PDF डाउनलोड करें",
+ gen_grievance:"मेरी शिकायत तैयार करें",view_map:"मानचित्र पर देखें",
+ grievance_h:"आपकी शिकायत तैयार है — एक टैप में भेजें",
+ grievance_note:"धरोहर शिकायत तैयार करता है, एक टैप में राजस्थान संपर्क तक। कुछ भी स्वतः नहीं भेजा जाता — WhatsApp में भेजना आपको ही दबाना है।",
+ share_photo:"फ़ोटो के साथ WhatsApp पर भेजें",share_text:"शिकायत साझा करें",
+ share_note:"फ़ोन की शेयर शीट फ़ोटो और शिकायत के साथ खुलेगी। WhatsApp चुनें, फिर राजस्थान संपर्क चैट (94610 67924), और भेजें दबाएँ। PDF अपलोड नहीं, दोबारा लिखना नहीं।",
+ share_note_nophoto:"फ़ोन की शेयर शीट शिकायत पाठ के साथ खुलेगी। WhatsApp चुनें, फिर राजस्थान संपर्क चैट (94610 67924), और भेजें दबाएँ।",
+ wa_send:"WhatsApp पर भेजें (संपर्क)",wa_note:"राजस्थान संपर्क (94610 67924) का WhatsApp शिकायत पाठ के साथ खुलेगा। भेजने से पहले अपनी फ़ोटो WhatsApp में अलग से लगाएँ — लिंक फ़ोटो नहीं लगा सकता।",
+ call_181:"181 पर कॉल करें (संपर्क हेल्पलाइन)",call_script_h:"कॉल पर यह पढ़कर सुनाएँ:",
+ copy_complaint:"शिकायत पाठ कॉपी करें",copied:"कॉपी हुआ ✓",
+ complaint_ready:"तैयार शिकायत पाठ (चाहें तो भेजने से पहले बदलें)",
+ hindi_draft:"हिंदी ड्राफ़्ट",english_draft:"अंग्रेज़ी ड्राफ़्ट",download_pdf:"रिकॉर्ड के लिए PDF",
  sampark:"राजस्थान संपर्क पोर्टल खोलें",copy:"कॉपी करें",
  no_incidents:"इन फ़िल्टर से कोई घटना मेल नहीं खाती।",reports_word:"रिपोर्ट",status_word:"स्थिति",
  resolution_h:"समाधान प्रमाण",resolution_p:"उसी दृष्टिकोण से नई फ़ोटो अपलोड करें। AI तुलना करता है; बंद करने की स्वीकृति मनुष्य देता है।",
@@ -202,7 +216,7 @@ $("#lang-en").addEventListener("click", () => { lang="en"; applyLang(); rerender
 $("#lang-hi").addEventListener("click", () => { lang="hi"; applyLang(); rerenderDynamic(); });
 
 /* ---------- navigation ---------- */
-const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, audioBlob:null,
+const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, audioBlob:null, lastPhotoFile:null,
   baselineId:null, baselineUrl:null, currentUrl:null, maps:{}, loaded:{} };
 function addTiles(map, fallbackSel){
   const layer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -295,6 +309,7 @@ $("#photo").addEventListener("change", e => {
   if(!f) return;
   if(!f.type.startsWith("image/")){ $("#photo-msg").textContent = t("need_photo"); e.target.value=""; return; }
   if(f.size > 10*1024*1024){ $("#photo-msg").textContent = t("photo_big"); e.target.value=""; return; }
+  state.lastPhotoFile = f;
   const img = $("#photo-preview"); img.src = URL.createObjectURL(f); img.alt = f.name;
   img.classList.remove("hidden"); $("#photo-empty").classList.add("hidden");
 });
@@ -415,6 +430,7 @@ function isDemo(o){ return o.is_demo===true || String(pick(o,["source_type","dat
 $("#report-form").addEventListener("submit", async e => {
   e.preventDefault();
   const photo = $("#photo").files[0];
+  if(photo) state.lastPhotoFile = photo;
   if(!photo){ const pm=$("#photo-msg"); pm.textContent=t("need_photo"); pm.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   const lat=num($("#lat").value), lng=num($("#lng").value), siteId=$("#site-select").value;
   if(!siteId && (lat===null||lng===null)){ const gs=$("#gps-status"); gs.textContent=t("need_loc"); gs.scrollIntoView({behavior:"smooth",block:"center"}); return; }
@@ -511,25 +527,58 @@ function renderGrievance(g, out){
   const gid = pick(g,["id","grievance_id"]);
   const pdf = pick(g,["pdf_url","pdf"]) || (gid ? `/api/v1/grievances/${gid}/pdf` : null);
   const sampark = pick(g,["sampark_url","portal_url"]) || "https://sampark.rajasthan.gov.in/";
+  const complaint = (lang==="hi" ? g.complaint_text_hi : g.complaint_text_en) || "";
+  const wa = (lang==="hi" ? g.whatsapp_url_hi : g.whatsapp_url_en)
+    || (complaint ? "https://wa.me/919461067924?text="+encodeURIComponent(complaint) : null);
+  const uid = "gr-" + Math.random().toString(36).slice(2,8);
+  const photoFile = state.lastPhotoFile || null;
+  const canShareFiles = !!(photoFile && navigator.share && navigator.canShare
+    && navigator.canShare({files:[photoFile]}));
+  const canShare = !!navigator.share;
   out.innerHTML = `<h3>${esc(t("grievance_h"))}</h3>
    <p class="hint">${esc(t("grievance_note"))}</p>
    ${pick(g,["recommended_department","department"])?`<p><b>${esc(t("dept"))}:</b> ${esc(pick(g,["recommended_department","department"]))}</p>`:""}
+   <label for="${uid}-text">${esc(t("complaint_ready"))}</label>
+   <textarea id="${uid}-text" ${lang==="hi"?'lang="hi"':""} rows="6">${esc(complaint)}</textarea>
+   <div class="row wrap">
+     ${canShare?`<button class="btn primary" id="${uid}-share">${esc(t(canShareFiles?"share_photo":"share_text"))}</button>`:""}
+     ${wa?`<a class="btn ${canShare?"secondary":"primary"}" id="${uid}-wa" href="${esc(wa)}" target="_blank" rel="noopener">${esc(t("wa_send"))}</a>`:""}
+     <a class="btn secondary" href="tel:181">${esc(t("call_181"))}</a>
+     <button class="btn secondary" data-copy="${uid}-text">${esc(t("copy_complaint"))}</button>
+   </div>
+   ${canShare?`<p class="hint">${esc(t(canShareFiles?"share_note":"share_note_nophoto"))}</p>`:""}
+   <p class="hint">${esc(t("wa_note"))}</p>
+   <details><summary>${esc(t("call_script_h"))}</summary><p ${lang==="hi"?'lang="hi"':""}>${esc(complaint)}</p></details>
    <div class="grievance-grid">
-     <div><label for="gr-hi">${esc(t("hindi_draft"))}</label>
-       <textarea id="gr-hi" lang="hi">${esc(hi)}</textarea>
-       <button class="btn secondary" data-copy="gr-hi">${esc(t("copy"))}</button></div>
-     <div><label for="gr-en">${esc(t("english_draft"))}</label>
-       <textarea id="gr-en">${esc(en)}</textarea>
-       <button class="btn secondary" data-copy="gr-en">${esc(t("copy"))}</button></div>
+     <div><label for="${uid}-hi">${esc(t("hindi_draft"))}</label>
+       <textarea id="${uid}-hi" lang="hi">${esc(hi)}</textarea>
+       <button class="btn secondary" data-copy="${uid}-hi">${esc(t("copy"))}</button></div>
+     <div><label for="${uid}-en">${esc(t("english_draft"))}</label>
+       <textarea id="${uid}-en">${esc(en)}</textarea>
+       <button class="btn secondary" data-copy="${uid}-en">${esc(t("copy"))}</button></div>
    </div>
    <div class="row wrap">
-     ${pdf?`<a class="btn primary" href="${esc(pdf)}" download target="_blank" rel="noopener">${esc(t("download_pdf"))}</a>`:""}
+     ${pdf?`<a class="btn secondary" href="${esc(pdf)}" download target="_blank" rel="noopener">${esc(t("download_pdf"))}</a>`:""}
      <a class="btn secondary" href="${esc(sampark)}" target="_blank" rel="noopener">${esc(t("sampark"))}</a>
    </div>`;
+  const ta=document.getElementById(uid+"-text"), waBtn=document.getElementById(uid+"-wa");
+  const shareBtn=document.getElementById(uid+"-share");
+  if(shareBtn) shareBtn.addEventListener("click", async()=>{
+    const text=ta?ta.value:complaint;
+    try{
+      if(canShareFiles) await navigator.share({files:[photoFile], text, title:t("grievance_h")});
+      else await navigator.share({text, title:t("grievance_h")});
+    }catch(e){
+      if(e && e.name==="AbortError") return; /* user closed share sheet */
+      if(waBtn) window.open(waBtn.href,"_blank","noopener");
+    }
+  });
+  if(ta && waBtn) ta.addEventListener("input", ()=>{
+    waBtn.href="https://wa.me/919461067924?text="+encodeURIComponent(ta.value); });
   $$("[data-copy]",out).forEach(b=>b.addEventListener("click", async()=>{
-    const ta=document.getElementById(b.dataset.copy);
-    try{ await navigator.clipboard.writeText(ta.value); b.textContent="✓"; }
-    catch(e){ ta.select(); document.execCommand("copy"); }
+    const el=document.getElementById(b.dataset.copy);
+    try{ await navigator.clipboard.writeText(el.value); const o=b.textContent; b.textContent=t("copied"); setTimeout(()=>b.textContent=o,1600); }
+    catch(e){ el.select(); document.execCommand("copy"); }
   }));
 }
 
@@ -1027,7 +1076,7 @@ Object.assign(I18N.en,{
   b1:"50 m radius, 24 h window, same category, perceptual-hash match. Uncertain pairs go to human review, never auto-merged.",
   b2:"Severity 35 · environment 25 · heritage 20 · exposure 10 · recurrence 10. Every score explains itself.",
   b3_t:"Then vs. now, aligned.",b3:"ORB + RANSAC homography, SSIM, change regions. Poor alignment returns inconclusive.",
-  b4_t:"Hindi + English, PDF-ready.",b4:"Draft prepared for Rajasthan Sampark. You submit it; we never claim auto-submission.",
+  b4_t:"One tap to Sampark.",b4:"Complaint prepared in Hindi + English. WhatsApp, 181 call, or copy-paste — you tap send; we never claim auto-submission.",
   b5_t:"Scan at the ghat.",b5:"Printed QR opens the report form with the site pre-selected. Repeat photography, zero friction.",
   b6_t:"The lake, measured from orbit.",
   b6:"NDWI surface-water extent across dated observations. Demo values are labelled synthetic until Earth Engine access lands.",
@@ -1054,7 +1103,7 @@ Object.assign(I18N.hi,{
   b1:"50 मीटर दायरा, 24 घंटे, एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं, अपने आप नहीं जुड़ते।",
   b2:"गंभीरता 35 · पर्यावरण 25 · विरासत 20 · प्रभाव 10 · पुनरावृत्ति 10। हर स्कोर खुद को समझाता है।",
   b3_t:"तब बनाम अब, संरेखित।",b3:"ORB + RANSAC होमोग्राफ़ी, SSIM, बदलाव क्षेत्र। खराब संरेखण पर निष्कर्ष नहीं।",
-  b4_t:"हिंदी + अंग्रेज़ी, PDF तैयार।",b4:"राजस्थान संपर्क के लिए ड्राफ़्ट तैयार। आप जमा करते हैं; हम स्वतः जमा का दावा नहीं करते।",
+  b4_t:"एक टैप में संपर्क तक।",b4:"शिकायत हिंदी + अंग्रेज़ी में तैयार। WhatsApp, 181 कॉल या कॉपी-पेस्ट — भेजना आप दबाते हैं; स्वतः जमा का दावा नहीं।",
   b5_t:"घाट पर स्कैन करें।",b5:"छपा QR स्थल पहले से चुना हुआ रिपोर्ट फ़ॉर्म खोलता है। पुनः फ़ोटोग्राफ़ी, बिना झंझट।",
   b6_t:"झील, कक्षा से मापी गई।",
   b6:"दिनांकित अवलोकनों में NDWI सतह-जल विस्तार। Earth Engine पहुँच तक डेमो मान सिंथेटिक लेबल के साथ हैं।",
@@ -1298,7 +1347,7 @@ Object.assign(I18N.en,{
   pipe3_t:"Duplicate check",pipe3:"Same category within 50 m and 24 h, perceptual-hash match. Uncertain pairs go to human review.",
   pipe4_t:"Priority scoring",pipe4_c:"5 factors",
   pipe4:"Severity, environment, heritage, exposure, recurrence. Every score shows its breakdown.",
-  pipe5_t:"Grievance draft",pipe5:"Bilingual draft prepared for Rajasthan Sampark. You submit it yourself.",
+  pipe5_t:"One-tap filing",pipe5:"Complaint prepared for Rajasthan Sampark: WhatsApp, 181, or copy-paste. You tap send yourself.",
   settings_h:"Console settings",settings_lang:"Language",
   settings_lang_p:"Interface language for this device.",
   strip_total:"TOTAL INCIDENTS",strip_open:"open",strip_review:"in review",strip_closed:"closed"
@@ -1316,7 +1365,7 @@ Object.assign(I18N.hi,{
   pipe3_t:"डुप्लिकेट जाँच",pipe3:"50 मीटर और 24 घंटे के भीतर एक ही श्रेणी, परसेप्चुअल-हैश मिलान। अनिश्चित जोड़े मानव समीक्षा में जाते हैं।",
   pipe4_t:"प्राथमिकता स्कोर",pipe4_c:"5 कारक",
   pipe4:"गंभीरता, पर्यावरण, विरासत, प्रभाव, पुनरावृत्ति। हर स्कोर अपना विवरण दिखाता है।",
-  pipe5_t:"शिकायत ड्राफ़्ट",pipe5:"राजस्थान संपर्क हेतु द्विभाषी ड्राफ़्ट तैयार। आप स्वयं जमा करते हैं।",
+  pipe5_t:"एक-टैप शिकायत",pipe5:"राजस्थान संपर्क हेतु शिकायत तैयार: WhatsApp, 181 या कॉपी-पेस्ट। भेजना आप स्वयं दबाते हैं।",
   settings_h:"कंसोल सेटिंग्स",settings_lang:"भाषा",
   settings_lang_p:"इस डिवाइस हेतु इंटरफ़ेस भाषा।",
   strip_total:"कुल घटनाएँ",strip_open:"खुली",strip_review:"समीक्षा में",strip_closed:"बंद"

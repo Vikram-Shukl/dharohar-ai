@@ -96,3 +96,25 @@ def test_gemini_payload_fast_and_downscaled():
     assert gc["maxOutputTokens"] == 1024
     sent = _b64.b64decode(p["contents"][0]["parts"][1]["inline_data"]["data"])
     assert max(_Image.open(_io.BytesIO(sent)).size) <= 1024
+
+def test_one_tap_complaint_text_and_whatsapp_link():
+    from urllib.parse import unquote
+    from app.services.grievance import complaint_text
+    inc = {"id": 42, "category": "garbage_dumping", "lat": 24.5793, "lng": 73.6837,
+           "priority_score": 62.2, "priority_label": "medium", "report_count": 3,
+           "recommended_department": "Udaipur Municipal Corporation",
+           "description_en": "Plastic waste near the ghat steps.",
+           "description_hi": "घाट की सीढ़ियों के पास प्लास्टिक कचरा है।",
+           "created_at": "2026-12-13T10:00:00+00:00"}
+    out = complaint_text(inc, "Gangaur Ghat", "गंगौर घाट")
+    for key in ("complaint_text_en", "complaint_text_hi"):
+        assert len(out[key]) < 900
+        assert "24.57930" in out[key] and "google.com/maps?q=24.57930,73.68370" in out[key]
+        assert "#42" in out[key] and "62/100" in out[key] and "2026-12-13" in out[key]
+    assert "Gangaur Ghat" in out["complaint_text_en"]
+    assert "गंगौर घाट" in out["complaint_text_hi"]
+    for lang in ("en", "hi"):
+        url = out[f"whatsapp_url_{lang}"]
+        assert url.startswith("https://wa.me/919461067924?text=")
+        assert unquote(url.split("?text=", 1)[1]) == out[f"complaint_text_{lang}"]
+    assert out["sampark_helpline"] == "181"

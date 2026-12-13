@@ -4,6 +4,44 @@ import io, os
 from pathlib import Path
 
 SAMPARK_URL = "https://sampark.rajasthan.gov.in/"
+# Official Rajasthan Sampark WhatsApp number, as published on sampark.rajasthan.gov.in
+SAMPARK_WHATSAPP = "919461067924"
+SAMPARK_HELPLINE = "181"
+
+def complaint_text(incident: dict, site_name: str | None = None,
+                   site_name_hi: str | None = None) -> dict:
+    """Short ready-to-send complaint (EN+HI, <900 chars) for one-tap filing:
+    WhatsApp to Sampark, reading out on 181, or pasting into the portal.
+    The citizen taps send themselves; nothing is auto-submitted."""
+    from urllib.parse import quote
+    cat = incident["category"].replace("_", " ")
+    lat, lng = incident["lat"], incident["lng"]
+    maps = f"https://www.google.com/maps?q={lat:.5f},{lng:.5f}"
+    date = (incident.get("created_at") or "")[:10]
+    place_en = f"{site_name}, Udaipur" if site_name else "Udaipur"
+    place_hi = f"{site_name_hi or site_name}, उदयपुर" if (site_name_hi or site_name) else "उदयपुर"
+    desc_en = (incident.get("description_en") or "").strip()
+    desc_hi = (incident.get("description_hi") or "").strip()
+    if len(desc_en) > 280: desc_en = desc_en[:277] + "..."
+    if len(desc_hi) > 280: desc_hi = desc_hi[:277] + "..."
+    en = (f"Complaint (Rajasthan Sampark): {cat} at {place_en}.\n"
+          f"Location: {lat:.5f}, {lng:.5f} {maps}\n"
+          f"Priority: {incident['priority_score']:.0f}/100 ({incident['priority_label']}), "
+          f"{incident['report_count']} citizen report(s). Date: {date}.\n"
+          + (f"Observation: {desc_en}\n" if desc_en else "")
+          + f"Department: {incident['recommended_department']}. "
+          f"Please inspect and take action. (DHAROHAR AI incident #{incident['id']}; photo attached separately.)")
+    hi = (f"शिकायत (राजस्थान संपर्क): {place_hi} में समस्या दर्ज है।\n"
+          f"स्थान: {lat:.5f}, {lng:.5f} {maps}\n"
+          f"प्राथमिकता: {incident['priority_score']:.0f}/100 ({incident['priority_label']}), "
+          f"{incident['report_count']} नागरिक रिपोर्ट। दिनांक: {date}।\n"
+          + (f"विवरण: {desc_hi}\n" if desc_hi else "")
+          + f"विभाग: {incident['recommended_department']}। "
+          f"कृपया निरीक्षण कर कार्यवाही करें। (धरोहर AI घटना #{incident['id']}; फ़ोटो अलग से संलग्न है।)")
+    return {"complaint_text_en": en, "complaint_text_hi": hi,
+            "whatsapp_url_en": f"https://wa.me/{SAMPARK_WHATSAPP}?text={quote(en)}",
+            "whatsapp_url_hi": f"https://wa.me/{SAMPARK_WHATSAPP}?text={quote(hi)}",
+            "sampark_whatsapp": SAMPARK_WHATSAPP, "sampark_helpline": SAMPARK_HELPLINE}
 
 def drafts(incident: dict):
     cat = incident["category"].replace("_", " ")
@@ -16,9 +54,8 @@ def drafts(incident: dict):
           f"({incident['priority_label']}), based on visible severity, environmental impact, heritage "
           f"significance, public exposure and recurrence. {incident['report_count']} citizen report(s) "
           f"support this incident.\n\nYou are requested to inspect the location, take appropriate "
-          f"conservation/cleaning action, and update the status. Evidence photographs are attached in "
-          f"the PDF package. This draft was prepared with AI assistance and reviewed by the citizen "
-          f"before submission through the Rajasthan Sampark portal.\n\nYours faithfully,\n"
+          f"conservation/cleaning action, and update the status. An evidence photograph was recorded with this report. This complaint was prepared with AI "
+          f"assistance and reviewed by the citizen before sending to Rajasthan Sampark.\n\nYours faithfully,\n"
           f"A concerned citizen of Udaipur\nDate: {incident['created_at'][:10]}")
     hi = (f"सेवा में,\n{incident['recommended_department']}\n\n"
           f"विषय: उदयपुर में दर्ज समस्या पर कार्यवाही हेतु निवेदन (धरोहर AI घटना #{incident['id']})\n\n"
@@ -28,8 +65,8 @@ def drafts(incident: dict):
           f"घटना की प्राथमिकता {incident['priority_score']:.0f}/100 ({incident['priority_label']}) है। "
           f"इस घटना के समर्थन में {incident['report_count']} नागरिक सूचना(एँ) दर्ज हैं।\n\n"
           f"आपसे निवेदन है कि स्थान का निरीक्षण कर उचित संरक्षण/सफाई कार्यवाही करें तथा स्थिति अद्यतन करें। "
-          f"साक्ष्य तस्वीरें PDF पैकेज में संलग्न हैं। यह प्रारूप AI सहायता से तैयार किया गया है और नागरिक द्वारा "
-          f"राजस्थान संपर्क पोर्टल पर जमा करने से पहले समीक्षा की गई है।\n\nभवदीय,\nउदयपुर का एक जागरूक नागरिक\n"
+          f"इस रिपोर्ट के साथ साक्ष्य तस्वीर दर्ज है। यह शिकायत AI सहायता से तैयार की गई है और नागरिक द्वारा "
+          f"राजस्थान संपर्क को भेजने से पहले समीक्षा की गई है।\n\nभवदीय,\nउदयपुर का एक जागरूक नागरिक\n"
           f"दिनांक: {incident['created_at'][:10]}")
     return hi, en
 
@@ -79,8 +116,9 @@ def make_pdf(incident: dict, hindi: str, english: str, image_path: str | None) -
         for para in text.split("\n"):
             story.append(Paragraph(escape(para) if para.strip() else "&nbsp;", body))
         story.append(Spacer(1, 5*mm))
-    story.append(Paragraph("Submit manually at Rajasthan Sampark: " + SAMPARK_URL +
-                           ". Dharohar AI does not submit grievances automatically. "
+    story.append(Paragraph("Record copy only. File in one tap from the app: WhatsApp to Rajasthan Sampark "
+                           "(94610 67924), call 181, or paste the complaint text at " + SAMPARK_URL +
+                           ". Dharohar AI does not submit grievances automatically; the citizen taps send. "
                            "Hindi rendering uses Noto Sans Devanagari when available; complex-script "
                            "shaping in ReportLab is basic, verify before submission.", body))
     doc.build(story)
