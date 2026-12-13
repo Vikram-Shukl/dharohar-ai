@@ -72,7 +72,7 @@ en:{skip:"Skip to main content",tagline:"Every Smartphone Becomes a Conservation
  limitations:"Evidence limitations",priority:"Priority score",priority_why:"Why this priority",
  duplicate:"Duplicate check",dept:"Recommended department",action:"Suggested action",
  human_review:"Human review required",no_review:"No mandatory human review flagged",
- mode_gemini:"Analyzed with Gemini",mode_offline:"Offline heuristic mode — Gemini not configured; treat as provisional",
+ mode_gemini:"Analyzed with Gemini",mode_offline:"Offline assessment — Gemini unavailable; treat as provisional",
  demo_record:"Demo record",report_id:"Report ID",incident_id:"Incident ID",
  gen_grievance:"Prepare my complaint",view_map:"View on map",
  grievance_h:"Your complaint is ready — choose how to file it",
@@ -185,7 +185,7 @@ hi:{skip:"मुख्य सामग्री पर जाएँ",tagline:"�
  limitations:"प्रमाण की सीमाएँ",priority:"प्राथमिकता स्कोर",priority_why:"यह प्राथमिकता क्यों",
  duplicate:"डुप्लिकेट जाँच",dept:"अनुशंसित विभाग",action:"सुझाई गई कार्रवाई",
  human_review:"मानव समीक्षा आवश्यक",no_review:"अनिवार्य मानव समीक्षा चिह्नित नहीं",
- mode_gemini:"Gemini से विश्लेषण",mode_offline:"ऑफ़लाइन ह्यूरिस्टिक मोड — Gemini कॉन्फ़िगर नहीं; अस्थायी मानें",
+ mode_gemini:"Gemini से विश्लेषण",mode_offline:"ऑफ़लाइन आकलन — Gemini उपलब्ध नहीं; अस्थायी मानें",
  demo_record:"डेमो रिकॉर्ड",report_id:"रिपोर्ट ID",incident_id:"घटना ID",
  gen_grievance:"मेरी शिकायत तैयार करें",view_map:"मानचित्र पर देखें",
  grievance_h:"आपकी शिकायत तैयार है — दर्ज करने का तरीका चुनें",
@@ -257,8 +257,8 @@ $("#lang-hi").addEventListener("click", () => { lang="hi"; applyLang(); rerender
 const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, audioBlob:null, lastPhotoFile:null,
   baselineId:null, baselineUrl:null, currentUrl:null, maps:{}, loaded:{} };
 function addTiles(map, fallbackSel){
-  const layer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    {attribution:"© OpenStreetMap contributors © CARTO", subdomains:"abcd", maxZoom:20});
+  const layer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {attribution:"© OpenStreetMap contributors", maxZoom:19});
   let errors = 0;
   layer.on("tileerror", () => {
     if(++errors === 4 && fallbackSel){
@@ -459,7 +459,7 @@ function listHtml(v){
 }
 function modeBadge(o){
   const mode = String(pick(o,["analysis_mode","mode","ai_mode","provider"],"")||"").toLowerCase();
-  if(mode.includes("gemini")) return `<span class="badge mode-gemini">${esc(t("mode_gemini"))}</span>`;
+  if(mode.startsWith("gemini")) return `<span class="badge mode-gemini">${esc(t("mode_gemini"))}</span>`;
   if(mode) return `<span class="badge mode-offline">${esc(t("mode_offline"))} (${esc(mode)})</span>`;
   return "";
 }

@@ -134,7 +134,8 @@ def test_heritage_demo_pair_every_site(client):
         assert d["alignment_quality"] >= 0.35 and d["ssim"] is not None
 
 def test_map_tile_headers(client):
-    """OSM/CARTO tiles 403 without Referer; policy must send origin cross-site."""
+    """OSM tiles 403 without Referer; policy must send origin cross-site."""
     r = client.get("/health")
     assert r.headers["referrer-policy"] == "strict-origin-when-cross-origin"
-    assert "basemaps.cartocdn.com" in r.headers["content-security-policy"]
+    assert "tile.openstreetmap.org" in r.headers["content-security-policy"]
+    assert "cartocdn" not in r.headers["content-security-policy"]
