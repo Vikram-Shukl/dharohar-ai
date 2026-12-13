@@ -39,7 +39,7 @@ Architecture and agent workflow: `docs/ARCHITECTURE.md`. Stack: FastAPI + SQLite
 ## Honest status
 | Area | Status |
 |---|---|
-| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **29/29 tests passed** (`docs/QA_REPORT.md`) |
+| Citizen reporting, duplicate/priority engines, map, admin, grievance/PDF, resolution | Implemented; backend/integration QA executed 2026-12-12, **30/30 tests passed** (`docs/QA_REPORT.md`) |
 | Gemini live analysis | **Verified live 2026-12-12** via Secure Vault connector (text + vision + audio report, structured JSON); `GEMINI_API_KEY` route for own machine; labelled heuristic fallback |
 | Satellite NDWI | Script written, **not run** — no Earth Engine credentials; dashboard values are seeded synthetic demo data, labelled as such |
 | Supabase/PostGIS, Google Maps | Schema provided / Leaflet-OSM used; no credentials available |

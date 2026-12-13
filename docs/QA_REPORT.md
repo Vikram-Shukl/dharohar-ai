@@ -115,3 +115,14 @@ Method: webapp-testing (Playwright, anthropics/skills) + systematic-debugging (o
   token; bad coords 422; wrong file type 415; GeoJSON FeatureCollection;
   governance register + audit events include live reports; OSM tile HTTP 200,
   CSP allows tiles (sandbox browser proxy blocks tile images; fallback notice shows).
+## Filing channels + map QA — 2026-12-13 (later)
+- Three filing channels live: WhatsApp photo share (fastest), 181 call with
+  prepared script, automated email (photo + PDF, system sends after name +
+  mobile; `sampark_email_configured: true` on Render; no test email sent to
+  Sampark, as that would be a fake complaint).
+- Map back on OpenStreetMap tiles (CARTO now needs an API key); roads and
+  labels verified in the user's Chrome. One close-up waste sample only,
+  honestly labelled illustrative; live Gemini: garbage_dumping, severity 5,
+  confidence 0.85, priority 64.
+- Tests re-run 2026-12-13: pytest **30/30 passed**. Deck, README and
+  submission package synced to 30/30.

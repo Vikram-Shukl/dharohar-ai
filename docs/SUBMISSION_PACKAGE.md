@@ -2,7 +2,7 @@
 
 Prepared 12 Dec 2026. Three deliverables: GitHub repo, short demo video, pitch deck.
 Status updated 12 Dec 2026: UI v6 (Kole Jain Figma file via official Figma MCP +
-resources collections, Geist/DM Sans); backend tests 29/29; live Gemini VERIFIED
+resources collections, Geist/DM Sans); backend tests 30/30; live Gemini VERIFIED
 (photo + Hindi text, confidence in UI); satellite data labelled synthetic/demo.
 Pitch deck BUILT: docs/pitch-deck/DHAROHAR-AI-pitch-deck.pptx + .pdf (8 slides,
 speaker notes, builder script build_deck.py). GitHub push DONE 12 Dec 2026:
@@ -44,7 +44,7 @@ one idea per slide, real Udaipur photos (credits on slide 8). No stock/AI imager
    now, or automated email (photo + PDF, we send it for you, Sampark team registers it from email so it can take some time, no instant
    parivad number). Honest speed labels on every channel.
    Admin dashboard, lifecycle, resolution verification: AI recommends, human closes.
-8. **Status, honesty, ask** — Built and tested (29/29), live Gemini verified,
+8. **Status, honesty, ask** — Built and tested (30/30), live Gemini verified,
    offline heuristic fallback labelled when Gemini unreachable, every seeded
    record labelled. Roadmap: EE run, QR stations at ghats, official Nagar Nigam / Sampark API integration (instant + automatic filing), municipal pilot.
    Photo credits. Repo link + QR: github.com/Vikram-Shukl/dharohar-ai.
