@@ -41,7 +41,7 @@ one idea per slide, real Udaipur photos (credits on slide 8). No stock/AI imager
    values until EE access; no fabricated measurements anywhere in the product.
 7. **Governance + proof of fix** — Filing, citizen chooses speed vs effort:
    WhatsApp share to Rajasthan Sampark (94610 67924) fastest, 181 call to talk
-   now, or automated email (photo + PDF, slower, team enters it, no instant
+   now, or automated email (photo + PDF, we send it for you, Sampark team registers it from email so it can take some time, no instant
    parivad number). Honest speed labels on every channel.
    Admin dashboard, lifecycle, resolution verification: AI recommends, human closes.
 8. **Status, honesty, ask** — Built and tested (29/29), live Gemini verified,
@@ -63,7 +63,7 @@ with his own voice. Original 2-minute plan kept below for a possible re-record.
 | 0:15–0:45 | QR report: photo, Hindi voice, pin, analysis result | "A citizen scans, photographs, speaks in Hindi. Gemini returns structured observations — with its limitations stated, not hidden." |
 | 0:45–1:05 | Same incident again → duplicate merge + priority breakdown | "Duplicates consolidate instead of piling up. Priority is explainable — every factor visible, evidence quality scored separately." |
 | 1:05–1:25 | Heritage Memory before/after + inconclusive pair | "Heritage Memory compares today with the baseline. When photos don't align, it says inconclusive — it never invents damage." |
-| 1:25–1:40 | Satellite panel (demo label visible) + three-channel filing | "Satellite NDWI flags lake change; citizens verify on the street. The complaint is ready in Hindi and English. WhatsApp is fastest, 181 is talk-now, automated email needs no effort but is slower. Speed or effort, citizen's choice." |
+| 1:25–1:40 | Satellite panel (demo label visible) + three-channel filing | "Satellite NDWI flags lake change; citizens verify on the street. The complaint is ready in Hindi and English. WhatsApp is fastest, 181 is talk-now, automated email, we send it for you." |
 | 1:40–2:00 | Admin dashboard, resolution before/after, closing hero | "AI recommends, a human closes. DHAROHAR AI — space to street, built for Udaipur." |
 
 Fallback if live Gemini not ready at recording: keep the offline-heuristic label

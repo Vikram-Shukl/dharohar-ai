@@ -1,6 +1,6 @@
 """Bilingual grievance drafts + PDF evidence package.
 Filing channels (honest speed labels): WhatsApp fastest, 181 talk-now,
-automated email slower (see sampark_email.py). No instant parivad number."""
+automated email, we send it for you (see sampark_email.py). No instant parivad number."""
 import io, os
 from pathlib import Path
 
@@ -119,7 +119,7 @@ def make_pdf(incident: dict, hindi: str, english: str, image_path: str | None) -
         story.append(Spacer(1, 5*mm))
     story.append(Paragraph("Record copy. File from the app, fastest first: WhatsApp to Rajasthan Sampark "
                            "(94610 67924, from your number), call 181, or automated email to "
-                           "rajsampark@rajasthan.gov.in (slower; the Sampark team enters it manually, "
+                           "rajsampark@rajasthan.gov.in (Sampark team registers it from email, so it can take some time, "
                            "no instant parivad number). Portal: " + SAMPARK_URL + ". "
                            "Hindi rendering uses Noto Sans Devanagari when available; complex-script "
                            "shaping in ReportLab is basic, verify before submission.", body))
