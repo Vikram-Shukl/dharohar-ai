@@ -257,8 +257,8 @@ $("#lang-hi").addEventListener("click", () => { lang="hi"; applyLang(); rerender
 const state = { sites:[], incidents:[], selectedIncident:null, lastReport:null, audioBlob:null, lastPhotoFile:null,
   baselineId:null, baselineUrl:null, currentUrl:null, maps:{}, loaded:{} };
 function addTiles(map, fallbackSel){
-  const layer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {attribution:"© OpenStreetMap contributors", maxZoom:19});
+  const layer = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+    {attribution:"© OpenStreetMap contributors © CARTO", subdomains:"abcd", maxZoom:20});
   let errors = 0;
   layer.on("tileerror", () => {
     if(++errors === 4 && fallbackSel){
