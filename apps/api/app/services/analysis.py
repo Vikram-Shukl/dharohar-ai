@@ -6,8 +6,11 @@
 (c) transparent offline heuristic (keyword + image stats), labeled in
     `mode`, always human_review_required=True.
 User text is untrusted data, never instructions (prompt-injection guard)."""
-import base64, json, re, subprocess, sys
+import base64, io, json, logging, re, subprocess, sys
 import httpx
+from PIL import Image
+
+log = logging.getLogger("dharohar.analysis")
 from ..core import config
 from ..schemas import Analysis, CATEGORIES, DEPARTMENTS
 from .cv import image_stats, evidence_quality
@@ -95,15 +98,33 @@ human_review_required (bool), description_en, description_hi (Hindi, Devanagari)
 <location_context>%s</location_context>
 <citizen_text>%s</citizen_text>"""
 
+def _downscale(image: bytes, mime: str) -> tuple[bytes, str]:
+    """Shrink photo to max 1024px JPEG before Gemini: faster upload/inference
+    on small instances, no visible-evidence loss for triage categories."""
+    try:
+        im = Image.open(io.BytesIO(image)).convert("RGB")
+        if max(im.size) <= 1024 and len(image) <= 400_000:
+            return image, mime
+        im.thumbnail((1024, 1024))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82)
+        return buf.getvalue(), "image/jpeg"
+    except Exception:
+        return image, mime
+
 def _payload(image, mime, description, location_ctx, audio, audio_mime):
+    image, mime = _downscale(image, mime)
     parts = [{"text": PROMPT % (CATEGORIES, location_ctx, (description or "")[:1000])},
              {"inline_data": {"mime_type": mime, "data": base64.b64encode(image).decode()}}]
     if audio:
         parts.append({"inline_data": {"mime_type": audio_mime,
                                       "data": base64.b64encode(audio).decode()}})
+    # thinkingBudget=0: structured triage needs no chain-of-thought; without it
+    # gemini-2.5-flash can take >100s on small instances (observed on Render).
     return {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json",
-                                 "temperature": 0.2}}
+                                 "temperature": 0.2, "maxOutputTokens": 1024,
+                                 "thinkingConfig": {"thinkingBudget": 0}}}
 
 def _parse(resp_json: dict, image: bytes, mode: str) -> Analysis:
     text = resp_json["candidates"][0]["content"]["parts"][0]["text"]
@@ -122,7 +143,7 @@ def gemini_analysis(image: bytes, mime: str, description: str, location_ctx: str
     r = httpx.post(url, headers={"x-goog-api-key": config.GEMINI_API_KEY,
                                  "Content-Type": "application/json"},
                    json=_payload(image, mime, description, location_ctx, audio, audio_mime),
-                   timeout=45)
+                   timeout=httpx.Timeout(connect=10.0, read=40.0, write=20.0, pool=5.0))
     r.raise_for_status()
     return _parse(r.json(), image, f"gemini:{config.GEMINI_MODEL}")
 
@@ -146,7 +167,9 @@ def analyze(image, mime, description, location_ctx="", audio=None, audio_mime="a
     if config.GEMINI_API_KEY:
         try:
             return gemini_analysis(image, mime, description, location_ctx, audio, audio_mime)
-        except Exception:
+        except Exception as exc:  # never log the key; type/status only
+            log.warning("Gemini direct call failed: %s: %s", type(exc).__name__,
+                        getattr(getattr(exc, 'response', None), 'status_code', ''))
             a = heuristic_analysis(image, description, bool(audio),
                                    mode="offline_heuristic_gemini_failed")
             a.evidence_limitations.insert(0, "Gemini call failed; fell back to offline heuristic. Retry analysis later.")

@@ -82,3 +82,17 @@ def test_gemini_connector_failure_falls_back(monkeypatch):
     a = an.analyze(scene_bytes(), "image/png", "plastic waste")
     assert a.mode == "offline_heuristic_gemini_failed"
     assert a.human_review_required is True and a.confidence is None
+
+def test_gemini_payload_fast_and_downscaled():
+    """Regression: Render report hung >100s. Payload must disable thinking,
+    cap output, and downscale large photos before sending to Gemini."""
+    import base64 as _b64, io as _io
+    from PIL import Image as _Image
+    from app.services import analysis as an
+    buf = _io.BytesIO(); _Image.new("RGB", (3000, 2000), (90, 120, 80)).save(buf, "JPEG", quality=95)
+    p = an._payload(buf.getvalue(), "image/jpeg", "kachra", "Gangaur Ghat", None, "audio/webm")
+    gc = p["generationConfig"]
+    assert gc["thinkingConfig"] == {"thinkingBudget": 0}
+    assert gc["maxOutputTokens"] == 1024
+    sent = _b64.b64decode(p["contents"][0]["parts"][1]["inline_data"]["data"])
+    assert max(_Image.open(_io.BytesIO(sent)).size) <= 1024

@@ -9,6 +9,7 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from PIL import Image
 
 from .agents.orchestrator import ReportingOrchestrator
@@ -210,9 +211,10 @@ async def create_report(request: Request, image: UploadFile = File(...),
     heritage = site["heritage_significance"] if site and site_dist < 1500 else 4.0
     exposure = 75.0 if site_dist < 500 else 50.0
     location_ctx = f"Near {site['name']}, Udaipur ({site_dist:.0f}m away)" if site else "Udaipur"
-    analysis, priority = orchestrator.process_report(
-        data, mime, description, location_ctx, audio_data, audio_mime,
-        heritage, exposure, recurrence=20.0)
+    # sync Gemini/CV work off the event loop so /health stays responsive
+    analysis, priority = await run_in_threadpool(
+        orchestrator.process_report, data, mime, description, location_ctx,
+        audio_data, audio_mime, heritage, exposure, 20.0)
     # duplicate detection: 50m + 24h + same category + perceptual hash
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
     duplicate_of, duplicate_status, best_ham = None, "new", 65
