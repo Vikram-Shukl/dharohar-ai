@@ -1581,15 +1581,12 @@ function renderDashStrip(){
 Object.assign(I18N.en,{
   nav_governance:"Governance",
   np_gov_t:"Open register",np_gov:"Every incident, status and audit event — public and labelled.",
-  samples_h:"Try a demo sample",
-  samples_p:"No photo handy? Pick a sample — it fills the form, then you press Analyse. Real Gemini analysis runs on it.",
-  sample_tag:"CONTROLLED DEMO SAMPLE",sample_use:"Use this sample →",
-  sample1_t:"Plastic waste at Gangaur Ghat",sample1_p:"Illustrative photo of the ghat. Note says plastic near the steps.",
-  sample1_note:"Plastic bottles and bags floating near the Gangaur Ghat steps since morning.",
-  sample2_t:"Crack on heritage facade",sample2_p:"Illustrative City Palace photo. Note reports a visible crack.",
-  sample2_note:"A visible crack has appeared on the old heritage wall near City Palace.",
-  sample3_t:"Drain discharge, Pichola inflow",sample3_p:"Illustrative lake photo. Note reports dark drain water entering.",
-  sample3_note:"Dark drain water is flowing into Lake Pichola near the inflow, bad smell.",
+  samples_h:"Try with a sample photo",
+  samples_p:"No photo handy? Use this sample — it fills the form, then you press Analyse. Real Gemini analysis runs on it.",
+  sample_tag:"SAMPLE PHOTO",sample_use:"Use this sample →",
+  sample1_t:"Plastic waste on a ghat bank",sample1_p:"Illustrative sample photo (not Udaipur). Note says plastic waste near the ghat.",
+  sample1_note:"Ghat ke paas bahut saara plastic kachra pada hai",
+  sample_credit:"Photo: Ardent Nebulous, CC BY-SA 4.0, via Wikimedia Commons",
   sample_loaded:"Sample filled in. Now press “Analyse & submit report” below.",
   flow_photo:"Photo",flow_note:"Note / voice",flow_loc:"Location",flow_analyse:"Analyse",
   as_upload:"Uploading photo",as_gemini:"Gemini is looking at the evidence",
@@ -1656,15 +1653,12 @@ Object.assign(I18N.en,{
 Object.assign(I18N.hi,{
   nav_governance:"शासन / पारदर्शिता",
   np_gov_t:"खुला रजिस्टर",np_gov:"हर घटना, स्थिति और ऑडिट घटना — सार्वजनिक और लेबल सहित।",
-  samples_h:"डेमो नमूना आज़माएँ",
-  samples_p:"फ़ोटो नहीं है? एक नमूना चुनें — फ़ॉर्म भर जाएगा, फिर आप विश्लेषण दबाएँ। इस पर असली Gemini विश्लेषण चलेगा।",
-  sample_tag:"नियंत्रित डेमो नमूना",sample_use:"यह नमूना उपयोग करें →",
-  sample1_t:"गंगौर घाट पर प्लास्टिक कचरा",sample1_p:"घाट की उदाहरण फ़ोटो। नोट में सीढ़ियों के पास प्लास्टिक बताया गया है।",
-  sample1_note:"सुबह से गंगौर घाट की सीढ़ियों के पास प्लास्टिक की बोतलें और थैलियाँ तैर रही हैं।",
-  sample2_t:"विरासत दीवार पर दरार",sample2_p:"सिटी पैलेस की उदाहरण फ़ोटो। नोट में दिखने वाली दरार बताई गई है।",
-  sample2_note:"सिटी पैलेस के पास पुरानी विरासत दीवार पर एक दरार दिखने लगी है।",
-  sample3_t:"नाला बहाव, पिछोला प्रवेश",sample3_p:"झील की उदाहरण फ़ोटो। नोट में काला नाला पानी आता बताया गया है।",
-  sample3_note:"झील पिछोला में प्रवेश के पास काला नाला पानी आ रहा है, बदबू भी है।",
+  samples_h:"Sample photo se try karein",
+  samples_p:"फ़ोटो नहीं है? यह sample उपयोग करें — फ़ॉर्म भर जाएगा, फिर आप विश्लेषण दबाएँ। इस पर असली Gemini विश्लेषण चलेगा।",
+  sample_tag:"SAMPLE PHOTO",sample_use:"यह sample उपयोग करें →",
+  sample1_t:"घाट किनारे प्लास्टिक कचरा",sample1_p:"उदाहरण sample फ़ोटो (उदयपुर की नहीं)। नोट में घाट के पास प्लास्टिक कचरा बताया गया है।",
+  sample1_note:"Ghat ke paas bahut saara plastic kachra pada hai",
+  sample_credit:"फ़ोटो: Ardent Nebulous, CC BY-SA 4.0, Wikimedia Commons से",
   sample_loaded:"नमूना भर गया। अब नीचे “विश्लेषण करें और रिपोर्ट भेजें” दबाएँ।",
   flow_photo:"फ़ोटो",flow_note:"नोट / आवाज़",flow_loc:"स्थान",flow_analyse:"विश्लेषण",
   as_upload:"फ़ोटो अपलोड हो रहा है",as_gemini:"Gemini प्रमाण देख रहा है",
@@ -1758,9 +1752,7 @@ function verdictLabel(v){ const k="verdict_"+String(v); return I18N[lang][k]||I1
 
 /* ---------- demo samples (controlled, illustrative photos) ---------- */
 const SAMPLES=[
-  {img:"img/gangaur-ghat.jpg",t:"sample1_t",p:"sample1_p",note:"sample1_note",lat:24.5793,lng:73.6837,site:3},
-  {img:"img/city-palace.jpg",t:"sample2_t",p:"sample2_p",note:"sample2_note",lat:24.5764,lng:73.6835,site:5},
-  {img:"img/pichola-hero.jpg",t:"sample3_t",p:"sample3_p",note:"sample3_note",lat:24.5748,lng:73.6790,site:1}
+  {img:"img/sample-waste.jpg",t:"sample1_t",p:"sample1_p",note:"sample1_note",lat:24.5793,lng:73.6837,site:3}
 ];
 function renderSamples(){
   const grid=$("#sample-grid"); if(!grid) return;
@@ -1770,6 +1762,7 @@ function renderSamples(){
       <span class="sample-body">
         <span class="sample-tag">${esc(t("sample_tag"))}</span>
         <b>${esc(t(s.t))}</b><p>${esc(t(s.p))}</p>
+        <span class="sample-credit">${esc(t("sample_credit"))}</span>
         <span class="sample-use">${esc(t("sample_use"))}</span>
       </span>
     </button>`).join("");

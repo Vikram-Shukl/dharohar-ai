@@ -889,12 +889,14 @@ select,input[type="search"],input:not([type="file"]):not([type="checkbox"]){min-
 /* demo samples */
 .samples{max-width:1280px;margin:0 auto;padding:8px 24px 0}
 .samples-head h3{font-size:1.35rem;margin-bottom:4px}
-.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.sample-grid{display:grid;grid-template-columns:minmax(0,760px);gap:16px;margin-top:16px}
 .sample-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  text-align:left;padding:0;box-shadow:var(--shadow);transition:transform .25s,border-color .25s;width:100%}
+  text-align:left;padding:0;box-shadow:var(--shadow);transition:transform .25s,border-color .25s;width:100%;
+  display:flex;align-items:stretch}
 .sample-card:hover{transform:translateY(-3px);border-color:var(--coral)}
-.sample-card img{width:100%;height:150px;object-fit:cover;display:block}
-.sample-card .sample-body{padding:16px 18px 18px}
+.sample-card img{width:46%;min-height:210px;object-fit:cover;display:block}
+.sample-card .sample-body{padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.sample-credit{display:block;margin-top:10px;font-size:.78rem;color:#8A8478}
 .sample-card b{display:block;font-size:1.02rem;margin:6px 0 4px}
 .sample-card p{margin:0;color:#6B665E;font-size:.92rem}
 .sample-tag{font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.1em;color:var(--coral-2);
@@ -962,6 +964,8 @@ select,input[type="search"],input:not([type="file"]):not([type="checkbox"]){min-
 
 @media(max-width:900px){
   .sample-grid{grid-template-columns:1fr}
+  .sample-card{flex-direction:column}
+  .sample-card img{width:100%;height:190px;min-height:0}
   .flow-progress{grid-template-columns:repeat(2,1fr)}
   .status-flow{grid-template-columns:repeat(2,1fr)}
   .status-flow li::after{display:none}
